@@ -1,6 +1,6 @@
 # Content review
 
-Nothing below has been approved yet. The matching key in `content/approvals.json` must be approved before a production build works.
+The founder approved the English copy and the spelling on 16 December 2026. Everything else is open. Each key in `content/approvals.json` must be approved before a production build works.
 
 | Item | Where | Reviewer needed | Key |
 |---|---|---|---|

@@ -20,3 +20,7 @@ All are reversible and were made under the v3 brief. "Founder" marks the ones th
 ## Approval record
 
 When a value in `content/approvals.json` changes to `approved`, add a line: date, person, what was approved.
+
+- 16 December 2026, founder: the spelling MORAINGY, the headline and the English copy (`brandSpelling`, `englishCopy`). Given as "proceed for all" in reply to the handoff questions.
+
+Still open because they need a fact or a named person: art rights, French, cultural and privacy review, domain, form provider, final fighter names.
