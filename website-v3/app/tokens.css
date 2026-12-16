@@ -1,0 +1,54 @@
+/* MORAINGY design tokens. Each ground redefines the same five roles. */
+:root {
+  --obsidian: #141a17;
+  --deep: #0d110f;
+  --ivory: #e9dfca;
+  --gold: #c09b55;
+  --earth: #a74632;
+  --forest: #2f674d;
+
+  --bg: var(--obsidian);
+  --fg: var(--ivory);
+  --muted: #b5af9f;
+  --line: #3b433e;
+  --accent: #d9b671;
+
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section: clamp(3.5rem, 9vw, 7.5rem);
+  --text: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem);
+  --lead: clamp(1.25rem, 1.1rem + 0.65vw, 1.6rem);
+  --h1: clamp(3.75rem, 2.2rem + 6.6vw, 8.5rem);
+  --h2: clamp(2.75rem, 1.9rem + 3.6vw, 5.25rem);
+  --h3: clamp(1.75rem, 1.5rem + 1vw, 2.4rem);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.on-deep {
+  --bg: var(--deep);
+}
+.on-earth {
+  --bg: #9c3f2c;
+  --muted: #f3e6cf;
+  --line: #c4705c;
+  --accent: #fff3da;
+}
+.on-forest {
+  --bg: #28583f;
+  --muted: #dcd6c2;
+  --line: #55836b;
+  --accent: #f3dca6;
+}
+.on-paper {
+  --bg: var(--ivory);
+  --fg: #1a201c;
+  --muted: #55513f;
+  --line: #b9ad91;
+  --accent: #8c3624;
+}
+.on-deep,
+.on-earth,
+.on-forest,
+.on-paper {
+  background: var(--bg);
+  color: var(--fg);
+}
