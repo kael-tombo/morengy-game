@@ -29,6 +29,16 @@ export function splitPath(pathname: string): { locale: Locale; path: string } {
   return { locale: "en", path: pathname || "/" };
 }
 
+/** Accepts a year or a year and month, so a date is never more precise than its source. */
+export function formatMonth(date: string, locale: Locale): string {
+  if (date.length === 4) return date;
+  return new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en-GB", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${date}-01T00:00:00Z`));
+}
+
 export function formatDate(iso: string, locale: Locale): string {
   return new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en-GB", {
     dateStyle: "long",

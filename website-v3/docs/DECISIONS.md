@@ -10,12 +10,13 @@ All are reversible and were made under the v3 brief. "Founder" marks the ones th
 | 4 | Headline: "Madagascar. Every fight tells a story." | Proposed in the brief | Yes |
 | 5 | Roster is the four presets in the Unity project, with working titles | They are the only characters that exist | Yes: names and the missing southern and eastern fighters |
 | 6 | Draft fighter numbers are not shown | Nothing has been balanced in play | |
-| 7 | Legacy is empty | No record has evidence, permission and review | Yes: start with one person |
+| 7 | No full legacy story is published | No record has evidence, permission and review | Yes: start with one person |
 | 8 | Devlog entries describe dated commits | Nothing else is verifiable | Yes: read before release |
 | 9 | Forms hidden until a store exists; contact points to public GitHub issues | Never lose or fake a message | Yes: choose a provider |
 | 10 | No map, trailer, social links, countdown or structured data for the game | No verified facts behind them | |
 | 11 | Founder and studio names are left out of About | Not supplied as approved public copy | Yes |
 | 12 | Next 16, React 19, no Tailwind or animation library | A new app should start on current versions; the design is small enough for plain CSS | |
+| 13 | Legacy lists 37 real fighters as one sourced fact each, at the founder's request on 16 December 2026 | The brief kept research names private; the founder chose to show them. No portrait, biography, ranking or game role | Yes: approve `fighterRegister` before production |
 
 ## Approval record
 

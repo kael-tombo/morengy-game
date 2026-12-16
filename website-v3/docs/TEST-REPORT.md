@@ -6,9 +6,9 @@ Run on 16 December 2026, Windows 11, Node 22.23.2, Next 16.4.6, Chromium 158 (Pl
 |---|---|---|
 | Lint | `npm run lint` | Pass |
 | Types | `npm run typecheck` | Pass |
-| Unit tests | `npm test` | 67 passed |
+| Unit tests | `npm test` | 69 passed |
 | Build | `npm run build` | Pass |
-| Browser tests | `npm run e2e` | 28 passed |
+| Browser tests | `npm run e2e` | 29 passed |
 | Dependency audit | `npm audit` | 0 known vulnerabilities |
 | Production build without approvals | `SITE_STAGE=production npm run build` | Refused, as intended |
 

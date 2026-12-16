@@ -81,9 +81,9 @@ export const en = {
     arenasLink: "Explore the arenas",
     legacyTitle: "The real fighters come first",
     legacyLead:
-      "Moraingy belongs to the people who practised it. Their stories will appear here under their real names, free to read, once each one has evidence, permission and a review.",
-    legacyCount: "Profiles published so far",
-    legacyLink: "How legacy works",
+      "Moraingy belongs to the people who practised it. Their stories will appear here under their real names, free to read, once each one has evidence, permission and a review. Until then, the register lists the fighters named in the press.",
+    legacyCount: "Fighters in the register",
+    legacyLink: "Open the register",
     devTitle: "What exists, and what does not",
     devLead:
       "The first release is planned as the Founders Edition: four original fighters, two arenas, offline play.",
@@ -151,6 +151,9 @@ export const en = {
     clear: "Clear filters",
     count: (n: number, total: number) => `${n} of ${total} fighters`,
     none: "No fighter matches these filters.",
+    realTitle: "Looking for real fighters?",
+    real: (n: number) => `The register lists ${n} real fighters named in the press, active and not, with a source for each.`,
+    realLink: "Open the register",
     gapTitle: "A gap we want to close",
     gap: "All four come from the capital, the north or the northwest. The south and the east have no fighter yet, and the endurance style is still open.",
     markAlt: (name: string) => `Footwork mark of ${name}: footprints inside a chalk ring.`,
@@ -192,12 +195,23 @@ export const en = {
   legacy: {
     title: "Legacy",
     description:
-      "How MORAINGY will publish the stories of documented Malagasy fighters: with evidence, permission and review.",
+      "Malagasy fighters named in published sources, active and not, each with a date and a link.",
     headline: "Names deserve care",
     lead: "This page is for real people, past and present, from every region and from the diaspora. It is separate from the game roster on purpose.",
-    emptyTitle: "No profile is published yet",
+    emptyTitle: "No full story is published yet",
     empty:
-      "Research has started, but no story has passed all three checks below. We would rather show an empty wall than a name we cannot stand behind.",
+      "The register below lists what the press has reported. A full story needs more: the three checks further down.",
+    registerTitle: "The register",
+    registerLead:
+      "One sourced fact per person. Being listed here does not mean a fighter has joined, endorsed or will appear in the game.",
+    registerNote:
+      "This list is incomplete, and much of moraingy never reaches the press. Young athletes are left out. If you are named here and want a correction or removal, tell us.",
+    groups: {
+      active: ["Active", "A documented bout in the last twelve months."],
+      unconfirmed: ["Not confirmed active", "No documented bout in the last twelve months. That is not proof of retirement."],
+      retired: ["Retired", "A last bout has been reported."],
+    },
+    discipline: { moraingy: "Moraingy", kickboxing: "Kickboxing", mma: "MMA" },
     stepsTitle: "What a story needs before it appears",
     steps: [
       ["Evidence", "Dated sources that a reader can check. If accounts disagree, the disputed part stays out."],

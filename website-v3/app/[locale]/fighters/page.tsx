@@ -4,6 +4,7 @@ import { FighterRow } from "@/components/sections";
 import { PageIntro } from "@/components/ui";
 import { getCopy } from "@/content/copy";
 import { archetypes, characters, characterStatuses } from "@/content/fighters";
+import { register } from "@/content/register";
 import { href } from "@/lib/i18n";
 import { readLocale, type LocaleParams } from "@/lib/params";
 import { matches, oneOf } from "@/lib/search";
@@ -78,6 +79,17 @@ export default async function FightersPage({ params, searchParams }: Props) {
         </p>
         <h2 className="sr-only">{text.title}</h2>
         {found.length > 0 && <FighterRow characters={found} locale={locale} />}
+      </section>
+      <section className="wrap section split">
+        <h2>{text.realTitle}</h2>
+        <div>
+          <p className="lead">{text.real(register.length)}</p>
+          <p>
+            <Link className="text-link" href={`${href(locale, "/legacy")}#register`}>
+              {text.realLink}
+            </Link>
+          </p>
+        </div>
       </section>
       <section className="wrap section split">
         <h2>{text.gapTitle}</h2>

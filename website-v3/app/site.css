@@ -1212,3 +1212,40 @@
     grid-template-columns: calc((100vw - 90rem) / 2 + 36rem) 1fr;
   }
 }
+.register-group {
+  display: grid;
+  gap: 1rem 3rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.register-group ul {
+  border-top: 2px solid currentColor;
+}
+.register-group li {
+  display: grid;
+  gap: 0.15rem 2rem;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+.register-group h4 {
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.register-group h4 span {
+  font-weight: 400;
+}
+@media (min-width: 60rem) {
+  .register-group {
+    grid-template-columns: 16rem 1fr;
+  }
+  .register-group li {
+    grid-template-columns: 17rem 1fr;
+  }
+  .register-group li > p:last-child {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}

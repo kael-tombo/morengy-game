@@ -8,6 +8,7 @@ import { devlog } from "@/content/devlog";
 import { characters } from "@/content/fighters";
 import { loop, modes, platforms } from "@/content/game";
 import { publishedLegacy } from "@/content/legacy";
+import { activityOf, register, sources } from "@/content/register";
 import { allAssets } from "@/lib/assets";
 import { releaseBlockers } from "@/scripts/release-check.mjs";
 
@@ -47,29 +48,53 @@ describe("truthfulness", () => {
     expect(code).toContain("blockDamageReduction = 0.5f");
   });
 
-  it("publishes no legacy profile today", () => {
+  it("publishes no full legacy story today", () => {
     expect(publishedLegacy("en")).toEqual([]);
     expect(publishedLegacy("fr")).toEqual([]);
   });
 
-  it("contains no name from the unpublished research register", () => {
+  it("keeps held-back research names and the previous site's entries out of the content", () => {
     const bible = readFileSync(path.join(root, "../Docs/Vision/2026-12-17-GAME-DESIGN-BIBLE-v3.0.md"), "utf8");
-    const register = bible.split("## Roster research register")[1]!.split("## Design pillars")[0]!;
-    const names = register
+    const rows = bible.split("## Roster research register")[1]!.split("## Design pillars")[0]!
       .split("\n")
       .filter((line) => line.startsWith("| ") && !line.startsWith("| Name"))
       .map((line) => line.split("|")[1]!.trim());
+    // Same people, spelled as in the cited article rather than the research notes.
+    const renamed = ["Tsinjofiniavana Rakotomaria (Gou)", "Setratiana Bienvenu", "Eric Vazah (Roi Sauvage)"];
+    const listed = new Set([...register.map((entry) => entry.name), ...renamed]);
+    const held = rows.filter((name) => !listed.has(name));
+    expect(rows.length).toBe(31);
+    expect(held).toHaveLength(5);
     const previous = ["Randriana", "Tsimihanta", "Volamena", "Andriamasy", "Ravaka", "Rabemananjara"];
-    expect(names.length).toBeGreaterThan(25);
-    const files = ["content", "content/copy"].flatMap((dir) =>
-      readdirSync(path.join(root, dir))
-        .filter((file) => file.endsWith(".ts"))
-        .map((file) => readFileSync(path.join(root, dir, file), "utf8")),
-    );
-    const text = files.join("\n");
-    for (const name of [...names, ...previous]) {
+    const text = ["content", "content/copy"]
+      .flatMap((dir) =>
+        readdirSync(path.join(root, dir))
+          .filter((file) => file.endsWith(".ts"))
+          .map((file) => readFileSync(path.join(root, dir, file), "utf8")),
+      )
+      .join("\n");
+    for (const name of [...held, ...previous]) {
       expect(text).not.toMatch(new RegExp(`(?<!\\p{L})${name.replace(/[()]/g, "\\$&")}(?!\\p{L})`, "u"));
     }
+  });
+
+  it("lists each real fighter once, dated and sourced, apart from the game roster", () => {
+    expect(new Set(register.map((entry) => entry.name)).size).toBe(register.length);
+    const roster = characters.flatMap((character) => Object.values(character.name));
+    for (const entry of register) {
+      expect(entry.date, entry.name).toMatch(/^\d{4}(-(0[1-9]|1[0-2]))?$/);
+      expect(entry.date <= "2026-12", entry.name).toBe(true);
+      expect(sources[entry.source].url).toMatch(/^https?:\/\//);
+      expect(roster).not.toContain(entry.name);
+    }
+  });
+
+  it("derives activity from dated bouts only", () => {
+    expect(activityOf({ kind: "bout", date: "2025-12" }, "2026-12-16")).toBe("active");
+    expect(activityOf({ kind: "bout", date: "2025-11" }, "2026-12-16")).toBe("unconfirmed");
+    expect(activityOf({ kind: "bout", date: "2026-11" }, "2028-01-01")).toBe("unconfirmed");
+    expect(activityOf({ kind: "mention", date: "2026-12" }, "2026-12-16")).toBe("unconfirmed");
+    expect(activityOf({ kind: "final", date: "2023-09" }, "2026-12-16")).toBe("retired");
   });
 });
 

@@ -50,6 +50,18 @@ test("the preview is not indexable and carries safety headers", async ({ request
   expect(sitemap).not.toContain("/legacy/");
 });
 
+test("the register lists real fighters by activity, each with a source", async ({ page }) => {
+  await page.goto("/fighters");
+  await page.getByRole("main").getByRole("link", { name: "Open the register" }).click();
+  await expect(page).toHaveURL(/\/legacy#register$/);
+  const rows = page.locator(".register-group li");
+  const count = await rows.count();
+  expect(count).toBeGreaterThan(30);
+  await expect(rows.locator("a[href^='http']")).toHaveCount(count);
+  await expect(page.getByRole("heading", { name: /^Retired/ })).toBeVisible();
+  await expect(page.locator(".register-group img")).toHaveCount(0);
+});
+
 test("/en redirects to the single canonical address", async ({ request }) => {
   const response = await request.get("/en/fighters?q=nord", { maxRedirects: 0 });
   expect(response.status()).toBe(308);

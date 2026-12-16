@@ -5,7 +5,7 @@ import { getCopy } from "@/content/copy";
 import { devlog } from "@/content/devlog";
 import { characters } from "@/content/fighters";
 import { platforms } from "@/content/game";
-import { publishedLegacy } from "@/content/legacy";
+import { register } from "@/content/register";
 import { chalkRing } from "@/lib/chalk";
 import { href } from "@/lib/i18n";
 import { readLocale, type LocaleParams } from "@/lib/params";
@@ -113,10 +113,10 @@ export default async function Home({ params }: LocaleParams) {
           <div>
             <p className="lead">{home.legacyLead}</p>
             <p className="tally">
-              {home.legacyCount}: <strong>{publishedLegacy(locale).length}</strong>
+              {home.legacyCount}: <strong>{register.length}</strong>
             </p>
             <p>
-              <Link className="text-link" href={to("/legacy")}>
+              <Link className="text-link" href={to("/legacy#register")}>
                 {home.legacyLink}
               </Link>
             </p>

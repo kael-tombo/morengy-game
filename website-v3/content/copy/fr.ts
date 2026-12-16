@@ -84,9 +84,9 @@ export const fr: Copy = {
     arenasLink: "Explorer les arènes",
     legacyTitle: "Les vrais combattants d’abord",
     legacyLead:
-      "Le moraingy appartient à celles et ceux qui l’ont pratiqué. Leurs histoires paraîtront ici sous leur vrai nom, en accès libre, une fois réunies les preuves, l’autorisation et la relecture.",
-    legacyCount: "Profils publiés à ce jour",
-    legacyLink: "Comment ça marche",
+      "Le moraingy appartient à celles et ceux qui l’ont pratiqué. Leurs histoires paraîtront ici sous leur vrai nom, en accès libre, une fois réunies les preuves, l’autorisation et la relecture. En attendant, le registre cite les combattants nommés dans la presse.",
+    legacyCount: "Combattants dans le registre",
+    legacyLink: "Ouvrir le registre",
     devTitle: "Ce qui existe, et ce qui n’existe pas",
     devLead:
       "La première version prévue est l’Édition Fondateurs : quatre combattants originaux, deux arènes, du jeu hors ligne.",
@@ -154,6 +154,9 @@ export const fr: Copy = {
     clear: "Effacer les filtres",
     count: (n, total) => `${n} combattant${n > 1 ? "s" : ""} sur ${total}`,
     none: "Aucun combattant ne correspond à ces filtres.",
+    realTitle: "Vous cherchez de vrais combattants ?",
+    real: (n: number) => `Le registre réunit ${n} vrais combattants cités dans la presse, en activité ou non, avec une source pour chacun.`,
+    realLink: "Ouvrir le registre",
     gapTitle: "Un manque à combler",
     gap: "Tous les quatre viennent de la capitale, du nord ou du nord-ouest. Le sud et l’est n’ont pas encore de combattant, et le style endurance reste à créer.",
     markAlt: (name) => `Marque de ${name} : des empreintes de pas dans un cercle de craie.`,
@@ -195,12 +198,23 @@ export const fr: Copy = {
   legacy: {
     title: "Héritage",
     description:
-      "Comment MORAINGY publiera les histoires de combattants malgaches documentés : avec preuves, autorisation et relecture.",
+      "Les combattants malgaches cités dans des sources publiées, en activité ou non, avec une date et un lien.",
     headline: "Un nom, ça se respecte",
     lead: "Cette page est réservée aux personnes réelles, d’hier et d’aujourd’hui, de toutes les régions et de la diaspora. Elle est volontairement séparée des personnages du jeu.",
-    emptyTitle: "Aucun profil publié pour l’instant",
+    emptyTitle: "Aucune histoire complète pour l’instant",
     empty:
-      "Les recherches ont commencé, mais aucune histoire n’a encore passé les trois étapes ci-dessous. Nous préférons un mur vide à un nom que nous ne pourrions pas défendre.",
+      "Le registre ci-dessous reprend ce que la presse a rapporté. Une histoire complète demande davantage : les trois étapes décrites plus bas.",
+    registerTitle: "Le registre",
+    registerLead:
+      "Un fait sourcé par personne. Figurer ici ne signifie pas participer au jeu, le soutenir ou y apparaître.",
+    registerNote:
+      "Cette liste est incomplète, et une grande partie du moraingy n’arrive jamais dans la presse. Les jeunes athlètes n’y figurent pas. Si votre nom apparaît et que vous souhaitez une correction ou un retrait, dites-le-nous.",
+    groups: {
+      active: ["En activité", "Un combat documenté au cours des douze derniers mois."],
+      unconfirmed: ["Activité non confirmée", "Aucun combat documenté au cours des douze derniers mois. Cela ne prouve pas un arrêt."],
+      retired: ["Retraite", "Un dernier combat a été annoncé."],
+    },
+    discipline: { moraingy: "Moraingy", kickboxing: "Kick-boxing", mma: "MMA" },
     stepsTitle: "Ce qu’il faut avant de publier une histoire",
     steps: [
       ["Des preuves", "Des sources datées que chacun peut vérifier. Si les récits divergent, la partie contestée n’est pas publiée."],

@@ -2,9 +2,9 @@ import type { Locale } from "@/lib/i18n";
 import { projectLegacy, type LegacyProfile, type LegacyRecord } from "@/lib/publication";
 
 /**
- * Cleared records only. Empty because no record has passed review.
- * The research names in the Game Design Bible and the six entries of the previous
- * website are unverified and must not be copied here.
+ * Full stories, cleared records only. Empty because no record has passed review.
+ * Names reported by the press are in register.ts. The six entries of the previous
+ * website are unverified and must not be copied to either file.
  */
 const cleared: LegacyRecord[] = [];
 
