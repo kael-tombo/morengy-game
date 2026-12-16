@@ -1,0 +1,30 @@
+[
+  {
+    "path": "/",
+    "lcpMs": 1308,
+    "cls": 0,
+    "scriptKB": 151,
+    "totalKB": 306
+  },
+  {
+    "path": "/game",
+    "lcpMs": 1284,
+    "cls": 0,
+    "scriptKB": 151,
+    "totalKB": 310
+  },
+  {
+    "path": "/fighters",
+    "lcpMs": 816,
+    "cls": 0,
+    "scriptKB": 154,
+    "totalKB": 283
+  },
+  {
+    "path": "/legacy",
+    "lcpMs": 1212,
+    "cls": 0,
+    "scriptKB": 151,
+    "totalKB": 294
+  }
+]
