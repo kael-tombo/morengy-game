@@ -31,6 +31,7 @@ With a build running on port 3200, `node scripts/evidence.mjs` refreshes the scr
 | Page text | `content/copy/en.ts` and `content/copy/fr.ts` |
 | Modes, controls, platform status | `content/game.ts` |
 | Fighters, arenas, devlog | `content/fighters.ts`, `content/arenas.ts`, `content/devlog.ts` |
+| Real fighters in the register | `content/register.ts`, after reading `docs/CONTENT-REVIEW.md` |
 | Images | `public/art` and `lib/assets.ts` |
 | Colours and type sizes | `app/tokens.css` |
 | Sign-offs | `content/approvals.json` |

@@ -139,6 +139,12 @@ describe("releaseBlockers", () => {
     expect(releaseBlockers({ art: "pending" }, {})).toHaveLength(2);
     expect(releaseBlockers(approved, { SITE_URL: "https://example.com", FORM_STORE: "file" })).toHaveLength(1);
   });
+  it("refuses to name real people without a private way to reach us", () => {
+    const named = { fighterRegister: "approved" };
+    const env = { SITE_URL: "https://example.com" };
+    expect(releaseBlockers(named, env)).toHaveLength(1);
+    expect(releaseBlockers(named, { ...env, FORM_STORE: "webhook" })).toEqual([]);
+  });
   it("passes once everything is approved", () => {
     expect(releaseBlockers(approved, { SITE_URL: "https://example.com" })).toEqual([]);
   });

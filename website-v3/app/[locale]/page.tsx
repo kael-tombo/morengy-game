@@ -116,7 +116,7 @@ export default async function Home({ params }: LocaleParams) {
               {home.legacyCount}: <strong>{register.length}</strong>
             </p>
             <p>
-              <Link className="text-link" href={to("/legacy#register")}>
+              <Link className="text-link" href={to("/legacy/register")}>
                 {home.legacyLink}
               </Link>
             </p>

@@ -2,8 +2,8 @@ import Link from "next/link";
 import { ConceptImage, PageIntro } from "@/components/ui";
 import { getCopy } from "@/content/copy";
 import { publishedLegacy, reading } from "@/content/legacy";
-import { activities, activityOf, disciplines, register, sources } from "@/content/register";
-import { formatMonth, href } from "@/lib/i18n";
+import { activities, activityOf, register } from "@/content/register";
+import { href } from "@/lib/i18n";
 import { readLocale, type LocaleParams } from "@/lib/params";
 import { pageMeta } from "@/lib/site";
 
@@ -18,14 +18,12 @@ export async function generateMetadata({ params }: LocaleParams) {
 
 export default async function LegacyPage({ params }: LocaleParams) {
   const locale = await readLocale(params);
-  const { legacy } = getCopy(locale);
+  const { legacy, register: text } = getCopy(locale);
   const profiles = publishedLegacy(locale);
   const today = new Date().toISOString().slice(0, 10);
-  const groups = activities.map((activity) => ({
+  const counts = activities.map((activity) => ({
     activity,
-    entries: register
-      .filter((entry) => activityOf(entry, today) === activity)
-      .sort((a, b) => disciplines.indexOf(a.discipline) - disciplines.indexOf(b.discipline) || b.date.localeCompare(a.date)),
+    count: register.filter((entry) => activityOf(entry, today) === activity).length,
   }));
   return (
     <div className="on-paper">
@@ -52,38 +50,20 @@ export default async function LegacyPage({ params }: LocaleParams) {
           <h2>{legacy.registerTitle}</h2>
           <p className="lead">{legacy.registerLead}</p>
         </div>
-        {groups.map(
-          ({ activity, entries }) =>
-            entries.length > 0 && (
-              <div key={activity} className="register-group" id={activity}>
-                <div>
-                  <h3>
-                    {legacy.groups[activity][0]} <span className="quiet">{entries.length}</span>
-                  </h3>
-                  <p className="quiet">{legacy.groups[activity][1]}</p>
-                </div>
-                <ul className="plain">
-                  {entries.map((entry) => (
-                    <li key={entry.name}>
-                      <h4>
-                        {entry.name}
-                        {entry.nickname && <span>, “{entry.nickname}”</span>}
-                      </h4>
-                      <p className="quiet">
-                        {legacy.discipline[entry.discipline]}, {formatMonth(entry.date, locale)}
-                      </p>
-                      <p>
-                        {entry.fact[locale]}{" "}
-                        <a href={sources[entry.source].url}>{sources[entry.source].by}</a>
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ),
-        )}
-        <p>
-          {legacy.registerNote} <Link href={href(locale, "/contact")}>{legacy.contributeLink}</Link>
+        <ul className="register-counts">
+          {counts.map(({ activity, count }) => (
+            <li key={activity}>
+              <Link href={`${href(locale, "/legacy/register")}?activity=${activity}`}>
+                <strong>{count}</strong> <span>{text.groups[activity][0]}</span>
+              </Link>
+              <p>{text.groups[activity][1]}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="section-foot">
+          <Link className="button" href={href(locale, "/legacy/register")}>
+            {legacy.registerLink}
+          </Link>
         </p>
       </section>
       <section className="wrap section">

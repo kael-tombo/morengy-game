@@ -195,6 +195,25 @@ export const fr: Copy = {
     north: "Arène suivante au nord",
     south: "Arène suivante au sud",
   },
+  register: {
+    title: "Registre des combattants",
+    description: "Combattants malgaches de moraingy, de kick-boxing et de MMA cités dans des sources publiées, en activité ou non, avec une date et un lien.",
+    headline: "Le registre",
+    lead: "Un fait sourcé par personne. Figurer ici ne signifie pas participer au jeu, le soutenir ou y apparaître.",
+    searchHint: "Nom, club ou lieu",
+    sport: "Sport",
+    activity: "Activité",
+    noteTitle: "Un oubli ou une erreur ?",
+    note: "Cette liste est incomplète, et une grande partie du moraingy n’arrive jamais dans la presse. Les jeunes athlètes n’y figurent pas.",
+    correct: "Demander une correction ou un retrait",
+    correctClosed: "Un formulaire privé pour les corrections et les retraits ouvrira avant la publication de cette page.",
+    groups: {
+      active: ["En activité", "Un combat documenté au cours des douze derniers mois."],
+      unconfirmed: ["Activité non confirmée", "Aucun combat documenté au cours des douze derniers mois. Cela ne prouve pas un arrêt."],
+      retired: ["Retraite", "Un dernier combat a été annoncé."],
+    },
+    discipline: { moraingy: "Moraingy", kickboxing: "Kick-boxing", mma: "MMA" },
+  },
   legacy: {
     title: "Héritage",
     description:
@@ -205,16 +224,8 @@ export const fr: Copy = {
     empty:
       "Le registre ci-dessous reprend ce que la presse a rapporté. Une histoire complète demande davantage : les trois étapes décrites plus bas.",
     registerTitle: "Le registre",
-    registerLead:
-      "Un fait sourcé par personne. Figurer ici ne signifie pas participer au jeu, le soutenir ou y apparaître.",
-    registerNote:
-      "Cette liste est incomplète, et une grande partie du moraingy n’arrive jamais dans la presse. Les jeunes athlètes n’y figurent pas. Si votre nom apparaît et que vous souhaitez une correction ou un retrait, dites-le-nous.",
-    groups: {
-      active: ["En activité", "Un combat documenté au cours des douze derniers mois."],
-      unconfirmed: ["Activité non confirmée", "Aucun combat documenté au cours des douze derniers mois. Cela ne prouve pas un arrêt."],
-      retired: ["Retraite", "Un dernier combat a été annoncé."],
-    },
-    discipline: { moraingy: "Moraingy", kickboxing: "Kick-boxing", mma: "MMA" },
+    registerLead: "De vrais combattants cités dans la presse, avec un fait sourcé pour chacun.",
+    registerLink: "Chercher dans le registre",
     stepsTitle: "Ce qu’il faut avant de publier une histoire",
     steps: [
       ["Des preuves", "Des sources datées que chacun peut vérifier. Si les récits divergent, la partie contestée n’est pas publiée."],

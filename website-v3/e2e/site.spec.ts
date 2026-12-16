@@ -47,19 +47,39 @@ test("the preview is not indexable and carries safety headers", async ({ request
   expect(headers["x-powered-by"]).toBeUndefined();
   expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap).not.toContain("/legacy/");
+  expect(sitemap.match(/\/legacy\/[^<]+/g)).toEqual(["/legacy/register", "/legacy/register"]);
 });
 
-test("the register lists real fighters by activity, each with a source", async ({ page }) => {
+test("the register lists, searches and filters real fighters, each with a source", async ({ page }) => {
   await page.goto("/fighters");
   await page.getByRole("main").getByRole("link", { name: "Open the register" }).click();
-  await expect(page).toHaveURL(/\/legacy#register$/);
+  await expect(page).toHaveURL(/\/legacy\/register$/);
   const rows = page.locator(".register-group li");
+  await expect(rows.first()).toBeVisible();
   const count = await rows.count();
   expect(count).toBeGreaterThan(30);
   await expect(rows.locator("a[href^='http']")).toHaveCount(count);
-  await expect(page.getByRole("heading", { name: /^Retired/ })).toBeVisible();
   await expect(page.locator(".register-group img")).toHaveCount(0);
+
+  await page.getByLabel("Search").fill("boite noire");
+  await page.getByRole("button", { name: "Show results" }).click();
+  await expect(page).toHaveURL(/q=boite/);
+  await expect(page.getByRole("status")).toContainText(`3 of ${count} fighters`);
+  await page.getByRole("link", { name: "Clear filters" }).click();
+  await expect(rows).toHaveCount(count);
+
+  await page.goto("/legacy");
+  await page.getByRole("link", { name: /Retired$/ }).click();
+  await expect(page).toHaveURL(/activity=retired$/);
+  await expect(page.getByRole("heading", { level: 2, name: /^Active/ })).toHaveCount(0);
+  await expect(rows).toHaveCount(1);
+});
+
+test("the register offers private corrections only when the form is open", async ({ page }) => {
+  await page.goto("/legacy/register");
+  await expect(page.getByRole("link", { name: /correction or removal/ })).toHaveCount(0);
+  await page.goto("http://localhost:3201/legacy/register");
+  await expect(page.getByRole("link", { name: /correction or removal/ })).toBeVisible();
 });
 
 test("/en redirects to the single canonical address", async ({ request }) => {

@@ -6,6 +6,7 @@
 - Created `feat/website-recreation-v3` from `origin/main` in a separate Git worktree. Left `website/`, `Unity/` and the founder's uncommitted work alone.
 - Built the app, bilingual content, publication gate, forms, tests and documents.
 - Reviewed screenshots twice and fixed the problems listed in the test report.
-- Not done: no deployment, no new fighter research, no new images.
+- Added the sourced fighter register with search and filters, at the founder's request.
+- Not done: no deployment, no new images.
 
 Devlog dates come from Git. Some commits carry 17 and 18 December, later than the clock of the machine used for this work.

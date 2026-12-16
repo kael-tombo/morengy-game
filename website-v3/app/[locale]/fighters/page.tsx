@@ -85,7 +85,7 @@ export default async function FightersPage({ params, searchParams }: Props) {
         <div>
           <p className="lead">{text.real(register.length)}</p>
           <p>
-            <Link className="text-link" href={`${href(locale, "/legacy")}#register`}>
+            <Link className="text-link" href={href(locale, "/legacy/register")}>
               {text.realLink}
             </Link>
           </p>

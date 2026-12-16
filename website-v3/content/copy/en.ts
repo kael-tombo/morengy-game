@@ -192,6 +192,25 @@ export const en = {
     north: "Next arena north",
     south: "Next arena south",
   },
+  register: {
+    title: "Fighter register",
+    description: "Malagasy moraingy, kickboxing and MMA fighters named in published sources, active and not, each with a date and a link.",
+    headline: "The register",
+    lead: "One sourced fact per person. Being listed here does not mean a fighter has joined, endorsed or will appear in the game.",
+    searchHint: "Name, club or place",
+    sport: "Sport",
+    activity: "Activity",
+    noteTitle: "Missing, or named by mistake?",
+    note: "This list is incomplete, and much of moraingy never reaches the press. Young athletes are left out.",
+    correct: "Ask for a correction or removal",
+    correctClosed: "A private form for corrections and removals will open before this page is made public.",
+    groups: {
+      active: ["Active", "A documented bout in the last twelve months."],
+      unconfirmed: ["Not confirmed active", "No documented bout in the last twelve months. That is not proof of retirement."],
+      retired: ["Retired", "A last bout has been reported."],
+    },
+    discipline: { moraingy: "Moraingy", kickboxing: "Kickboxing", mma: "MMA" },
+  },
   legacy: {
     title: "Legacy",
     description:
@@ -202,16 +221,8 @@ export const en = {
     empty:
       "The register below lists what the press has reported. A full story needs more: the three checks further down.",
     registerTitle: "The register",
-    registerLead:
-      "One sourced fact per person. Being listed here does not mean a fighter has joined, endorsed or will appear in the game.",
-    registerNote:
-      "This list is incomplete, and much of moraingy never reaches the press. Young athletes are left out. If you are named here and want a correction or removal, tell us.",
-    groups: {
-      active: ["Active", "A documented bout in the last twelve months."],
-      unconfirmed: ["Not confirmed active", "No documented bout in the last twelve months. That is not proof of retirement."],
-      retired: ["Retired", "A last bout has been reported."],
-    },
-    discipline: { moraingy: "Moraingy", kickboxing: "Kickboxing", mma: "MMA" },
+    registerLead: "Real fighters named in the press, with one sourced fact each.",
+    registerLink: "Search the register",
     stepsTitle: "What a story needs before it appears",
     steps: [
       ["Evidence", "Dated sources that a reader can check. If accounts disagree, the disputed part stays out."],

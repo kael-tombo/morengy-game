@@ -6,7 +6,7 @@
 
 - [ ] Every key in `content/approvals.json` approved and logged in [DECISIONS.md](DECISIONS.md)
 - [ ] Domain chosen and `SITE_URL` set
-- [ ] Either a form provider connected and tested with fake addresses, or the closed pages accepted for launch
+- [ ] A form provider connected and tested with fake addresses. Required while the fighter register is in the site
 - [ ] If the waitlist opens: confirmation email, unsubscribe and a retention period
 - [ ] Shared rate limit at the host
 - [ ] Checked on a modest Android phone, an iPhone and one screen reader

@@ -12,6 +12,7 @@ export const routes = [
   "/fighters",
   "/arenas",
   "/legacy",
+  "/legacy/register",
   "/roadmap",
   "/news",
   "/gallery",

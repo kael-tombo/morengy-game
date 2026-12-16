@@ -16,7 +16,8 @@ All are reversible and were made under the v3 brief. "Founder" marks the ones th
 | 10 | No map, trailer, social links, countdown or structured data for the game | No verified facts behind them | |
 | 11 | Founder and studio names are left out of About | Not supplied as approved public copy | Yes |
 | 12 | Next 16, React 19, no Tailwind or animation library | A new app should start on current versions; the design is small enough for plain CSS | |
-| 13 | Legacy lists 37 real fighters as one sourced fact each, at the founder's request on 16 December 2026 | The brief kept research names private; the founder chose to show them. No portrait, biography, ranking or game role | Yes: approve `fighterRegister` before production |
+| 13 | The register lists 37 real fighters as one sourced fact each, at the founder's request on 16 December 2026 | The brief kept research names private; the founder chose to show them. No portrait, biography, ranking or game role | Yes: approve `fighterRegister` before production |
+| 14 | Production is refused while the register is in the site and no private contact form is open | People named there need a way to ask for a correction or removal that is not a public GitHub issue | |
 
 ## Approval record
 
