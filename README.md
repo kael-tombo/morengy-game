@@ -94,6 +94,8 @@ morengy-game/
 
 ## 🗺️ Roadmap
 
+**New production planning (18 December 2026):** [90-day multiplatform launch decision pack](Docs/Production/2026-12-18-90-day-multiplatform/README.md) — proposed PS5, PS4, mobile and PC release strategy, pending build/platform gates.
+
 - [ ] Phase 1: Core concept art, logo, and lore writing  
 - [ ] Phase 2: Combat system prototype (movement, hitbox, animation)  
 - [ ] Phase 3: 3D modeling & animation of fighters  
