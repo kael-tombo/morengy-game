@@ -1,206 +1,412 @@
-"use client";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { HeroSection } from "@/components/game/HeroSection";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ButtonLink } from "@/components/ui/Button";
+import { FighterCard } from "@/components/fighters/FighterCard";
+import { RegionCard } from "@/components/world/RegionCard";
+import { NewsCard } from "@/components/news/NewsCard";
+import { getPublishedFighters } from "@/data/fighters";
+import { regions } from "@/data/regions";
+import { articles } from "@/data/news";
+import { gameModes } from "@/data/heritage";
+import { brand } from "@/lib/brand";
+import {
+  BookOpen,
+  Compass,
+  Crown,
+  Globe2,
+  HeartHandshake,
+  Landmark,
+  ScrollText,
+  Swords,
+} from "lucide-react";
 
-import { motion } from "framer-motion";
-import { HeroSection } from "@/components/HeroSection";
-import { SectionHeading } from "@/components/SectionHeading";
-import { FighterCard } from "@/components/FighterCard";
-import { NewsCard } from "@/components/NewsCard";
-import { fighters } from "@/data/fighters";
-import { newsPosts } from "@/data/news";
-import { Swords, Globe, Users, Gamepad2 } from "lucide-react";
+export const metadata: Metadata = {
+  title: `${brand.name} — ${brand.subtitle}`,
+  description: `${brand.slogan} Discover MORAINGY, the Malagasy fighting game preserving Madagascar's martial heritage — its traditions, fighters and the stories of generations.`,
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
-  const featuredFighters = fighters.slice(0, 3);
-  const latestNews = newsPosts.slice(0, 3);
+  const featuredFighters = getPublishedFighters().slice(0, 3);
+  const featuredRegions = regions.slice(0, 3);
+  const latestNews = articles.slice(0, 3);
 
   return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <HeroSection
-        title="The Malagasy Fighting Spirit"
-        subtitle="Experience the ancient combat tradition of northern Madagascar in an epic fighting game that honors cultural heritage"
-        primaryCTA={{ text: "Discover Morengy", href: "/about" }}
-        secondaryCTA={{ text: "Join the Project", href: "/contact" }}
-        showVideo={true}
-      />
+    <div>
+      {/* 01 — Cinematic hero */}
+      <HeroSection />
 
-      {/* Introduction Section */}
-      <section className="py-20 bg-morengy-dark-bg">
-        <div className="container mx-auto px-4">
+      {/* 02 — The soul of MORAINGY */}
+      <section id="mission" className="section bg-moraingy-obsidian">
+        <div className="container-page">
           <SectionHeading
-            title="Welcome to MORENGY"
-            subtitle="Where tradition meets innovation"
+            eyebrow="The Soul of MORAINGY"
+            title="More Than a Fight. A Living Heritage."
+            subtitle="MORAINGY exists to remember, celebrate and transmit Madagascar's martial heritage — from the southernmost communities to the northernmost villages."
           />
-
-          <div className="max-w-4xl mx-auto text-center mb-16">
-            <motion.p
-              className="text-lg text-morengy-white/80 leading-relaxed"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              MORENGY is more than a fighting game—it&apos;s a celebration of
-              Malagasy culture and the warrior spirit of northern Madagascar.
-              This traditional combat sport has been passed down through
-              generations, combining physical prowess, strategic thinking, and
-              deep cultural significance. Now, we&apos;re bringing this rich heritage
-              to the world through interactive entertainment.
-            </motion.p>
+          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
+            {[
+              {
+                icon: <ScrollText aria-hidden />,
+                title: "Remember the Past",
+                text: "Honor historical fighters and forgotten legends whose names deserve to survive.",
+              },
+              {
+                icon: <Swords aria-hidden />,
+                title: "Celebrate Today",
+                text: "Present contemporary fighters and emerging athletes with accuracy and respect.",
+              },
+              {
+                icon: <Globe2 aria-hidden />,
+                title: "Pass It On",
+                text: "Connect the diaspora and inspire new generations through a game they can be proud of.",
+              },
+            ].map((item) => (
+              <div key={item.title} className="card p-6 text-center">
+                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-moraingy-gold/40 bg-moraingy-gold/10 text-moraingy-gold">
+                  {item.icon}
+                </div>
+                <h3 className="font-display text-lg font-semibold text-moraingy-ivory">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-moraingy-ivory/70">
+                  {item.text}
+                </p>
+              </div>
+            ))}
           </div>
-
-          {/* Feature Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
-            <FeatureCard
-              icon={<Swords size={40} />}
-              title="Authentic Combat"
-              description="Experience fighting styles based on real Morengy techniques and traditions"
-            />
-            <FeatureCard
-              icon={<Globe size={40} />}
-              title="Cultural Heritage"
-              description="Immerse yourself in the rich history and customs of northern Madagascar"
-            />
-            <FeatureCard
-              icon={<Users size={40} />}
-              title="Legendary Fighters"
-              description="Play as historical masters and modern champions, each with unique styles"
-            />
-            <FeatureCard
-              icon={<Gamepad2 size={40} />}
-              title="Epic Battles"
-              description="Engage in dynamic fights across authentic Malagasy arenas and landscapes"
-            />
+          <div className="mt-12 text-center">
+            <ButtonLink href="/about" variant="secondary">
+              Discover Our Heritage
+            </ButtonLink>
           </div>
         </div>
       </section>
 
-      {/* Featured Fighters Section */}
-      <section className="py-20 bg-morengy-black">
-        <div className="container mx-auto px-4">
+      {/* 03 — Featured fighters */}
+      <section className="section border-y border-moraingy-gold/10 bg-moraingy-deep">
+        <div className="container-page">
           <SectionHeading
+            eyebrow="The Roster"
             title="Featured Fighters"
-            subtitle="Meet the warriors who define the spirit of Morengy"
+            subtitle="Concept characters from the game's design work — clearly marked. Verified real fighters appear here only after research and clearance."
           />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-            {featuredFighters.map((fighter, index) => (
-              <motion.div
-                key={fighter.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.2 }}
-              >
-                <FighterCard fighter={fighter} />
-              </motion.div>
+          <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-3">
+            {featuredFighters.map((fighter) => (
+              <FighterCard key={fighter.id} fighter={fighter} />
             ))}
           </div>
-
-          <motion.div
-            className="text-center mt-12"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-          >
-            <a
-              href="/fighters"
-              className="inline-block px-8 py-4 bg-morengy-green hover:bg-morengy-green-dark text-white font-montserrat font-bold rounded-lg transition-all duration-300 transform hover:scale-105"
-            >
-              View All Fighters
-            </a>
-          </motion.div>
+          <div className="mt-12 text-center">
+            <ButtonLink href="/fighters">Explore the Fighters</ButtonLink>
+          </div>
         </div>
       </section>
 
-      {/* Latest News Section */}
-      <section className="py-20 bg-morengy-dark-bg">
-        <div className="container mx-auto px-4">
+      {/* 04 — Explore Madagascar */}
+      <section className="section bg-moraingy-obsidian">
+        <div className="container-page">
           <SectionHeading
-            title="Latest News"
-            subtitle="Stay updated on game development, fighters, and cultural events"
+            eyebrow="The Island"
+            title="Explore Madagascar"
+            subtitle="From the extreme north to the far south — a national world of regions, traditions and proposed arenas. Accessible as a list, by design."
           />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-            {latestNews.map((post) => (
-              <NewsCard key={post.id} post={post} />
+          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
+            {featuredRegions.map((region) => (
+              <RegionCard key={region.id} region={region} />
             ))}
           </div>
-
-          <motion.div
-            className="text-center mt-12"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-          >
-            <a
-              href="/news"
-              className="inline-block px-8 py-4 bg-morengy-red hover:bg-morengy-red-dark text-white font-montserrat font-bold rounded-lg transition-all duration-300 transform hover:scale-105"
-            >
-              Read All News
-            </a>
-          </motion.div>
+          <div className="mt-12 text-center">
+            <ButtonLink href="/world" variant="secondary">
+              <Compass aria-hidden size={18} />
+              Explore All Regions
+            </ButtonLink>
+          </div>
         </div>
       </section>
 
-      {/* Call to Action Section */}
-      <section className="py-20 bg-gradient-to-br from-morengy-red-dark via-morengy-black to-morengy-green-dark relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-morengy-red/20 via-transparent to-morengy-green/20" />
-        <div className="container mx-auto px-4 relative z-10">
-          <motion.div
-            className="max-w-3xl mx-auto text-center"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-montserrat font-black text-morengy-white mb-6">
-              Join the MORENGY Movement
-            </h2>
-            <p className="text-lg text-morengy-white/80 mb-8">
-              Be part of preserving and celebrating Malagasy culture. Whether
-              you&apos;re a gamer, cultural enthusiast, or supporter of authentic
-              representation in media, there&apos;s a place for you in our community.
+      {/* 05 — Gameplay experience */}
+      <section className="section border-y border-moraingy-gold/10 bg-moraingy-deep">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="The Game"
+            title="The MORAINGY Experience"
+            subtitle="Traditional combat at its core, with modes planned across the development roadmap. Statuses are honest — nothing is claimed as released."
+          />
+          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
+            {gameModes.slice(0, 6).map((mode) => (
+              <div key={mode.id} className="card p-6">
+                <h3 className="font-display text-base font-semibold text-moraingy-ivory">
+                  {mode.name}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-moraingy-ivory/70">
+                  {mode.description.en}
+                </p>
+                <p className="mt-3 text-xs italic text-moraingy-stone">
+                  {mode.statusNote}
+                </p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-12 text-center">
+            <ButtonLink href="/game">Discover the Game</ButtonLink>
+          </div>
+        </div>
+      </section>
+
+      {/* 06 — Generations of legends */}
+      <section className="section bg-moraingy-obsidian">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="The Lineage"
+            title="Generations of Legends"
+            subtitle="Every fighter deserves remembrance — not only the famous ones."
+          />
+          <div className="mx-auto grid max-w-4xl gap-4 sm:grid-cols-2">
+            {[
+              {
+                title: "The Ancestors",
+                text: "The origins of the practice, carried in oral memory and community tradition.",
+              },
+              {
+                title: "The Forgotten Legends",
+                text: "Village champions and regional masters whose names time almost erased.",
+              },
+              {
+                title: "The Living Legends",
+                text: "Contemporary fighters and mentors who carry the tradition today.",
+              },
+              {
+                title: "The New Generation",
+                text: "Emerging adult athletes who will write the next chapters.",
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="card card-hover border-l-4 border-l-moraingy-gold/60 p-6"
+              >
+                <h3 className="font-display text-lg font-semibold text-moraingy-gold">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-moraingy-ivory/70">
+                  {item.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 07 — Hall of Legends */}
+      <section className="section border-y border-moraingy-gold/10 bg-moraingy-deep">
+        <div className="container-page grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <SectionHeading
+              align="left"
+              eyebrow="The Archive"
+              title="Hall of Legends"
+              subtitle="The in-game cultural archive — an interactive museum of verified biographies, memorials and heritage galleries."
+            />
+            <p className="-mt-6 text-moraingy-ivory/70">
+              Basic verified biographies and memorials will always be free. No
+              fighter&apos;s remembrance will ever be hidden behind a payment or a
+              skill gate.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="/contact"
-                className="px-8 py-4 bg-morengy-red hover:bg-morengy-red-dark text-white font-montserrat font-bold rounded-lg transition-all duration-300 transform hover:scale-105"
-              >
-                Get Involved
-              </a>
-              <a
-                href="/about"
-                className="px-8 py-4 bg-morengy-white/10 hover:bg-morengy-white/20 border-2 border-morengy-white text-white font-montserrat font-bold rounded-lg transition-all duration-300 transform hover:scale-105"
-              >
-                Learn More
-              </a>
+            <ul className="mt-6 space-y-3 text-sm text-moraingy-ivory/70">
+              <li className="flex gap-3">
+                <Landmark aria-hidden className="mt-0.5 shrink-0 text-moraingy-gold" size={18} />
+                Regional and generational galleries
+              </li>
+              <li className="flex gap-3">
+                <BookOpen aria-hidden className="mt-0.5 shrink-0 text-moraingy-gold" size={18} />
+                Verified biographies with source attribution
+              </li>
+              <li className="flex gap-3">
+                <Crown aria-hidden className="mt-0.5 shrink-0 text-moraingy-gold" size={18} />
+                Memorials to fighters whose stories deserve to survive
+              </li>
+            </ul>
+            <div className="mt-8">
+              <ButtonLink href="/legends" variant="secondary">
+                Enter the Hall of Legends
+              </ButtonLink>
             </div>
-          </motion.div>
+          </div>
+          <div className="relative overflow-hidden rounded-md border border-moraingy-gold/20">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/media/concept/hall-of-legends.webp"
+              alt="Concept art of a quiet heritage exhibition hall with non-identifying silhouettes"
+              className="aspect-[4/3] w-full object-cover"
+              loading="lazy"
+            />
+            <p className="absolute bottom-3 left-3 rounded-full border border-moraingy-gold/60 bg-moraingy-deep/85 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-moraingy-gold">
+              Concept art
+            </p>
+          </div>
         </div>
       </section>
+
+      {/* 08 — Message to the diaspora */}
+      <section className="section bg-moraingy-obsidian">
+        <div className="container-page max-w-4xl text-center">
+          <SectionHeading
+            eyebrow="Across the Oceans"
+            title="A Message to the Diaspora"
+            subtitle="For Malagasy families everywhere — and for the children growing up far from the island."
+          />
+          <p className="mx-auto max-w-2xl leading-relaxed text-moraingy-ivory/80">
+            MORAINGY is built so a child born abroad can discover where their
+            family comes from — through language, fighters, landscapes, music
+            and traditions. It connects families and generations to Madagascar,
+            one story at a time.
+          </p>
+          <div className="mt-8">
+            <ButtonLink href="/diaspora" variant="secondary">
+              <HeartHandshake aria-hidden size={18} />
+              Discover the Diaspora Experience
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+
+      {/* 09 — Roadmap summary */}
+      <section className="section border-t border-moraingy-gold/10 bg-moraingy-deep">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="The Road"
+            title="From First Prototype to National Legacy"
+            subtitle="A long-term roadmap with honest statuses — planning targets, not guaranteed delivery dates."
+          />
+          <div className="mx-auto max-w-3xl space-y-3">
+            {[
+              { phase: "Foundations", note: "Research, brand and audit — in progress" },
+              { phase: "First playable combat", note: "Two fighters, one arena — proposed" },
+              { phase: "Cultural vertical slice", note: "Polished prototype — proposed" },
+              { phase: "First mobile edition", note: "Offline gameplay, training, tournaments — proposed" },
+              { phase: "National expansion", note: "Regions, traditions, Hall of Legends — proposed" },
+              { phase: "International edition", note: "PC, multiplayer, diaspora — subject to resources" },
+            ].map((item, i) => (
+              <div
+                key={item.phase}
+                className="flex items-center gap-4 border-l-2 border-moraingy-gold/30 pl-5"
+              >
+                <span className="font-accent text-sm tracking-widest text-moraingy-gold">
+                  {String(i).padStart(2, "0")}
+                </span>
+                <div>
+                  <p className="font-semibold text-moraingy-ivory">{item.phase}</p>
+                  <p className="text-sm text-moraingy-stone">{item.note}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-12 text-center">
+            <ButtonLink href="/roadmap" variant="secondary">
+              Read the Full Roadmap
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+
+      {/* 10 — Media + 11 — Community in one band */}
+      <section className="section bg-moraingy-obsidian">
+        <div className="container-page grid items-start gap-12 lg:grid-cols-2">
+          <div>
+            <SectionHeading
+              align="left"
+              eyebrow="The Studio"
+              title="Development Journal"
+              subtitle="Real milestones from the project's own history — no fabricated announcements."
+            />
+            <div className="space-y-5">
+              {latestNews.map((post) => (
+                <NewsCard key={post.id} post={post} />
+              ))}
+            </div>
+          </div>
+          <div>
+            <SectionHeading
+              align="left"
+              eyebrow="Take Part"
+              title="Help Preserve the Legacy"
+              subtitle="Fighters, families, historians, photographers, translators, artists and players — the project grows with its community."
+            />
+            <div className="card p-8">
+              <ul className="space-y-4 text-sm leading-relaxed text-moraingy-ivory/75">
+                <li>
+                  <strong className="text-moraingy-gold">Nominate a fighter.</strong>{" "}
+                  Share a documented name and story so it can be researched and
+                  remembered.
+                </li>
+                <li>
+                  <strong className="text-moraingy-gold">Contribute knowledge.</strong>{" "}
+                  Regional traditions, historical context, language review —
+                  every verified contribution counts.
+                </li>
+                <li>
+                  <strong className="text-moraingy-gold">Follow development.</strong>{" "}
+                  The waitlist opens when a real build is ready to test.
+                </li>
+              </ul>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <ButtonLink href="/community/submit-fighter">
+                  Submit a Fighter
+                </ButtonLink>
+                <ButtonLink href="/community" variant="secondary">
+                  Join the Community
+                </ButtonLink>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 12 — Final CTA */}
+      <section className="relative overflow-hidden border-t border-moraingy-gold/15 bg-moraingy-deep">
+        <div
+          aria-hidden
+          className="absolute inset-0 opacity-25"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/media/concept/concept-board.webp"
+            alt=""
+            className="h-full w-full object-cover"
+            loading="lazy"
+          />
+          <div className="absolute inset-0 hero-overlay" />
+        </div>
+        <div className="container-page relative py-24 text-center">
+          <h2 className="text-4xl text-moraingy-ivory md:text-5xl">
+            {brand.slogan}
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-moraingy-ivory/80">
+            Follow the journey, nominate a fighter, or simply stay curious about
+            Madagascar&apos;s martial heritage.
+          </p>
+          <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
+            <ButtonLink href="/waitlist" size="lg">
+              Join the Waitlist
+            </ButtonLink>
+            <ButtonLink href="/news" variant="secondary" size="lg">
+              Follow Development
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+
+      {/* Hidden fallback link for crawlers to key sections */}
+      <nav aria-hidden className="sr-only">
+        <Link href="/game">The Game</Link>
+        <Link href="/fighters">Fighters</Link>
+        <Link href="/world">Explore Madagascar</Link>
+        <Link href="/legends">Hall of Legends</Link>
+        <Link href="/media">Media</Link>
+        <Link href="/news">News</Link>
+        <Link href="/roadmap">Roadmap</Link>
+      </nav>
     </div>
-  );
-}
-
-interface FeatureCardProps {
-  icon: React.ReactNode;
-  title: string;
-  description: string;
-}
-
-function FeatureCard({ icon, title, description }: FeatureCardProps) {
-  return (
-    <motion.div
-      className="bg-morengy-black border border-morengy-red/30 rounded-lg p-6 text-center hover:border-morengy-green/50 transition-all duration-300"
-      whileHover={{ y: -5 }}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-    >
-      <div className="text-morengy-red mb-4 flex justify-center">{icon}</div>
-      <h3 className="text-xl font-montserrat font-bold text-morengy-white mb-2">
-        {title}
-      </h3>
-      <p className="text-morengy-white/70 text-sm">{description}</p>
-    </motion.div>
   );
 }

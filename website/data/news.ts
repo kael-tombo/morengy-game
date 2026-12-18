@@ -1,64 +1,76 @@
-import { NewsPost } from "@/types";
+import type { Article } from "@/types";
 
-export const newsPosts: NewsPost[] = [
+/**
+ * Development journal.
+ * Every entry references verifiable repository milestones (Git history).
+ * No fabricated events, collaborations, claims or dates.
+ */
+export const articles: Article[] = [
   {
-    id: "1",
-    title: "MORENGY Game Development Officially Announced",
+    id: "n-001",
+    slug: "website-transformation-national-vision",
+    title: "A National Vision for the Official Website",
     summary:
-      "We are proud to announce the development of MORENGY, a fighting game celebrating the rich martial arts heritage of northern Madagascar.",
-    content:
-      "After months of research and collaboration with cultural experts from Madagascar, we are excited to officially announce MORENGY - a fighting game that honors the traditional combat sport from northern Madagascar. Our mission is to bring this incredible cultural heritage to a global audience while maintaining authenticity and respect for Malagasy traditions.",
-    category: "Game Development",
-    publishDate: "2024-11-01",
+      "The official website is being transformed to reflect MORAINGY's national mission: preserving fighter legacy from the southernmost communities to the northernmost villages, across generations.",
+    content: [
+      "On 17 December 2026 the project adopted a national vision. MORAINGY now aims to represent fighters from across the whole of Madagascar — every region, every generation — and to serve the diaspora as well as players at home.",
+      "The website is being rebuilt as the official digital home of the game. It now clearly separates verified cultural information from the game's fictional content, presents an honest development status, and introduces new experiences: national exploration, a Hall of Legends, a heritage library, and a roadmap from first prototype to long-term vision.",
+      "This journal entry is published as part of that transformation. Dates and milestones reference the project's own repository history.",
+    ],
+    category: "OFFICIAL_ANNOUNCEMENT",
+    publishDate: "2026-12-18",
+    author: "MORAINGY Team",
+    relatedArticleSlugs: ["vision-expansion-national-scope"],
   },
   {
-    id: "2",
-    title: "Meet the Legendary Fighters of MORENGY",
+    id: "n-002",
+    slug: "vision-expansion-national-scope",
+    title: "From Northern Roots to a National Mission",
     summary:
-      "Discover the diverse roster of fighters from traditional masters to modern champions, each representing unique regions and fighting styles of northern Madagascar.",
-    content:
-      "Our fighter roster combines legendary historical figures and contemporary champions. Each character has been carefully crafted with input from Malagasy historians and martial arts practitioners. From Randriana's swift Tsikafara style to Volamena's modern fusion techniques, every fighter tells a story of Malagasy resilience and pride.",
-    category: "Fighters",
-    publishDate: "2024-10-28",
+      "On 17 December 2026 the founder expanded the project vision: preserve every fighter's legacy, across the whole country, for future generations and the diaspora.",
+    content: [
+      "MORAINGY began with a focus on the fighting traditions of northern Madagascar — and that heritage remains foundational. But on 17 December 2026 the founder set a broader mission: every fighter, every region, every generation.",
+      "The Game Design Bible v3.0 and Master Blueprint v2.0 record this vision. They propose research across the island's regions, a fighter legacy system from forgotten ancestors to emerging adult athletes, and a Hall of Legends where basic verified biographies are always free.",
+      "The research register in the design bible contains names gathered from 2025 and 2026 reporting. These are research candidates, not an approved roster. No real fighter will appear on this website or in the game without verification and clearance.",
+    ],
+    category: "CULTURAL_RESEARCH",
+    publishDate: "2026-12-17",
+    author: "MORAINGY Team",
+    relatedArticleSlugs: ["website-transformation-national-vision"],
   },
   {
-    id: "3",
-    title: "Preserving Malagasy Heritage Through Gaming",
+    id: "n-003",
+    slug: "combat-prototype-phase-one",
+    title: "Phase 1 Combat Prototype Milestone",
     summary:
-      "How MORENGY bridges traditional culture with modern interactive entertainment to preserve and celebrate Madagascar's fighting traditions.",
-    content:
-      "MORENGY is more than a game - it's a cultural preservation project. We are working closely with elders, fighters, and cultural organizations in northern Madagascar to ensure accurate representation of Morengy traditions, including ceremonial aspects, traditional music, and the social significance of combat sports in Malagasy communities.",
-    category: "Cultural Heritage",
-    publishDate: "2024-10-20",
+      "The Unity project completed its first wave of core combat systems in November 2025: movement, attacks, blocking, damage, AI opponents and match flow.",
+    content: [
+      "In November 2025 the Unity implementation reached its Phase 1 milestone: core character systems, a combat system with combos and grappling, AI opponents with difficulty levels, match flow, career scaffolding, HUD, pause menu and audio management.",
+      "This is an in-development prototype milestone, not a release. Visual assets were recorded as 0% complete at that stage, and the prototype has not yet been independently build-tested against the current vision.",
+      "The next game milestones — first playable combat with two fighters and one arena, then a cultural vertical slice — are tracked on the roadmap page.",
+    ],
+    category: "TECHNICAL_MILESTONE",
+    publishDate: "2025-11-13",
+    author: "MORAINGY Team",
+    relatedArticleSlugs: [],
   },
   {
-    id: "4",
-    title: "Behind the Arenas: Locations That Tell Stories",
+    id: "n-004",
+    slug: "first-website-published",
+    title: "The Project's First Website Goes Live",
     summary:
-      "Explore the authentic arenas featured in MORENGY, from village squares to coastal platforms, each inspired by real locations in northern Madagascar.",
-    content:
-      "Every arena in MORENGY is based on real locations where Morengy matches traditionally take place. We've recreated the atmosphere of village gathering spaces, coastal arenas with ocean views, and highland platforms surrounded by lush vegetation. Each environment reflects the diverse geography of northern Madagascar.",
-    category: "Game Development",
-    publishDate: "2024-10-15",
-  },
-  {
-    id: "5",
-    title: "Community Spotlight: Modern Morengy Champions",
-    summary:
-      "Meet the current generation of Morengy fighters keeping the tradition alive in 21st century Madagascar.",
-    content:
-      "Today's Morengy champions are bringing new energy to this ancient tradition. Fighters like Volamena and Ravaka are not only competing but also teaching, organizing youth programs, and using social media to share Malagasy culture with the world. Their dedication ensures that Morengy will thrive for generations to come.",
-    category: "Fighters",
-    publishDate: "2024-10-10",
-  },
-  {
-    id: "6",
-    title: "The Music and Rhythm of Combat",
-    summary:
-      "Discover how traditional Malagasy music and drumming are integral to the MORENGY experience, both in real matches and in our game.",
-    content:
-      "In traditional Morengy, music isn't just background - it's part of the combat itself. Drummers and singers create rhythms that fighters synchronize with, creating a unique blend of martial arts and performance art. We're working with Malagasy musicians to authentically recreate this soundscape in the game.",
-    category: "Cultural Heritage",
-    publishDate: "2024-10-05",
+      "The first version of the project website was published in November 2025, introducing MORENGY and its mission.",
+    content: [
+      "The project's first website was published in November 2025. It introduced the game concept and the original northern-first mission.",
+      "That first version has now been superseded by the national MORAINGY experience. Its pages remain preserved in the repository's Git history.",
+    ],
+    category: "TECHNICAL_MILESTONE",
+    publishDate: "2025-11-09",
+    author: "MORAINGY Team",
+    relatedArticleSlugs: [],
   },
 ];
+
+export function getArticleBySlug(slug: string): Article | undefined {
+  return articles.find((a) => a.slug === slug);
+}

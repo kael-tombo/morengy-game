@@ -1,223 +1,46 @@
-# MORENGY - The Spirit of the North
+# MORAINGY — Official Website
 
-A professional, mobile-first Next.js website celebrating the traditional Malagasy combat game from northern Madagascar.
+The official website of **MORAINGY — The Living Legends of Madagascar**, a Malagasy fighting game dedicated to preserving, celebrating and transmitting Madagascar's martial heritage.
 
-## 🎮 About the Project
+> Every Fighter. Every Region. Every Generation.
 
-MORENGY is a fighting game and cultural preservation initiative that honors the martial arts heritage of northern Madagascar. This website serves as the central hub for game information, fighter profiles, cultural education, and community engagement.
+## Status
 
-## ✨ Features
+**The game is in development.** This website shows honest statuses, labeled concept art and verified-only content. No gameplay footage, no fake downloads, no fabricated claims.
 
-- **Responsive Design**: Mobile-first approach with full tablet and desktop support
-- **Cultural Authenticity**: All content vetted for accuracy and respect to Malagasy traditions
-- **Dynamic Fighter Profiles**: Interactive cards with detailed biographies and stats
-- **Interactive Timeline**: Visual history of Morengy from ancient origins to modern day
-- **News & Events**: Blog-style updates on development and cultural topics
-- **Media Gallery**: Lightbox-enabled gallery for arenas, fighters, and cultural content
-- **Contact Forms**: Functional forms for community engagement
-- **SEO Optimized**: Comprehensive meta tags, Open Graph, and structured data
-- **Smooth Animations**: Framer Motion animations throughout
-- **Accessibility**: ARIA roles, semantic HTML, keyboard navigation
+## Tech stack
 
-## 🛠️ Tech Stack
+- Next.js 15 (App Router), TypeScript, Tailwind CSS 3, Framer Motion, Lucide React
+- Static typed content datasets behind repository helpers (CMS-ready)
+- Vitest for content integrity and utility tests
 
-- **Framework**: Next.js 15 (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS with custom Malagasy color palette
-- **Animations**: Framer Motion
-- **Icons**: Lucide React
-- **Fonts**: Montserrat (headings), Poppins (body)
-
-## 🎨 Color Palette
-
-Inspired by the Malagasy flag:
-
-- **Red**: #C0392B (primary actions, highlights)
-- **Green**: #27AE60 (secondary actions, accents)
-- **White**: #F9F9F9 (text, backgrounds)
-- **Black**: #1A1A1A (backgrounds, text)
-- **Dark Background**: #0D0D0D (main background)
-
-## 📁 Project Structure
-
-```
-website/
-├── app/                    # Next.js app directory
-│   ├── about/             # About page
-│   ├── contact/           # Contact page
-│   ├── fighters/          # Fighters page with filters
-│   ├── gallery/           # Gallery with lightbox
-│   ├── game/              # Game info page
-│   ├── news/              # News & events page
-│   ├── layout.tsx         # Root layout with metadata
-│   ├── page.tsx           # Home page
-│   └── globals.css        # Global styles
-├── components/            # Reusable components
-│   ├── Navbar.tsx
-│   ├── Footer.tsx
-│   ├── HeroSection.tsx
-│   ├── FighterCard.tsx
-│   ├── Timeline.tsx
-│   ├── NewsCard.tsx
-│   └── SectionHeading.tsx
-├── data/                  # Static data files
-│   ├── fighters.ts        # Fighter profiles
-│   ├── news.ts           # News posts
-│   ├── timeline.ts       # Historical timeline
-│   └── gallery.ts        # Gallery items
-├── types/                 # TypeScript type definitions
-│   └── index.ts
-└── public/               # Static assets
-    └── gallery/          # Gallery images
-```
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js 18+ and npm
-
-### Installation
-
-1. Navigate to the website directory:
-   ```bash
-   cd website
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Run the development server:
-   ```bash
-   npm run dev
-   ```
-
-4. Open [http://localhost:3000](http://localhost:3000) in your browser
-
-## 📦 Build for Production
+## Getting started
 
 ```bash
-npm run build
-npm start
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build
+npm run typecheck  # TypeScript
+npm test           # vitest suite
 ```
 
-## 🌐 Deployment
+## Routes
 
-This project is optimized for deployment on Vercel:
+Primary: `/` `/game` `/fighters` `/fighters/[slug]` `/world` `/world/[regionSlug]` `/legends` `/media` `/news` `/news/[slug]` `/roadmap`
+Secondary: `/about` `/heritage` `/diaspora` `/community` `/community/submit-fighter` `/waitlist` `/faq` `/contact` `/credits` `/legal` `/privacy`
+Legacy redirect: `/gallery` → `/media`
 
-1. Push to GitHub
-2. Import repository in Vercel
-3. Deploy with default settings
+## Documentation
 
-## 🎯 Pages Overview
+Project memory lives in [`docs/`](./docs): project context, founder decisions, audit, master plan, design system, information architecture, content architecture, implementation backlog, worklog, decision log, source register, asset manifest, cultural governance, fighter verification, test report, release checklist and known limitations.
 
-### Home (`/`)
-- Hero section with dynamic background
-- Introduction to Morengy
-- Featured fighters
-- Latest news
-- Call-to-action sections
+## Content governance
 
-### About (`/about`)
-- Comprehensive Morengy history
-- Cultural significance
-- Interactive timeline
-- Regional fighting styles
-- Philosophy section
+- Real fighters appear only after identity verification, sourced biography and family/rights clearance. Today the public roster contains **only clearly labeled fictional concept characters**.
+- Every media asset carries a visible type label (concept art, gameplay, historical, etc.).
+- Basic Hall of Legends biographies and memorials are always free.
+- Contact, waitlist and nomination forms show honest unavailable states until real backends are configured.
 
-### Fighters (`/fighters`)
-- Full fighter roster
-- Filter by era and region
-- Interactive flip cards
-- Detailed stats and biographies
+## Brand configuration
 
-### Game (`/game`)
-- Gameplay mechanics
-- Game modes
-- Arena information
-- Media placeholders
-- Beta sign-up CTA
-
-### News (`/news`)
-- Blog-style post listing
-- Category filtering
-- Newsletter subscription
-- Upcoming events calendar
-
-### Gallery (`/gallery`)
-- Category-filtered media grid
-- Lightbox viewer
-- Navigation between items
-- Content submission CTA
-
-### Contact (`/contact`)
-- Contact form
-- Social media links
-- Ways to get involved
-- FAQ section
-
-## 🔄 Customization
-
-### Adding Fighters
-
-Edit `data/fighters.ts` to add new fighter profiles with stats, moves, and biography.
-
-### Adding News Posts
-
-Edit `data/news.ts` to add new blog posts with categories and dates.
-
-### Updating Timeline
-
-Edit `data/timeline.ts` to add historical events.
-
-### Styling
-
-- Modify `tailwind.config.ts` for color palette changes
-- Edit `app/globals.css` for global style adjustments
-
-## ♿ Accessibility
-
-- Semantic HTML throughout
-- ARIA labels on interactive elements
-- Keyboard navigation support
-- High contrast text
-- Focus indicators
-
-## 📱 Responsive Breakpoints
-
-- Mobile: < 768px
-- Tablet: 768px - 1024px
-- Desktop: > 1024px
-
-## 🧪 Testing Checklist
-
-- [ ] All pages load correctly
-- [ ] Navigation works on all screen sizes
-- [ ] Forms submit properly
-- [ ] Filters function correctly
-- [ ] Animations perform smoothly
-- [ ] Mobile menu works
-- [ ] Keyboard navigation
-- [ ] Screen reader compatibility
-
-## 📄 License
-
-This project celebrates Malagasy culture and is created with respect for traditional Morengy practitioners and cultural heritage.
-
-## 🤝 Contributing
-
-Contributions welcome! Please ensure:
-- Cultural accuracy and sensitivity
-- Code quality and documentation
-- Mobile-first responsive design
-- Accessibility standards
-
-## 📞 Contact
-
-For questions or collaboration: contact@morengy.com
-
----
-
-**🎭 Built with respect for Malagasy culture and heritage**
+All brand strings are centralized in `lib/brand.ts`. The provisional public spelling is **MORAINGY**; the legacy spelling MORENGY remains in repository names and package identifiers until the founder decides.

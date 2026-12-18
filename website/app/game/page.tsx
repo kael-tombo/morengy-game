@@ -1,336 +1,253 @@
 import type { Metadata } from "next";
-import { HeroSection } from "@/components/HeroSection";
-import { SectionHeading } from "@/components/SectionHeading";
-import { Gamepad2, Zap, Users, Trophy, Map, Music } from "lucide-react";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ButtonLink } from "@/components/ui/Button";
+import { FeatureStatusCard } from "@/components/game/FeatureStatusCard";
+import { ArenaCard } from "@/components/game/ArenaCard";
+import { Accordion } from "@/components/ui/Accordion";
+import { arenas } from "@/data/arenas";
+import { gameModes } from "@/data/heritage";
+import { brand } from "@/lib/brand";
+import {
+  Gamepad2,
+  Map,
+  Music,
+  ShieldCheck,
+  Swords,
+  Users,
+} from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Game Info",
+  title: "The Game",
   description:
-    "Learn about MORENGY gameplay mechanics, features, arenas, and what makes this fighting game unique.",
+    "Discover MORAINGY's gameplay vision: traditional Malagasy combat, proposed game modes, arena concepts and an honest development status. The game is in development — nothing is presented as released.",
+  alternates: { canonical: "/game" },
 };
+
+const faqs = [
+  {
+    id: "release",
+    question: "Is MORAINGY released?",
+    answer:
+      "No. MORAINGY is in development. The Unity project reached a Phase 1 combat prototype milestone in November 2025, and the current focus is foundations: cultural research, verification workflows and auditing the existing implementation. No release date is announced.",
+  },
+  {
+    id: "platforms",
+    question: "What platforms is the game planned for?",
+    answer:
+      "The plan targets Android first (offline, mobile-first), with PC and further platforms proposed for later phases, subject to resources and validation. These are planning targets, not commitments.",
+  },
+  {
+    id: "fighters",
+    question: "Will real fighters be playable in the game?",
+    answer:
+      "Real fighters will only appear as game characters with their identity verified and their explicit permission — including likeness, voice and commercial usage. The website currently shows only fictional concept characters.",
+  },
+  {
+    id: "cost",
+    question: "How much will the game cost?",
+    answer:
+      "No pricing has been decided. The design principle from the vision documents: core entry is free, basic Hall of Legends biographies and memorials are always free, and there is no pay-to-win.",
+  },
+  {
+    id: "authenticity",
+    question: "Is everything in the game historically accurate?",
+    answer:
+      "The project distinguishes verified history from fiction. Combat is a game adaptation inspired by documented traditions; the fictional story campaign is labeled as fiction. Cultural content is researched region by region and published with sources and uncertainty notes.",
+  },
+];
 
 export default function GamePage() {
   return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <HeroSection
-        title="Experience MORENGY"
-        subtitle="A fighting game that honors tradition while delivering modern gameplay"
-        primaryCTA={{ text: "Join Beta Waitlist", href: "/contact" }}
+    <div>
+      <PageHeader
+        eyebrow="The Game"
+        title="A Fighting Game Born in Madagascar"
+        subtitle="Responsive combat rooted in Malagasy martial traditions, a national world to explore, and a mission: preserve the legacy of every fighter."
+        image={{
+          src: "/media/concept/coastal-combat.webp",
+          alt: "Concept art of two fictional fighters facing each other in a coastal arena",
+          label: "Hero image is original concept artwork, not gameplay footage.",
+        }}
       />
 
-      {/* Overview Section */}
-      <section className="py-20 bg-morengy-dark-bg">
-        <div className="container mx-auto px-4">
+      {/* Overview */}
+      <section className="section bg-moraingy-obsidian">
+        <div className="container-page">
           <SectionHeading
-            title="Game Overview"
-            subtitle="Where cultural authenticity meets competitive fighting"
+            eyebrow="Overview"
+            title="Tradition Meets Responsive Combat"
           />
-
-          <div className="max-w-4xl mx-auto text-center mb-12">
-            <p className="text-lg text-morengy-white/80 leading-relaxed">
-              MORENGY combines the intensity of traditional fighting games with
-              the rich cultural heritage of Madagascar. Every fighter, arena,
-              and move is grounded in authentic Morengy traditions, creating an
-              experience that educates while it entertains.
+          <div className="mx-auto max-w-3xl space-y-4 text-moraingy-ivory/80 leading-relaxed">
+            <p>
+              {brand.name} is a combat game inspired by Moraingy, the Malagasy
+              fighting tradition — but it is first and foremost a game. Its
+              combat must feel responsive and enjoyable on its own, while its
+              cultural mission remains authentic on its own.
+            </p>
+            <p>
+              The design pillars from the Game Design Bible: combat,
+              authenticity, real fighters, geography, storytelling,
+              competition, preservation, accessibility and evolution. Fictional
+              content — story campaigns, game balance, invented characters — is
+              always clearly separated from factual heritage content.
+            </p>
+            <p>
+              The first playable target is deliberately small: two fighters, one
+              arena, core combat and a CPU opponent, validated on Android.
             </p>
           </div>
+        </div>
+      </section>
 
-          {/* Feature Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <FeatureCard
-              icon={<Gamepad2 size={32} />}
-              title="Dynamic Combat"
-              description="Fluid fighting mechanics inspired by real Morengy techniques, with combos, counters, and signature moves unique to each fighter."
+      {/* Core systems */}
+      <section className="section border-y border-moraingy-gold/10 bg-moraingy-deep">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Combat Design"
+            title="Core Combat & Systems"
+            subtitle="Planned systems with explicit statuses. 'Available' appears only when a verified build supports the claim."
+          />
+          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <FeatureStatusCard
+              icon={<Swords size={22} aria-hidden />}
+              title="Core Combat"
+              description="Movement, light and heavy strikes, defense, stamina and knock-downs — the foundation of the first playable prototype."
+              status="in-development"
+              statusNote="Phase 1 systems implemented in the Unity prototype; not yet independently build-validated."
             />
-            <FeatureCard
-              icon={<Users size={32} />}
-              title="Diverse Roster"
-              description="Play as historical legends and modern champions, each with authentic fighting styles from different regions of northern Madagascar."
+            <FeatureStatusCard
+              icon={<ShieldCheck size={22} aria-hidden />}
+              title="Regional Rulesets"
+              description="Traditional rules and regional variations researched and represented separately — never homogenized into one invented rule set."
+              status="planned"
+              statusNote="Research leads exist; verification is required first."
             />
-            <FeatureCard
-              icon={<Map size={32} />}
-              title="Authentic Arenas"
-              description="Battle in beautifully rendered locations based on real Morengy venues, from village squares to coastal platforms."
+            <FeatureStatusCard
+              icon={<Users size={22} aria-hidden />}
+              title="AI Opponents"
+              description="CPU opponents with difficulty levels and individual personalities, evolving across development phases."
+              status="prototype"
+              statusNote="Early AI systems exist in the Unity prototype."
             />
-            <FeatureCard
-              icon={<Music size={32} />}
-              title="Traditional Soundtrack"
-              description="Immersive audio featuring traditional Malagasy drums, instruments, and songs recorded with local musicians."
+            <FeatureStatusCard
+              icon={<Gamepad2 size={22} aria-hidden />}
+              title="Fighter Customization"
+              description="A proposed custom fictional fighter for career mode, with equipment, cosmetics and mentor relationships."
+              status="long-term"
             />
-            <FeatureCard
-              icon={<Trophy size={32} />}
-              title="Story Mode"
-              description="Experience the journey of a Morengy fighter through tournaments, rivalries, and the path to becoming a champion."
+            <FeatureStatusCard
+              icon={<Music size={22} aria-hidden />}
+              title="Rhythm & Sound"
+              description="Drum-driven presentation inspired by documented traditions, with licensed Malagasy music — always with rights."
+              status="planned"
             />
-            <FeatureCard
-              icon={<Zap size={32} />}
-              title="Online Battles"
-              description="Challenge players worldwide in ranked matches and tournaments, representing your chosen fighter and region."
+            <FeatureStatusCard
+              icon={<Map size={22} aria-hidden />}
+              title="National World"
+              description="An interactive island experience, regional chapters and proposed arena environments across all of Madagascar."
+              status="planned"
+              statusNote="Exploration starts as an accessible region list, not a required graphical map."
             />
           </div>
         </div>
       </section>
 
-      {/* Gameplay Mechanics */}
-      <section className="py-20 bg-morengy-black">
-        <div className="container mx-auto px-4">
+      {/* Game modes */}
+      <section className="section bg-moraingy-obsidian">
+        <div className="container-page">
           <SectionHeading
-            title="Gameplay Mechanics"
-            subtitle="Easy to learn, challenging to master"
+            eyebrow="Ways to Play"
+            title="Proposed Game Modes"
+            subtitle="From the first quick fight to a long-term online arena."
           />
-
-          <div className="max-w-5xl mx-auto space-y-8">
-            <MechanicCard
-              title="Strike System"
-              description="Morengy features a three-button strike system: Light, Medium, and Heavy attacks. Chain them together for devastating combos, or use them strategically to break through opponent defenses."
-              gradient="from-morengy-red to-morengy-red-dark"
-            />
-            <MechanicCard
-              title="Rhythm Counter"
-              description="Unique to MORENGY, the Rhythm Counter mechanic reflects the traditional role of drums in real matches. Time your attacks and blocks to the beat to gain power-ups and special move access."
-              gradient="from-morengy-green to-morengy-green-dark"
-            />
-            <MechanicCard
-              title="Honor System"
-              description="Your fighting style affects your Honor rating. Respectful combat, clean victories, and traditional techniques increase Honor, unlocking special cosmetics and arena access."
-              gradient="from-morengy-white/80 to-morengy-white/60"
-            />
-            <MechanicCard
-              title="Ancestral Spirit"
-              description="Build your Spirit meter through combat. When full, unleash your fighter's ultimate technique—a devastating move inspired by their regional fighting style and personal history."
-              gradient="from-morengy-red via-morengy-black to-morengy-green"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Arenas Section */}
-      <section className="py-20 bg-morengy-dark-bg">
-        <div className="container mx-auto px-4">
-          <SectionHeading
-            title="Battle Arenas"
-            subtitle="Fight in authentic Malagasy locations"
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            <ArenaCard
-              name="Antsiranana Village Square"
-              location="Antsiranana"
-              description="The heart of the community, surrounded by cheering spectators and traditional decorations. Sunset matches here are legendary, with the fading light casting dramatic shadows."
-            />
-            <ArenaCard
-              name="Sambava Coastal Platform"
-              location="Sambava"
-              description="A wooden platform overlooking the Indian Ocean. Feel the sea breeze and hear the waves crashing as you fight. Watch your footing—the platform has no boundaries."
-            />
-            <ArenaCard
-              name="Vohemar Sacred Ground"
-              location="Vohemar"
-              description="An ancient ceremonial site where the greatest fighters have tested themselves for generations. The arena is marked by standing stones and ancestral symbols."
-            />
-            <ArenaCard
-              name="Antalaha Forest Clearing"
-              location="Antalaha"
-              description="Deep in the vanilla forests, this natural arena is dappled with sunlight filtering through the canopy. Wildlife sounds create an immersive atmosphere."
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Game Modes */}
-      <section className="py-20 bg-morengy-black">
-        <div className="container mx-auto px-4">
-          <SectionHeading
-            title="Game Modes"
-            subtitle="Multiple ways to experience Morengy"
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-            <GameModeCard
-              title="Story Mode"
-              description="Follow the journey of each fighter from humble beginnings to championship glory."
-            />
-            <GameModeCard
-              title="Versus"
-              description="Local multiplayer battles—challenge your friends to see who truly masters Morengy."
-            />
-            <GameModeCard
-              title="Online Ranked"
-              description="Climb the global leaderboard and earn your place among the world's best fighters."
-            />
-            <GameModeCard
-              title="Training"
-              description="Master combos, practice timing, and learn the intricacies of each fighter's style."
-            />
-            <GameModeCard
-              title="Tournament"
-              description="Compete in bracket-style competitions, just like traditional Morengy events."
-            />
-            <GameModeCard
-              title="Cultural Archive"
-              description="Unlock and explore historical information, fighter biographies, and Malagasy traditions."
-            />
-            <GameModeCard
-              title="Rhythm Challenge"
-              description="Test your timing with drum-based mini-games that enhance your Rhythm Counter skills."
-            />
-            <GameModeCard
-              title="Custom Match"
-              description="Set your own rules, handicaps, and arena choices for unique battle experiences."
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Media Section */}
-      <section className="py-20 bg-morengy-dark-bg">
-        <div className="container mx-auto px-4">
-          <SectionHeading
-            title="Media & Screenshots"
-            subtitle="A glimpse into the world of MORENGY"
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {/* Trailer Placeholder */}
-            <div className="bg-morengy-black border border-morengy-red/30 rounded-lg overflow-hidden aspect-video flex items-center justify-center">
-              <div className="text-center">
-                <div className="text-6xl mb-4">🎬</div>
-                <p className="text-morengy-white/60">Game Trailer Coming Soon</p>
-              </div>
-            </div>
-
-            {/* Gameplay Demo Placeholder */}
-            <div className="bg-morengy-black border border-morengy-green/30 rounded-lg overflow-hidden aspect-video flex items-center justify-center">
-              <div className="text-center">
-                <div className="text-6xl mb-4">🎮</div>
-                <p className="text-morengy-white/60">
-                  Gameplay Demo Coming Soon
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Screenshot Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 max-w-5xl mx-auto">
-            {[1, 2, 3, 4].map((i) => (
-              <div
-                key={i}
-                className="bg-gradient-to-br from-morengy-red/20 to-morengy-green/20 border border-morengy-white/20 rounded-lg aspect-video flex items-center justify-center"
-              >
-                <span className="text-morengy-white/40">Screenshot {i}</span>
-              </div>
+          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {gameModes.map((mode) => (
+              <FeatureStatusCard
+                key={mode.id}
+                title={mode.name}
+                description={mode.description.en}
+                status={mode.status}
+                statusNote={mode.statusNote}
+              />
             ))}
           </div>
         </div>
       </section>
 
-      {/* Beta Sign-up CTA */}
-      <section className="py-20 bg-gradient-to-br from-morengy-red-dark via-morengy-black to-morengy-green-dark">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-montserrat font-black text-morengy-white mb-6">
-              Be Among the First to Play
-            </h2>
-            <p className="text-lg text-morengy-white/80 mb-8">
-              Sign up for early access to our mobile demo and be part of shaping
-              the future of MORENGY. Beta testers get exclusive fighter skins
-              and insider updates.
-            </p>
-            <a
-              href="/contact"
-              className="inline-block px-8 py-4 bg-morengy-green hover:bg-morengy-green-dark text-white font-montserrat font-bold rounded-lg transition-all duration-300 transform hover:scale-105"
-            >
-              Join Beta Waitlist
-            </a>
+      {/* Arenas */}
+      <section className="section border-t border-moraingy-gold/10 bg-moraingy-deep">
+        <div className="container-page">
+          <SectionHeading
+            eyebrow="Battle Grounds"
+            title="Arena Concepts"
+            subtitle="Proposed environments inspired by places across Madagascar. Every arena is a concept until built and shown in a development build."
+          />
+          <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {arenas.map((arena) => (
+              <ArenaCard key={arena.id} arena={arena} />
+            ))}
           </div>
         </div>
       </section>
-    </div>
-  );
-}
 
-interface FeatureCardProps {
-  icon: React.ReactNode;
-  title: string;
-  description: string;
-}
+      {/* Development status */}
+      <section className="section bg-moraingy-obsidian">
+        <div className="container-page max-w-4xl">
+          <SectionHeading
+            eyebrow="Honest Status"
+            title="Development Status"
+            subtitle="Where the project stands today."
+          />
+          <div className="card p-8">
+            <dl className="space-y-4 text-sm">
+              <div className="flex flex-col gap-1 border-b border-moraingy-gold/10 pb-4 sm:flex-row sm:justify-between">
+                <dt className="font-semibold text-moraingy-ivory">Unity combat prototype</dt>
+                <dd className="text-moraingy-ivory/70">
+                  Phase 1 core systems committed (Nov 2025) — not yet validated against the current vision.
+                </dd>
+              </div>
+              <div className="flex flex-col gap-1 border-b border-moraingy-gold/10 pb-4 sm:flex-row sm:justify-between">
+                <dt className="font-semibold text-moraingy-ivory">Visual assets</dt>
+                <dd className="text-moraingy-ivory/70">
+                  Concept art only. No in-game visuals yet.
+                </dd>
+              </div>
+              <div className="flex flex-col gap-1 border-b border-moraingy-gold/10 pb-4 sm:flex-row sm:justify-between">
+                <dt className="font-semibold text-moraingy-ivory">Fighter research</dt>
+                <dd className="text-moraingy-ivory/70">
+                  Research register in progress; zero names published or licensed yet.
+                </dd>
+              </div>
+              <div className="flex flex-col gap-1 border-b border-moraingy-gold/10 pb-4 sm:flex-row sm:justify-between">
+                <dt className="font-semibold text-moraingy-ivory">Public demo / trailer</dt>
+                <dd className="text-moraingy-ivory/70">
+                  None yet. No download buttons, no fake trailers.
+                </dd>
+              </div>
+              <div className="flex flex-col gap-1 sm:flex-row sm:justify-between">
+                <dt className="font-semibold text-moraingy-ivory">Next milestone</dt>
+                <dd className="text-moraingy-ivory/70">
+                  Phase 0 foundations, then a validated two-fighter prototype.
+                </dd>
+              </div>
+            </dl>
+            <div className="mt-7">
+              <ButtonLink href="/roadmap" variant="secondary">
+                View the Full Roadmap
+              </ButtonLink>
+            </div>
+          </div>
+        </div>
+      </section>
 
-function FeatureCard({ icon, title, description }: FeatureCardProps) {
-  return (
-    <div className="bg-morengy-black border border-morengy-red/30 rounded-lg p-6 hover:border-morengy-green/50 transition-colors duration-300">
-      <div className="text-morengy-red mb-4">{icon}</div>
-      <h3 className="text-xl font-montserrat font-bold text-morengy-white mb-3">
-        {title}
-      </h3>
-      <p className="text-morengy-white/70 text-sm leading-relaxed">
-        {description}
-      </p>
-    </div>
-  );
-}
-
-interface MechanicCardProps {
-  title: string;
-  description: string;
-  gradient: string;
-}
-
-function MechanicCard({ title, description, gradient }: MechanicCardProps) {
-  return (
-    <div className={`bg-gradient-to-r ${gradient} rounded-lg p-6 md:p-8`}>
-      <h3 className="text-2xl font-montserrat font-bold text-morengy-dark-bg mb-3">
-        {title}
-      </h3>
-      <p className="text-morengy-dark-bg/90 leading-relaxed">{description}</p>
-    </div>
-  );
-}
-
-interface ArenaCardProps {
-  name: string;
-  location: string;
-  description: string;
-}
-
-function ArenaCard({ name, location, description }: ArenaCardProps) {
-  return (
-    <div className="bg-morengy-black border border-morengy-green/30 rounded-lg overflow-hidden">
-      {/* Arena Image Placeholder */}
-      <div className="h-48 bg-gradient-to-br from-morengy-green/30 to-morengy-red/30 flex items-center justify-center">
-        <div className="text-4xl">🏟️</div>
-      </div>
-
-      {/* Arena Info */}
-      <div className="p-6">
-        <h3 className="text-xl font-montserrat font-bold text-morengy-white mb-2">
-          {name}
-        </h3>
-        <p className="text-morengy-green text-sm font-semibold mb-3">
-          📍 {location}
-        </p>
-        <p className="text-morengy-white/70 text-sm leading-relaxed">
-          {description}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-interface GameModeCardProps {
-  title: string;
-  description: string;
-}
-
-function GameModeCard({ title, description }: GameModeCardProps) {
-  return (
-    <div className="bg-morengy-dark-bg border border-morengy-red/30 rounded-lg p-4 hover:border-morengy-green/50 transition-colors duration-300">
-      <h4 className="font-montserrat font-bold text-morengy-white mb-2">
-        {title}
-      </h4>
-      <p className="text-morengy-white/70 text-xs leading-relaxed">
-        {description}
-      </p>
+      {/* FAQ */}
+      <section className="section border-t border-moraingy-gold/10 bg-moraingy-deep">
+        <div className="container-page max-w-3xl">
+          <SectionHeading eyebrow="Questions" title="Frequently Asked" />
+          <Accordion items={faqs} />
+        </div>
+      </section>
     </div>
   );
 }

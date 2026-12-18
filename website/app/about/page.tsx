@@ -1,214 +1,154 @@
 import type { Metadata } from "next";
-import { HeroSection } from "@/components/HeroSection";
-import { SectionHeading } from "@/components/SectionHeading";
-import { Timeline } from "@/components/Timeline";
-import { timelineEvents } from "@/data/timeline";
-import { motion } from "framer-motion";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ButtonLink } from "@/components/ui/Button";
+import { brand } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: "About MORENGY",
+  title: "About MORAINGY",
   description:
-    "Discover the rich history and cultural significance of Morengy, the traditional combat sport from northern Madagascar.",
+    "About MORAINGY: a Malagasy fighting game with a preservation mission. The game is the product; the heritage mission is its heart.",
+  alternates: { canonical: "/about" },
 };
+
+const values = [
+  {
+    title: "Pride",
+    text: "A game Malagasy players and families can be proud of, worldwide.",
+  },
+  {
+    title: "Respect",
+    text: "Fighters, families and traditions are represented with consent and accuracy.",
+  },
+  {
+    title: "Strength",
+    text: "Responsive combat that stands on its own as entertainment.",
+  },
+  {
+    title: "Memory",
+    text: "Every documented fighter deserves remembrance — not only champions.",
+  },
+  {
+    title: "Belonging",
+    text: "The diaspora and the next generation find themselves in the story.",
+  },
+  {
+    title: "Discovery",
+    text: "Players meet regions, traditions and histories they never knew.",
+  },
+];
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <HeroSection
-        title="The Legacy of MORENGY"
-        subtitle="A tradition forged through generations of Malagasy warriors"
+    <div>
+      <PageHeader
+        eyebrow="About"
+        title="A Game With a Mission"
+        subtitle="MORAINGY is a combat game born from Madagascar's martial heritage — enjoyable as a game on its own, authentic in its cultural mission on its own."
       />
 
-      {/* History Section */}
-      <section className="py-20 bg-morengy-dark-bg">
-        <div className="container mx-auto px-4">
-          <SectionHeading
-            title="What is Morengy?"
-            subtitle="More than combat—a cultural cornerstone of Malagasy life"
-          />
-
-          <div className="max-w-4xl mx-auto space-y-6 text-morengy-white/80 leading-relaxed">
+      <section className="section bg-moraingy-obsidian">
+        <div className="container-page max-w-3xl">
+          <SectionHeading eyebrow="Who We Are" title="Born in Madagascar. Built for the World." />
+          <div className="prose-moraingy text-lg">
             <p>
-              Morengy is a traditional form of bare-knuckle fighting that has
-              been practiced in northern Madagascar for centuries. Rooted in
-              the cultural fabric of Malagasy communities, Morengy is more than
-              just physical combat—it is a rite of passage, a test of courage,
-              and a way to resolve disputes while maintaining social harmony.
+              {brand.name} began in 2025 as MORENGY, a fighting game inspired
+              by the combat traditions of northern Madagascar. In December
+              2026 the founder expanded the vision:{" "}
+              <strong className="text-moraingy-gold">
+                preserve the legacy of every fighter, across the whole
+                country, for every generation — including the diaspora.
+              </strong>
             </p>
-
             <p>
-              Fights typically take place in village squares or designated
-              arenas, accompanied by traditional music and drumming. The rhythm
-              of the drums sets the pace of the match, creating a unique fusion
-              of martial arts and performance art. Spectators gather to witness
-              not only the physical prowess of the fighters but also their
-              honor, discipline, and respect for tradition.
+              The project is developed by a solo founder with AI assistance,
+              mobile-first, and grounded in research. The game itself is the
+              product: there is no marketplace, no sports platform, no
+              unrelated business — only the game and the heritage it carries.
             </p>
-
             <p>
-              In traditional Morengy, there are few rules: fighters use only
-              their fists, and matches continue until one fighter concedes or is
-              unable to continue. Despite the intensity, Morengy emphasizes
-              mutual respect—fighters often embrace after matches, and victories
-              are celebrated by the entire community.
-            </p>
-
-            <p>
-              Today, Morengy continues to thrive in northern Madagascar, with
-              both traditional village matches and organized tournaments that
-              attract fighters and spectators from across the region. Modern
-              champions carry forward the legacy of legendary fighters while
-              adapting the sport for new generations.
+              MORAINGY must be fun independently of its mission, and its
+              mission must be truthful independently of its commercial
+              success. That is why this website separates fiction from fact,
+              labels concept art, publishes only verified stories, and never
+              promises what does not yet exist.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Cultural Significance Section */}
-      <section className="py-20 bg-morengy-black">
-        <div className="container mx-auto px-4">
+      <section className="section border-y border-moraingy-gold/10 bg-moraingy-deep">
+        <div className="container-page">
           <SectionHeading
-            title="Cultural Significance"
-            subtitle="The social and spiritual dimensions of Morengy"
+            eyebrow="What We Carry"
+            title="The Values Behind the Game"
           />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            <SignificanceCard
-              title="Social Bonding"
-              description="Morengy brings communities together, strengthening social ties and providing a space for collective celebration and identity formation."
-            />
-            <SignificanceCard
-              title="Conflict Resolution"
-              description="Traditional matches serve as a honorable way to settle disputes, allowing individuals to defend their honor while avoiding prolonged feuds."
-            />
-            <SignificanceCard
-              title="Rite of Passage"
-              description="For young men in northern Madagascar, participating in Morengy is often a crucial step in the journey to adulthood and earning community respect."
-            />
-            <SignificanceCard
-              title="Cultural Preservation"
-              description="Morengy preserves ancient fighting techniques, ceremonial practices, and traditional music that have been passed down through generations."
-            />
-            <SignificanceCard
-              title="Physical Excellence"
-              description="The sport develops strength, agility, and endurance while teaching discipline, strategic thinking, and mental fortitude."
-            />
-            <SignificanceCard
-              title="Spiritual Connection"
-              description="Many fighters invoke ancestral spirits before matches, connecting the physical contest with deeper spiritual and cultural beliefs."
-            />
+          <div className="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {values.map((item) => (
+              <div key={item.title} className="card p-6">
+                <h3 className="font-display text-lg font-semibold text-moraingy-gold">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-moraingy-ivory/70">
+                  {item.text}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Timeline Section */}
-      <section className="py-20 bg-morengy-dark-bg">
-        <div className="container mx-auto px-4">
-          <SectionHeading
-            title="Historical Timeline"
-            subtitle="Journey through the evolution of Morengy from ancient tradition to modern sport"
-          />
-
-          <div className="max-w-5xl mx-auto mt-16">
-            <Timeline events={timelineEvents} />
-          </div>
-        </div>
-      </section>
-
-      {/* Regional Diversity Section */}
-      <section className="py-20 bg-morengy-black">
-        <div className="container mx-auto px-4">
-          <SectionHeading
-            title="Regional Fighting Styles"
-            subtitle="Each region of northern Madagascar has developed unique approaches to Morengy"
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <RegionCard
-              region="Antsiranana"
-              style="Tsikafara (Swift Strike)"
-              description="Known for lightning-fast movements and emphasis on agility over raw power. Fighters from this region are celebrated for their ability to dodge and counter with precision."
-            />
-            <RegionCard
-              region="Sambava"
-              style="Vaky Tany (Earth Breaker)"
-              description="Characterized by powerful, grounded strikes inspired by the strength of ocean waves. Fighters focus on overwhelming force and resilient defense."
-            />
-            <RegionCard
-              region="Vohemar"
-              style="Lohany Mahery (Mighty Head)"
-              description="Emphasizes strategic thinking and mental discipline. Matches are often slower-paced but showcase incredible tactical sophistication."
-            />
-            <RegionCard
-              region="Antalaha"
-              style="Ala-Nofy (Forest Dream)"
-              description="Mystical and unpredictable, inspired by forest animals. Fighters employ unorthodox movements that confuse and disorient opponents."
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Philosophy Section */}
-      <section className="py-20 bg-gradient-to-br from-morengy-red-dark via-morengy-black to-morengy-green-dark">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-montserrat font-black text-morengy-white mb-6">
-              The Morengy Philosophy
+      <section className="section bg-moraingy-obsidian">
+        <div className="container-page grid gap-12 lg:grid-cols-2">
+          <div>
+            <h2 className="mb-5 font-display text-2xl text-moraingy-ivory">
+              The Name
             </h2>
-            <blockquote className="text-xl italic text-morengy-white/90 border-l-4 border-morengy-red pl-6 my-8">
-              &quot;True strength is not measured by victory alone, but by the courage
-              to enter the arena, the honor shown to your opponent, and the
-              respect you earn from your community.&quot;
-            </blockquote>
-            <p className="text-morengy-white/80 leading-relaxed">
-              Morengy teaches that combat is a path to self-discovery and
-              community connection. Every match is an opportunity to demonstrate
-              bravery, test one&apos;s limits, and honor the ancestral traditions
-              that define Malagasy identity. Win or lose, fighters who embody
-              these values are celebrated as true champions.
-            </p>
+            <div className="prose-moraingy text-sm">
+              <p>
+                The provisional public brand is{" "}
+                <strong className="text-moraingy-gold">{brand.name}</strong>;
+                the legacy spelling {brand.legacyName} remains in repository
+                names and technical identifiers. The final spelling is a
+                founder decision — all brand strings are centralized so it can
+                change in one place.
+              </p>
+              <p className="font-display italic text-moraingy-gold/80">
+                &ldquo;{brand.heritageStatement}&rdquo; — provisional Malagasy
+                statement, pending linguistic review.
+              </p>
+            </div>
+          </div>
+          <div>
+            <h2 className="mb-5 font-display text-2xl text-moraingy-ivory">
+              Scope Today
+            </h2>
+            <ul className="space-y-3 text-sm leading-relaxed text-moraingy-ivory/75">
+              <li className="flex gap-3">
+                <span aria-hidden className="mt-2 h-1 w-4 shrink-0 bg-moraingy-gold/60" />
+                One video game, one website — no parallel products.
+              </li>
+              <li className="flex gap-3">
+                <span aria-hidden className="mt-2 h-1 w-4 shrink-0 bg-moraingy-gold/60" />
+                Offline, mobile-first combat as the first playable target.
+              </li>
+              <li className="flex gap-3">
+                <span aria-hidden className="mt-2 h-1 w-4 shrink-0 bg-moraingy-gold/60" />
+                A heritage archive that grows with verification, not deadlines.
+              </li>
+              <li className="flex gap-3">
+                <span aria-hidden className="mt-2 h-1 w-4 shrink-0 bg-moraingy-gold/60" />
+                Malagasy, French and English — translations reviewed by people.
+              </li>
+            </ul>
+            <div className="mt-7">
+              <ButtonLink href="/roadmap" variant="secondary">
+                See the Roadmap
+              </ButtonLink>
+            </div>
           </div>
         </div>
       </section>
-    </div>
-  );
-}
-
-interface SignificanceCardProps {
-  title: string;
-  description: string;
-}
-
-function SignificanceCard({ title, description }: SignificanceCardProps) {
-  return (
-    <div className="bg-morengy-dark-bg border border-morengy-red/30 rounded-lg p-6 hover:border-morengy-green/50 transition-colors duration-300">
-      <h3 className="text-xl font-montserrat font-bold text-morengy-white mb-3">
-        {title}
-      </h3>
-      <p className="text-morengy-white/70 text-sm leading-relaxed">
-        {description}
-      </p>
-    </div>
-  );
-}
-
-interface RegionCardProps {
-  region: string;
-  style: string;
-  description: string;
-}
-
-function RegionCard({ region, style, description }: RegionCardProps) {
-  return (
-    <div className="bg-morengy-dark-bg border-l-4 border-morengy-green p-6 rounded-r-lg">
-      <h3 className="text-2xl font-montserrat font-bold text-morengy-white mb-2">
-        {region}
-      </h3>
-      <p className="text-morengy-red font-semibold mb-3">{style}</p>
-      <p className="text-morengy-white/70 text-sm leading-relaxed">
-        {description}
-      </p>
     </div>
   );
 }
