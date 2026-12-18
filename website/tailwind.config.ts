@@ -1,52 +1,63 @@
 import type { Config } from "tailwindcss";
 
+/**
+ * MORAINGY design tokens.
+ * Palette per the transformation specification §7.1.
+ * See docs/DESIGN_SYSTEM.md for usage rules.
+ */
 const config: Config = {
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./data/**/*.{js,ts,jsx,tsx,mdx}",
+    "./lib/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
       colors: {
-        // Malagasy flag-inspired color palette
-        morengy: {
-          red: "#C0392B",
-          green: "#27AE60",
-          white: "#F9F9F9",
-          black: "#1A1A1A",
-          "dark-bg": "#0D0D0D",
-          "red-dark": "#922B21",
-          "green-dark": "#1E8449",
+        moraingy: {
+          obsidian: "#141A17",
+          deep: "#090D0B",
+          gold: "#C09B55",
+          bronze: "#80663D",
+          red: "#A74632",
+          forest: "#2F674D",
+          ivory: "#E9DFCA",
+          stone: "#9B9A90",
+          white: "#FFFFFF",
+        },
+        status: {
+          live: "#2F674D",
+          dev: "#C09B55",
+          planned: "#9B9A90",
+          vision: "#80663D",
         },
       },
       fontFamily: {
-        montserrat: ["Montserrat", "sans-serif"],
-        poppins: ["Poppins", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
+        accent: ["var(--font-accent)", "Impact", "sans-serif"],
+        body: ["var(--font-body)", "system-ui", "sans-serif"],
       },
-      animation: {
-        "fade-in": "fadeIn 0.5s ease-in-out",
-        "slide-up": "slideUp 0.6s ease-out",
-        "slide-down": "slideDown 0.6s ease-out",
-        "scale-in": "scaleIn 0.4s ease-out",
+      maxWidth: {
+        content: "72rem",
+      },
+      transitionTimingFunction: {
+        cinematic: "cubic-bezier(0.22, 1, 0.36, 1)",
       },
       keyframes: {
-        fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
+        "fade-up": {
+          "0%": { opacity: "0", transform: "translateY(16px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
         },
-        slideUp: {
-          "0%": { transform: "translateY(20px)", opacity: "0" },
-          "100%": { transform: "translateY(0)", opacity: "1" },
+        "slow-pan": {
+          "0%": { transform: "scale(1.05) translateX(0)" },
+          "100%": { transform: "scale(1.12) translateX(-1.5%)" },
         },
-        slideDown: {
-          "0%": { transform: "translateY(-20px)", opacity: "0" },
-          "100%": { transform: "translateY(0)", opacity: "1" },
-        },
-        scaleIn: {
-          "0%": { transform: "scale(0.95)", opacity: "0" },
-          "100%": { transform: "scale(1)", opacity: "1" },
-        },
+      },
+      animation: {
+        "fade-up": "fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both",
+        "slow-pan": "slow-pan 24s ease-in-out infinite alternate",
       },
     },
   },

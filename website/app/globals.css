@@ -2,16 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap');
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
 
 @layer base {
   * {
-    @apply border-morengy-black;
+    @apply border-moraingy-obsidian;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
-    @apply bg-morengy-dark-bg text-morengy-white font-poppins antialiased;
+    @apply bg-moraingy-obsidian text-moraingy-ivory font-body antialiased;
   }
 
   h1,
@@ -20,115 +31,113 @@
   h4,
   h5,
   h6 {
-    @apply font-montserrat font-bold;
+    @apply font-display font-semibold;
+  }
+
+  ::selection {
+    background-color: theme("colors.moraingy.gold");
+    color: theme("colors.moraingy.deep");
+  }
+
+  :focus-visible {
+    outline: 2px solid theme("colors.moraingy.gold");
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-content px-4 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-16 md:py-24;
+  }
+
+  .eyebrow {
+    @apply font-accent text-sm uppercase tracking-[0.25em] text-moraingy-gold;
+  }
+
+  .prose-moraingy {
+    @apply text-moraingy-ivory/85 leading-relaxed;
+  }
+
+  .prose-moraingy p + p {
+    @apply mt-4;
+  }
+
+  .card {
+    @apply rounded-md border border-moraingy-gold/15 bg-moraingy-deep/60;
+  }
+
+  .card-hover {
+    @apply transition-colors duration-300 hover:border-moraingy-gold/40;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilities                                                           */
+/* ------------------------------------------------------------------ */
+
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  /* Custom gradient backgrounds */
-  .gradient-red {
-    background: linear-gradient(135deg, #C0392B 0%, #922B21 100%);
-  }
-
-  .gradient-green {
-    background: linear-gradient(135deg, #27AE60 0%, #1E8449 100%);
-  }
-
-  .gradient-malagasy {
-    background: linear-gradient(135deg, #C0392B 0%, #922B21 50%, #27AE60 100%);
-  }
-
-  /* Hero video overlay */
+  /* Hero cinematic overlay */
   .hero-overlay {
     background: linear-gradient(
       to bottom,
-      rgba(13, 13, 13, 0.7) 0%,
-      rgba(13, 13, 13, 0.5) 50%,
-      rgba(13, 13, 13, 0.9) 100%
+      rgba(9, 13, 11, 0.82) 0%,
+      rgba(9, 13, 11, 0.55) 45%,
+      rgba(9, 13, 11, 0.92) 100%
     );
   }
 
-  /* Card hover effects */
-  .card-hover {
-    @apply transition-all duration-300 hover:scale-105 hover:shadow-2xl;
+  .hero-overlay-side {
+    background: linear-gradient(
+      to right,
+      rgba(9, 13, 11, 0.9) 0%,
+      rgba(9, 13, 11, 0.4) 60%,
+      rgba(9, 13, 11, 0.15) 100%
+    );
   }
 
-  /* Button glow effect */
-  .btn-glow {
-    box-shadow: 0 0 20px rgba(192, 57, 43, 0.4);
-    transition: all 0.3s ease;
+  /* Gold rule used as a section divider */
+  .gold-rule {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      theme("colors.moraingy.gold") 20%,
+      theme("colors.moraingy.bronze") 50%,
+      theme("colors.moraingy.gold") 80%,
+      transparent
+    );
   }
 
-  .btn-glow:hover {
-    box-shadow: 0 0 30px rgba(192, 57, 43, 0.6), 0 0 40px rgba(39, 174, 96, 0.4);
-    transform: translateY(-2px);
+  /* Subtle film grain over cinematic imagery */
+  .grain {
+    background-image: radial-gradient(
+      rgba(233, 223, 202, 0.05) 1px,
+      transparent 1px
+    );
+    background-size: 3px 3px;
   }
 
-  /* Shine effect for cards */
-  .shine-effect {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .shine-effect::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-    transition: left 0.5s;
-  }
-
-  .shine-effect:hover::before {
-    left: 100%;
-  }
-
-  /* Pulse animation for important elements */
-  @keyframes pulse-glow {
-    0%, 100% {
-      box-shadow: 0 0 10px rgba(192, 57, 43, 0.3);
-    }
-    50% {
-      box-shadow: 0 0 20px rgba(192, 57, 43, 0.6), 0 0 30px rgba(39, 174, 96, 0.3);
-    }
-  }
-
-  .pulse-glow {
-    animation: pulse-glow 2s ease-in-out infinite;
-  }
-
-  /* Smooth scrolling */
-  html {
-    scroll-behavior: smooth;
-  }
-
-  /* Selection color */
-  ::selection {
-    background-color: #C0392B;
-    color: #F9F9F9;
-  }
-
-  /* Scrollbar styling */
-  ::-webkit-scrollbar {
-    width: 10px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: #1A1A1A;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #C0392B 0%, #27AE60 100%);
-    border-radius: 5px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, #922B21 0%, #1E8449 100%);
+  /* Text treatment for the wordmark */
+  .wordmark {
+    @apply font-accent uppercase tracking-[0.12em];
   }
 }
