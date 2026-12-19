@@ -1104,6 +1104,29 @@
   }
 }
 
+.contribute {
+  display: grid;
+  gap: 3rem 4rem;
+  padding-bottom: var(--section);
+}
+.contribute-advice h2 {
+  margin-bottom: 0.75rem;
+  font-size: var(--h3);
+}
+.contribute-advice ul + h2 {
+  margin-top: 2.5rem;
+}
+.contribute-advice li {
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 60rem) {
+  .contribute {
+    grid-template-columns: 7fr 5fr;
+    align-items: start;
+  }
+}
+
 /* ---------- Gallery ---------- */
 .gallery {
   display: grid;

@@ -14,6 +14,7 @@ export const routes = [
   "/music",
   "/legacy",
   "/legacy/register",
+  "/legacy/contribute",
   "/roadmap",
   "/news",
   "/gallery",

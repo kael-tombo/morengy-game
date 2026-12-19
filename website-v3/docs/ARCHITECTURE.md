@@ -11,7 +11,7 @@ flowchart LR
   Records["Cleared legacy records (none)"] --> Gate["lib/publication.ts"]
   Gate --> Pages
   Pages --> Form["Form, only when a store is configured"]
-  Form --> API["/api/waitlist, /api/contact"]
+  Form --> API["/api/waitlist, /api/contact, /api/contribute"]
   API --> Store["Webhook provider, or a local file in tests"]
 ```
 
@@ -44,6 +44,14 @@ This repository is public. Real unpublished records, permissions and private sou
 ## Forms
 
 The API answers 202 only after the store accepts the submission. Checks run in this order: store configured, same origin, JSON type, rate limit, 16 KB body limit, strict schema, honeypot. Errors are logged without personal data. Repeated submissions reuse the same id.
+
+### Story contributions
+
+`/legacy/contribute` follows `Docs/Vision/facebook-first-legacy-v1.0` on `main`. It collects leads for private review: a Facebook or YouTube link, a description, a broad region, a name, a rough date and an optional email.
+
+- `lib/forms/link.ts` accepts an exact list of hosts, drops tracking parameters and refuses logins, forwarding pages, ports and credentials. Nothing on the site opens a contributed link.
+- A contribution is never read back by the site, so it cannot appear on a page, in search or in the sitemap. Publishing still goes through `projectLegacy`.
+- No file upload and no embedded player exist yet. Embeds need a review of Facebook's current terms and a change to the content security policy.
 
 Limits to know before launch:
 - The rate limiter is in memory, per server process. Add a shared limit at the host or provider.

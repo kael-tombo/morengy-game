@@ -24,6 +24,8 @@ All are reversible and were made under the v3 brief. "Founder" marks the ones th
 | 18 | Sound never starts by itself and can be stopped from any page | Accessibility, and respect for visitors | |
 | 19 | New logo: two fighters meet fist to fist and make the M | The old ring around two bars looked like a pause button and blurred when small | Approved. Still needed: a trademark check before public use |
 | 20 | "MG" is left out of the wide header until Malagasy can be opened. The footer and the small-screen menu still announce it | A crossed-out item in the header looked like an error | |
+| 21 | Story contributions accept Facebook and YouTube links or a description, never files | The founder's Facebook-first plan asks for leads, with rights settled separately | Yes: choose the form provider so it can open |
+| 22 | The email is optional for a contribution | Someone may want to help without being contacted | |
 
 ## Approval record
 

@@ -3,7 +3,8 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createLimiter, handleForm } from "@/lib/forms/handler";
-import { contactSchema, waitlistSchema } from "@/lib/forms/schema";
+import { cleanLink } from "@/lib/forms/link";
+import { contactSchema, contributionSchema, waitlistSchema } from "@/lib/forms/schema";
 import { configuredStore, type Store, type Submission } from "@/lib/forms/store";
 import { PRIVACY_VERSION } from "@/lib/forms/constants";
 
@@ -116,6 +117,80 @@ describe("handleForm", () => {
     expect(allow("a")).toBe(true);
     const { store } = memory();
     expect((await waitlist(post(join), store, () => false)).status).toBe(429);
+  });
+});
+
+describe("cleanLink", () => {
+  it.each([
+    ["https://www.facebook.com/page/videos/123/?fbclid=abc&mibextid=x", "https://www.facebook.com/page/videos/123/"],
+    ["http://m.facebook.com/story.php?story_fbid=1&id=2&sfnsn=mo", "https://m.facebook.com/story.php?story_fbid=1&id=2"],
+    ["  fb.watch/AbC_1/  ", "https://fb.watch/AbC_1/"],
+    ["https://www.youtube.com/watch?v=abc-_1&si=track#t=3", "https://www.youtube.com/watch?v=abc-_1"],
+    ["https://youtu.be/abc?si=track", "https://youtu.be/abc"],
+    ["HTTPS://WWW.FACEBOOK.COM/groups/1/posts/2", "https://www.facebook.com/groups/1/posts/2"],
+  ])("accepts and cleans %s", (input, output) => expect(cleanLink(input)).toBe(output));
+
+  it.each([
+    "", "facebook.com", "https://www.facebook.com/", "just words",
+    "https://facebook.com.evil.example/x", "https://evil.example/facebook.com/x", "https://notfacebook.com/x",
+    "https://www.facebook.com@evil.example/x", "https://user:pass@www.facebook.com/x", "https://www.facebook.com:8080/x",
+    "https://www.facebook.com\\@evil.example/x", "https://l.facebook.com/l.php?u=https://evil.example",
+    "https://www.facebook.com/l.php?u=https://evil.example", "https://www.facebook.com/login/?next=x",
+    "https://www.youtube.com/redirect?q=https://evil.example",
+    "http://localhost/x", "http://127.0.0.1/x", "http://169.254.169.254/latest/meta-data", "http://[::1]/x",
+    "javascript:alert(1)//facebook.com/", "data:text/html,x", "file:///etc/passwd", "ftp://facebook.com/x",
+    "https://www.facebook.com/x\ny", "https://www.faceb\u043eok.com/x", `https://www.facebook.com/${"a".repeat(500)}`,
+  ])("refuses %s", (input) => expect(cleanLink(input)).toBeNull());
+});
+
+describe("contributions", () => {
+  const lead = {
+    locale: "fr",
+    privacyVersion: PRIVACY_VERSION,
+    link: "https://www.facebook.com/synthetic/videos/1/?fbclid=secret",
+    region: "sava",
+    understood: true,
+  };
+  const contribute = (body: unknown, store: Store | null) =>
+    handleForm(post(body), { kind: "contribution", schema: contributionSchema, store, allow: yes });
+
+  it("stores a clean link without an email, opens nothing and returns only a reference", async () => {
+    const fetcher = vi.spyOn(globalThis, "fetch");
+    const { saved, store } = memory();
+    const response = await contribute(lead, store);
+    expect(response.status).toBe(202);
+    expect(await response.json()).toEqual({ accepted: true, reference: saved[0]!.id.slice(0, 8) });
+    expect(saved[0]!.data).toMatchObject({ link: "https://www.facebook.com/synthetic/videos/1/", email: "" });
+    expect(fetcher).not.toHaveBeenCalled();
+  });
+
+  it("accepts a memory without a link", async () => {
+    const { store } = memory();
+    const body = { ...lead, link: "", description: "Souvenir synthétique pour les tests." };
+    expect((await contribute(body, store)).status).toBe(202);
+  });
+
+  it.each([
+    ["link", { ...lead, link: "https://evil.example/x" }],
+    ["description", { ...lead, link: "" }],
+    ["description", { ...lead, description: "short" }],
+    ["email", { ...lead, email: "nope" }],
+    ["region", { ...lead, region: "my street" }],
+    ["understood", { ...lead, understood: false }],
+  ])("names a wrong %s and stores nothing", async (field, body) => {
+    const { saved, store } = memory();
+    const response = await contribute(body, store);
+    expect(response.status).toBe(400);
+    expect((await response.json()).fields).toEqual([field]);
+    expect(saved).toEqual([]);
+  });
+
+  it("never claims success when storage is missing or fails, and logs no content", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect((await contribute(lead, null)).status).toBe(503);
+    const broken: Store = { save: () => Promise.reject(new Error("synthetic")) };
+    expect((await contribute(lead, broken)).status).toBe(503);
+    expect(JSON.stringify(log.mock.calls)).not.toContain("synthetic");
   });
 });
 

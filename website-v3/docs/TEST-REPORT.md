@@ -6,9 +6,9 @@ Run on 19 December 2026, Windows 11, Node 22.23.2, Next 16.4.6, Chromium 158 (Pl
 |---|---|---|
 | Lint | `npm run lint` | Pass |
 | Types | `npm run typecheck` | Pass |
-| Unit tests | `npm test` | 91 passed |
+| Unit tests | `npm test` | 132 passed |
 | Build | `npm run build` | Pass |
-| Browser tests | `npm run e2e` | 37 passed |
+| Browser tests | `npm run e2e` | 39 passed |
 | Rhythm levels | `node scripts/sound-check.mjs` | Pass: no clipping, every instrument audible |
 | Dependency audit | `npm audit` | 0 known vulnerabilities |
 | Production build without approvals | `SITE_STAGE=production npm run build` | Refused, as intended |
@@ -27,6 +27,7 @@ Run on 19 December 2026, Windows 11, Node 22.23.2, Next 16.4.6, Chromium 158 (Pl
 - Combat loop: one turn, then rest
 - Header stays visible without covering headings; main pages lead to the next; logo files and icons are served
 - Forms: closed state, consent, invalid fields, kept text after a failure, stored submission with a reference
+- Story contributions: closed state, wrong and look-alike links, reference, no outside request, nothing shown on public pages
 - No sideways scroll or console errors at 360, 390, 768, 1024, 1440 and 1920 px
 - axe rules for WCAG 2.0 to 2.2 A and AA on every template at 390 and 1440 px: no violations
 - No running animation under reduced motion

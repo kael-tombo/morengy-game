@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { appendFile, mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
-export type Kind = "waitlist" | "contact";
+export type Kind = "waitlist" | "contact" | "contribution";
 export type Submission = { id: string; kind: Kind; receivedAt: string; data: Record<string, unknown> };
 
 /** Resolves only once the submission is durably accepted; rejects otherwise. */

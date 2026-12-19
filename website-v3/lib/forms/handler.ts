@@ -49,9 +49,16 @@ function sameOrigin(request: Request): boolean {
 const reply = (status: number, body: object) =>
   Response.json(body, { status, headers: { "cache-control": "no-store" } });
 
+/** The fields that make two submissions the same one. */
+const identity: Record<Kind, string[]> = {
+  waitlist: ["email"],
+  contact: ["email", "topic", "message"],
+  contribution: ["link", "description", "region", "subject", "when", "email"],
+};
+
 type Options = {
   kind: Kind;
-  schema: z.ZodType<{ email: string; website: string } & Record<string, unknown>>;
+  schema: z.ZodType<{ website: string } & Record<string, unknown>>;
   store: Store | null;
   allow: (address: string) => boolean;
 };
@@ -81,10 +88,7 @@ export async function handleForm(request: Request, { kind, schema, store, allow 
   }
 
   const { website, ...data } = parsed.data;
-  const id =
-    kind === "waitlist"
-      ? submissionId(kind, data.email)
-      : submissionId(kind, data.email, String(data.topic), String(data.message));
+  const id = submissionId(kind, ...identity[kind].map((field) => String(data[field])));
   if (website) return reply(202, { accepted: true });
 
   try {
@@ -94,5 +98,5 @@ export async function handleForm(request: Request, { kind, schema, store, allow 
     return reply(503, { error: "unavailable" });
   }
   // The waitlist answer is identical for new and known addresses.
-  return reply(202, kind === "contact" ? { accepted: true, reference: id.slice(0, 8) } : { accepted: true });
+  return reply(202, kind === "waitlist" ? { accepted: true } : { accepted: true, reference: id.slice(0, 8) });
 }

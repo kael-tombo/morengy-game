@@ -97,7 +97,7 @@ export default async function LegacyPage({ params }: LocaleParams) {
         <div>
           <p className="lead">{legacy.contribute}</p>
           <p>
-            <Link className="text-link" href={href(locale, "/contact")}>
+            <Link className="button" href={href(locale, "/legacy/contribute")}>
               {legacy.contributeLink}
             </Link>
           </p>

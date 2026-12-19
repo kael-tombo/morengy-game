@@ -47,7 +47,9 @@ test("the preview is not indexable and carries safety headers", async ({ request
   expect(headers["x-powered-by"]).toBeUndefined();
   expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /");
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap.match(/\/legacy\/[^<]+/g)).toEqual(["/legacy/register", "/legacy/register"]);
+  expect(sitemap.match(/\/legacy\/[^<]+/g)).toEqual([
+    "/legacy/register", "/legacy/contribute", "/legacy/register", "/legacy/contribute",
+  ]);
 });
 
 test("the register lists, searches and filters real fighters, each with a source", async ({ page }) => {

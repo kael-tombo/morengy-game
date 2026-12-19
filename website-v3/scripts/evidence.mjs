@@ -17,6 +17,7 @@ const shots = [
   ["fighter", "/fighters/nosy-be-champion", 1440], ["arenas", "/arenas", 1440], ["arenas", "/arenas", 390],
   ["arena", "/arenas/androy", 1440], ["legacy", "/legacy", 1440], ["legacy", "/legacy", 390],
   ["register", "/legacy/register", 1440], ["register", "/legacy/register", 390],
+  ["contribute", "/legacy/contribute", 1440], ["contribute", "/legacy/contribute", 390],
   ["roadmap", "/roadmap", 1440], ["gallery", "/gallery", 1440], ["contact", "/contact", 390],
   ["home-fr", "/fr", 1440], ["music", "/music", 1440], ["music", "/music", 390],
 ];
