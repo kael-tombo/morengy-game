@@ -455,7 +455,7 @@ export const fr: Copy = {
     fonts: "Polices",
     fontsText: "Sofia Sans Extra Condensed et Alegreya Sans, toutes deux sous licence SIL Open Font 1.1.",
     marks: "Dessins",
-    marksText: "Le cercle de craie, les corps des combattants, les marques de pas et le logotype ont été dessinés pour ce site, et les trois rythmes ont été écrits pour lui. Le logotype est une proposition.",
+    marksText: "Le cercle de craie, les corps des combattants, les marques de pas et le logotype ont été dessinés pour ce site, et les trois rythmes ont été écrits pour lui.",
     software: "Logiciels",
     softwareText: "Réalisé avec Next.js, React et Zod. Le jeu est développé sous Unity.",
     names: "Les noms de plateformes appartiennent à leurs propriétaires et indiquent seulement nos objectifs.",

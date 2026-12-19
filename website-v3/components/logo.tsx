@@ -1,7 +1,7 @@
 import { chalkRing } from "@/lib/chalk";
 import { fighterLeft, fighterRight, letters, logoWidth } from "@/lib/logo";
 
-/** Proposed logo: two fighters meet fist to fist and make the M. Name it on the link around it. */
+/** Logo: two fighters meet fist to fist and make the M. Name it on the link around it. */
 export function Logo() {
   return (
     <svg className="logo" viewBox={`0 -28 ${logoWidth} 130`} aria-hidden="true">

@@ -2,7 +2,7 @@
 
 **Idea: two fighters, one letter.** They meet fist to fist and make the M. A small gap keeps them apart: it is a bout, not an embrace.
 
-This is a proposal. The founder decides on the spelling and the logo (`brandSpelling` in `content/approvals.json`). No trademark search has been made. It is our own drawing, not a traditional Malagasy symbol, and should not be presented as one.
+The founder approved this logo on 19 December 2026. No trademark search has been made, and one is needed before public use. It is our own drawing, not a traditional Malagasy symbol, and should not be presented as one.
 
 ## Files
 

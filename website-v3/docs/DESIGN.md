@@ -8,7 +8,7 @@ All the concept art shares one thing: a white ring drawn on the ground. The site
 - Combat is a ring with two fighters whose distance changes with each phase.
 - Each fighter is a set of footprints in a ring. Character art does not exist, so nothing pretends to be a portrait.
 - The status marker is a ring that fills as work becomes real.
-- The M of the proposed logo is two fighters meeting fist to fist. See [BRAND.md](BRAND.md).
+- The M of the logo is two fighters meeting fist to fist. See [BRAND.md](BRAND.md).
 
 This is a graphic idea taken from our own art. It is not presented as a cultural fact.
 
