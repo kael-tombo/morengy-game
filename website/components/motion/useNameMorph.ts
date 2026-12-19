@@ -7,15 +7,15 @@ import { prefersReducedMotion } from "./useMotion";
 type Transition = { finished: Promise<void> };
 type WithTransitions = { startViewTransition?: (update: () => Promise<void>) => Transition };
 
-const NAME = "fighter-name";
+const NAME = "traveller";
 /** The screen is held while the next page loads, so never wait long. */
 const LONGEST_WAIT = 700;
 
-async function titleOf(slug: string) {
+async function waitFor(target: string) {
   const until = performance.now() + LONGEST_WAIT;
   while (performance.now() < until) {
-    const title = document.querySelector<HTMLElement>(`[data-fighter="${slug}"] h1`);
-    if (title) return title;
+    const found = document.querySelector<HTMLElement>(target);
+    if (found) return found;
     // Not requestAnimationFrame: frames stop while a transition prepares.
     await new Promise((resolve) => setTimeout(resolve, 16));
   }
@@ -23,17 +23,17 @@ async function titleOf(slug: string) {
 }
 
 /**
- * Click handler for links to a fighter. The [data-name] inside the link
- * travels to become the title of the fighter's page. Anything unusual (new
+ * Click handler for links. The [data-travels] inside the link moves to become
+ * `target` on the page it opens. Anything unusual (new
  * tab, reduced motion, older browser) stays an ordinary link.
  */
-export function useNameMorph() {
+export function useTravel() {
   const router = useRouter();
-  return (event: MouseEvent<HTMLAnchorElement>, slug: string) => {
-    const name = event.currentTarget.querySelector<HTMLElement>("[data-name]");
+  return (event: MouseEvent<HTMLAnchorElement>, href: string, target: string) => {
+    const origin = event.currentTarget.querySelector<HTMLElement>("[data-travels]");
     const page = document as unknown as WithTransitions;
     if (
-      !name ||
+      !origin ||
       !page.startViewTransition ||
       event.defaultPrevented ||
       event.button !== 0 ||
@@ -43,17 +43,27 @@ export function useNameMorph() {
       return;
     }
     event.preventDefault();
-    name.style.viewTransitionName = NAME;
-    let title: HTMLElement | null = null;
+    origin.style.viewTransitionName = NAME;
+    let arrived: HTMLElement | null = null;
     const transition = page.startViewTransition(async () => {
-      router.push(`/fighters/${slug}`);
-      title = await titleOf(slug);
-      name.style.viewTransitionName = "";
-      if (title) title.style.viewTransitionName = NAME;
+      router.push(href);
+      arrived = await waitFor(target);
+      origin.style.viewTransitionName = "";
+      if (!arrived) return;
+      arrived.style.viewTransitionName = NAME;
+      // It was already drawn where it came from
+      arrived.dataset.still = "";
     });
     void transition.finished.catch(() => {}).then(() => {
-      name.style.viewTransitionName = "";
-      if (title) title.style.viewTransitionName = "";
+      origin.style.viewTransitionName = "";
+      if (arrived) arrived.style.viewTransitionName = "";
     });
   };
+}
+
+/** A fighter's name becomes the title of their page. */
+export function useNameMorph() {
+  const travel = useTravel();
+  return (event: MouseEvent<HTMLAnchorElement>, slug: string) =>
+    travel(event, `/fighters/${slug}`, `[data-fighter="${slug}"] h1`);
 }

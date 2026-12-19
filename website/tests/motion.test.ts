@@ -5,6 +5,9 @@ import { Landscape } from "@/components/world/Landscape";
 import { placeFighters } from "@/components/fighters/RegisterMap";
 import { fighters } from "@/data/fighters";
 import { nextFighter, recordParts } from "@/domain/fighters";
+import { hasArt } from "@/components/news/ArticleArt";
+import { articles } from "@/data/news";
+import { monthsBetween } from "@/domain/journal";
 import { arenas } from "@/data/arenas";
 import { archetypes, attributes, road } from "@/data/game";
 
@@ -75,5 +78,20 @@ describe("fighter pages", () => {
   it("links every record to the next and back to the first", () => {
     expect(nextFighter(fighters, fighters[0].slug)).toBe(fighters[1]);
     expect(nextFighter(fighters, fighters[fighters.length - 1].slug)).toBe(fighters[0]);
+  });
+});
+
+describe("journal", () => {
+  it("counts whole months in either direction", () => {
+    expect(monthsBetween("2025-11-14", "2026-12-17")).toBe(13);
+    expect(monthsBetween("2026-12-17", "2025-11-14")).toBe(13);
+    expect(monthsBetween("2026-12-17", "2026-12-18")).toBe(0);
+    expect(monthsBetween("2026-01-31", "2026-02-28")).toBe(0);
+  });
+
+  it("is newest first and has a drawing for every entry", () => {
+    const dates = articles.map((a) => a.publishDate);
+    expect(dates).toEqual([...dates].sort().reverse());
+    for (const { slug } of articles) expect(hasArt(slug), slug).toBe(true);
   });
 });

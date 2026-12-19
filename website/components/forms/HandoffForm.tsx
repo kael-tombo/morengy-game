@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useLocale } from "@/lib/i18n";
 import { BRAND_URLS, CONTACT_EMAIL } from "@/lib/brand";
 import { buildHandoff, formatMessage, validateFields, type FieldError } from "@/domain/forms";
@@ -27,11 +27,14 @@ export function HandoffForm({
   fields,
   consent,
   submitLabel,
+  aside,
 }: {
   subject: (values: Record<string, string>) => string;
   fields: FormField[];
   consent: string;
   submitLabel: string;
+  /** Shown beside the form on wide screens, updated while typing. */
+  aside?: (values: Record<string, string>) => ReactNode;
 }) {
   const { t, tx } = useLocale();
   const id = useId();
@@ -91,7 +94,7 @@ export function HandoffForm({
 
   const isPublic = handoff.channel === "PUBLIC_ISSUE";
 
-  return (
+  const form = (
     <div className="max-w-2xl">
       <Notice
         title={
@@ -191,7 +194,7 @@ export function HandoffForm({
         <div
           ref={resultRef}
           tabIndex={-1}
-          className="mt-10 border border-brand-gold p-6 focus:outline-none"
+          className="rise mt-10 border border-brand-gold p-6 focus:outline-none"
         >
           <h2 className="text-2xl uppercase">
             {tx({ en: "Ready. Nothing has been sent yet.", fr: "Prêt. Rien n'a encore été envoyé." })}
@@ -223,6 +226,14 @@ export function HandoffForm({
           </p>
         </div>
       )}
+    </div>
+  );
+
+  if (!aside) return form;
+  return (
+    <div className="grid gap-16 lg:grid-cols-[7fr_5fr]">
+      {form}
+      <div className="hidden lg:block">{aside(values)}</div>
     </div>
   );
 }

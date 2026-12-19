@@ -1,4 +1,6 @@
 import { CommunityView } from "@/components/pages/CommunityView";
+import { fighters } from "@/data/fighters";
+import { publicFighters } from "@/domain/validation";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -9,5 +11,5 @@ export const metadata = pageMetadata({
 });
 
 export default function Page() {
-  return <CommunityView />;
+  return <CommunityView records={publicFighters(fighters).length} />;
 }

@@ -55,6 +55,14 @@
 
 **Next:** 22 of 31 fighters have no mapped area. Ralava's town, Ambatondrazaka, belongs to none of the nine areas yet.
 
+## 2026-12-19 — Session 6
+
+**Completed:** news and community animated. Journal as a road with a drawing per entry, the open circle, the line from name to record, and a live preview beside the nomination form.
+
+**Decision:** DL-26.
+
+**Next:** when a fighter or family gives permission, move `REACHED` in `CommunityView`.
+
 ## Session restart protocol (repeat every session)
 
 1. Read PROJECT_CONTEXT.md, FOUNDER_DECISIONS.md, IMPLEMENTATION_BACKLOG.md, this WORKLOG.

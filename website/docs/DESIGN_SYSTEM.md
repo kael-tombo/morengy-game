@@ -46,10 +46,12 @@ Rules: gold is rare (identity + selected states). Red is meaningful (combat, war
 
 - `layout/`: `Navbar`, `Footer`, `LanguageSwitcher`, `SkipLink`, `Wordmark`
 - `ui/`: `LinkButton`, `Button`, `TextLink`, `BackLink`, `PageHeader`, `SectionHeading`, `StatusPill`, `Notice`, `SourceList`
+- `news/ArticleArt`: one drawing per journal entry; a new entry needs one (a test checks)
+- `community/OpenCircle`, `community/RecordPreview`, `ui/Ring`
 - `fighters/FighterLedger`: fighters as a ruled list, name first
 - `fighters/RegisterMap`, `fighters/RecordRing`: what is known, and what is not
 - `world/IslandMap`: illustrative map; always paired with a text list
-- `motion/`: `MotionRoot` (heading reveals), `Duel` (two drawn figures), `Exchange`, `CounterTrial`, `StylePicker`, `Road`, `Drum`, `Torch`; `useNameMorph`, `useSlidingRows`; `Figures` draws and moves every figure
+- `motion/`: `MotionRoot` (heading reveals), `Duel` (two drawn figures), `Exchange`, `CounterTrial`, `StylePicker`, `Road`, `Drum`, `Torch`; `useTravel`, `useNameMorph`, `useSlidingRows`; `Figures` draws and moves every figure
 - `world/`: `Landscape` (one drawing per proposed arena, four lights), `Journey`, `RegionLocator`, `DiasporaRoutes`
 - `forms/HandoffForm`: prepares a message and never claims to send it
 - `pages/`: one client view per route; `app/**/page.tsx` holds metadata only
@@ -92,6 +94,9 @@ The ideas come from the game: the drum, the circle, the road.
 - **Routes (Diaspora):** lines leave the island one by one. Only places named by a source.
 - **The register (Fighters):** one dot per fighter, on the island when the area is documented and offshore when it is not. Filters shrink the dots left out and the remaining rows slide to their place.
 - **A fighter's page:** the name travels from the list to the title (View Transitions; an ordinary link elsewhere). A circle closes as the record fills.
+- **The journal (News):** entries on a road, each with a small drawing that restates one fact from the article and plays once. The drawing travels to the article's page. Long silences between entries are shown.
+- **Community:** four places in the circle, called once in turn, then answering the pointer. The line from name to record stops where the work really is.
+- **The nomination form:** on wide screens a preview fills in as the person types. It is hidden from screen readers, because it repeats the form.
 - Never draw a figure to stand for a real person. Their name, place and dates carry the page.
 - **Hover:** a gold rule is drawn under list rows; the region list and the map point at each other.
 - **Reduced motion:** nothing moves by itself; every step and control still works.

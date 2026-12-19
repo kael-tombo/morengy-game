@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useLocale } from "@/lib/i18n";
+import { RecordPreview } from "@/components/community/RecordPreview";
 import { HandoffForm } from "@/components/forms/HandoffForm";
 
 /** Rendered inside <Suspense>: reads ?record= from fighter pages. */
@@ -56,6 +57,7 @@ export function SubmitFighterForm() {
       ]}
       consent={s.consent}
       submitLabel={tx({ en: "Prepare the nomination", fr: "Préparer la proposition", mg: "Omano ny tolo-kevitra" })}
+      aside={(values) => <RecordPreview values={values} />}
     />
   );
 }

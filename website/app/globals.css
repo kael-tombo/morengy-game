@@ -225,6 +225,7 @@
   /* What is known about a fighter closes the circle, part by part */
   .ring-part {
     stroke-dasharray: var(--share) 1;
+    transition: stroke-dasharray 400ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   [data-motion="waiting"] .ring-part {
     stroke-dasharray: 0 1;
@@ -234,14 +235,61 @@
       cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* A fighter's name travels from the list to the page */
+  /* A name or a drawing travels from a list to its page */
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation-duration: 250ms;
   }
-  ::view-transition-group(fighter-name) {
+  ::view-transition-group(traveller) {
     animation-duration: 450ms;
     animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Journal drawings: each plays once, when it is first seen */
+  .art-appear {
+    animation: appear 350ms calc(300ms + var(--i) * 90ms) both;
+  }
+  .art-leave {
+    opacity: 0;
+    animation: leave 600ms calc(500ms + var(--i) * 130ms) cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  .art-spread {
+    animation: spread 1100ms 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .art-draw {
+    stroke-dasharray: 1;
+    animation: draw 500ms calc(200ms + var(--i) * 80ms) cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  [data-motion="waiting"] .art *,
+  [data-still] .art * {
+    animation: none;
+  }
+
+  /* From a name to a record: the line stops where our work really is */
+  .step-line {
+    @apply absolute bottom-0 left-[7px] top-2 w-[2px] bg-brand-ivory/20;
+    @apply md:bottom-auto md:left-0 md:right-0 md:top-[7px] md:h-[2px] md:w-auto;
+  }
+  .step-filled {
+    @apply origin-top bg-brand-gold md:origin-left;
+    transform: scaleY(var(--filled));
+  }
+  .step-mark {
+    @apply absolute left-0 top-2 h-4 w-4 rotate-45 border-2 border-brand-gold md:top-0;
+  }
+  [data-motion="waiting"] .step-filled {
+    transform: scaleY(0);
+  }
+  [data-motion="shown"] .step-filled {
+    transition: transform 700ms calc(300ms + var(--i) * 700ms) cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (min-width: 768px) {
+    .step-filled {
+      transform: scaleX(var(--filled));
+    }
+    [data-motion="waiting"] .step-filled {
+      transform: scaleX(0);
+    }
   }
 
   /* A list on a road */
@@ -258,6 +306,9 @@
     content: "";
     @apply absolute -left-10 top-2 h-4 w-4 rotate-45 border-2 border-brand-gold bg-brand-gold md:-left-14;
     transition: background-color 200ms;
+  }
+  .road ol > li[data-silence]::before {
+    content: none;
   }
   .road ol > li[data-ahead="true"]::before {
     @apply bg-brand-deep-black;
@@ -333,6 +384,22 @@
     to {
       opacity: 0;
       transform: scale(1.3);
+    }
+  }
+  @keyframes leave {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes spread {
+    from {
+      clip-path: inset(0 0 88% 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
     }
   }
   @keyframes skin {

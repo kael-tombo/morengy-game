@@ -69,7 +69,7 @@ export function FighterLedger({
                   active === fighter.slug ? "text-brand-gold" : "text-brand-ivory"
                 }`}
               >
-                <span data-name className="inline-block">
+                <span data-travels className="inline-block">
                   {fighter.displayName}
                 </span>
                 {fighter.aliases.length > 0 && (

@@ -1,12 +1,18 @@
 "use client";
 
+import { useState, type CSSProperties } from "react";
+import { OpenCircle } from "@/components/community/OpenCircle";
 import { useLocale } from "@/lib/i18n";
 import { BRAND_URLS } from "@/lib/brand";
 import { PageHeader } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/Button";
 
-export function CommunityView() {
+/** Our records are being sourced: step 2 of 4 (index 1), not finished. */
+const REACHED = 1;
+
+export function CommunityView({ records }: { records: number }) {
   const { t, tx } = useLocale();
+  const [active, setActive] = useState<number | null>(null);
   const paths = [
     {
       title: tx({ en: "Fighters and families", fr: "Combattants et familles" }),
@@ -60,15 +66,26 @@ export function CommunityView() {
           fr: "L'essentiel de cette histoire n'a jamais été écrit. Elle est portée par des personnes, dont certaines sont âgées.",
         })}
       />
-      <div className="shell section">
+      <div className="shell section grid gap-12 lg:grid-cols-[7fr_6fr] lg:gap-16">
+        <div className="lg:sticky lg:top-24 lg:self-start">
+          <OpenCircle names={paths.map((p) => p.title)} active={active} onActive={setActive} />
+        </div>
         <ul>
-          {paths.map((path) => (
+          {paths.map((path, i) => (
             <li
               key={path.title}
-              className="grid gap-3 border-t border-brand-ivory/20 py-8 md:grid-cols-[5fr_7fr]"
+              onMouseEnter={() => setActive(i)}
+              onFocus={() => setActive(i)}
+              className="border-t border-brand-ivory/20 py-8 last:border-b"
             >
-              <h2 className="text-2xl uppercase md:text-3xl">{path.title}</h2>
-              <div>
+              <h2
+                className={`text-2xl uppercase transition-colors duration-150 md:text-3xl ${
+                  active === i ? "text-brand-gold" : ""
+                }`}
+              >
+                {path.title}
+              </h2>
+              <div className="mt-3">
                 <p className="max-w-content text-lg text-brand-ivory/85">{path.text}</p>
                 <TextLink href={path.href}>{path.action}</TextLink>
               </div>
@@ -87,11 +104,28 @@ export function CommunityView() {
               fr: "C'est le processus que nous visons. Les entrées actuelles sont des candidats à la recherche tirés de publications et n'ont pas encore atteint l'étape de l'autorisation.",
             })}
           </p>
-          <ol className="mt-10 grid md:grid-cols-4">
+          <ol data-reveal className="mt-12 grid md:grid-cols-4">
             {steps.map((step, i) => (
-              <li key={step} className="border-t-2 border-brand-red-earth py-5 pr-6">
-                <span className="font-display text-3xl text-brand-gold">{i + 1}</span>
+              <li
+                key={step}
+                className="step relative pb-10 pl-9 md:pb-0 md:pl-0 md:pr-6 md:pt-9"
+                style={{ "--i": i, "--filled": i < REACHED ? 1 : i === REACHED ? 0.5 : 0 } as CSSProperties}
+              >
+                <span aria-hidden className="step-line" />
+                <span aria-hidden className="step-line step-filled" />
+                <span aria-hidden className={`step-mark ${i <= REACHED ? "bg-brand-gold" : "bg-brand-obsidian"}`} />
+                <span className={`font-display text-3xl ${i <= REACHED ? "text-brand-gold" : "text-brand-stone"}`}>
+                  {i + 1}
+                </span>
                 <p className="mt-2 text-lg">{step}</p>
+                {i === REACHED && (
+                  <p className="mt-3 border-l-2 border-brand-gold pl-3 text-brand-gold">
+                    {tx({
+                      en: `Our ${records} records are here.`,
+                      fr: `Nos ${records} fiches en sont là.`,
+                    })}
+                  </p>
+                )}
               </li>
             ))}
           </ol>

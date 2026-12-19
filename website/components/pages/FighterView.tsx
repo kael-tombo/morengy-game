@@ -167,7 +167,7 @@ export function FighterView({
               {tx({ en: "Next in the register", fr: "Suite du registre" })}
             </span>
             <span
-              data-name
+              data-travels
               className="mt-1 inline-block font-display text-4xl uppercase transition-colors duration-150 group-hover:text-brand-gold md:text-5xl"
             >
               {next.displayName}

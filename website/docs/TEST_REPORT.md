@@ -6,12 +6,13 @@ Environment: Windows 11, Node 22, Next.js 15.5.31, production build served local
 |-------|--------|
 | `npm run typecheck` | Pass |
 | `npm run lint` | Pass, no warnings |
-| `npm test` | 40 of 40 pass |
+| `npm test` | 42 of 42 pass |
 | `npm run build` | Pass, all routes static |
 | 24 pages at 375 and 1280 px (72 renders, French everywhere, English on half) | No horizontal overflow, console error or hydration error; one `h1` each; correct `lang` |
 | Fighter search, filters, shared links, empty state | Pass |
 | Forms: errors, focus, prepared message, record prefill | Pass |
 | Motion: headings reveal and none stay hidden, steps advance, pause and hold, nothing drawn off screen, reduced motion | Pass |
+| News and community: drawings, travel to article, circle, steps, form preview, phone width, reduced motion | Pass |
 | Fighters: dots follow filters, rows slide, name transition, next and back, ctrl-click, reduced motion | Pass |
 | Torch, drum (mouse, keyboard, sound off), arena light, home journey | Pass |
 | Counter exercise: early, on time, late; mouse and keyboard | Pass |
