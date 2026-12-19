@@ -1,7 +1,7 @@
 import { Rhythm } from "@/components/sections";
 import { PageIntro } from "@/components/ui";
 import { getCopy } from "@/content/copy";
-import { musicians, salegySource, sketches } from "@/content/music";
+import { musicians, ringsideSource, salegySource, sketches } from "@/content/music";
 import { readLocale, type LocaleParams } from "@/lib/params";
 import { pageMeta } from "@/lib/site";
 
@@ -40,6 +40,17 @@ export default async function MusicPage({ params }: LocaleParams) {
             </li>
           ))}
         </ul>
+      </section>
+      <section className="on-earth">
+        <div className="wrap section split">
+          <h2>{text.ringsideTitle}</h2>
+          <div>
+            <p className="lead">
+              {text.ringside} <a href={ringsideSource.url}>{ringsideSource.by}</a>
+            </p>
+            <p>{text.ringsideCall}</p>
+          </div>
+        </div>
       </section>
       <section className="on-deep">
         <div className="wrap section split">

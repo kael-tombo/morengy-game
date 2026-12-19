@@ -233,6 +233,11 @@ export const en = {
     regionsTitle: "Three northern regions",
     regionsLead:
       "Modern salegy took shape in the northwest, around Mahajanga and Antsiranana, as an electric form of the older antsa. This is what we could source so far.",
+    ringsideTitle: "The band is at ringside",
+    ringside:
+      "In Nosy Komba, salegy accompanies the bouts. Musicians drive the fighters on, women in the crowd dance, and when night falls the same band plays the dust dance, the bal poussière.",
+    ringsideCall:
+      "Some people may know both sides of the ring, as singers and as fighters. We want to tell those stories too, with a source and the person’s agreement.",
     listenTitle: "Listen to the musicians",
     listenLead:
       "Our sketches only point the way. The music belongs to the people who play it, and we use no recording without a licence.",

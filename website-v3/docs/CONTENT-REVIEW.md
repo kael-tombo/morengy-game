@@ -33,9 +33,12 @@ The founder approved the English copy and the spelling on 16 December 2026. Ever
 | Three rhythms | Written for this site in 6/8, the metre given for salegy | Review by musicians from Diana, SAVA and Sofia |
 | Diana and SAVA notes | Wikipedia article on Eusèbe Jaojoby | A stronger source, ideally an interview |
 | Sofia note | A personal blog from 2014, named as such on the page | A stronger source |
-| Fandrama | Afrisson listing (genre, 2019 collection). A report of concerts in SAVA and Antsiranana was seen only in search results and is not used | Contact with the artist |
+| Fandrama | L'Express de Madagascar, 2017 | Contact with the artist |
+| Wawa | Alefamusic, which copies French Wikipedia | Contact with the artist |
+| Salegy at ringside | Nosy Komba association page, 2022 | A practitioner's review |
+| Singers who are also fighters | The founder said so on 19 December 2026, naming Fandrama and "SalegyAwe". No published source was found, and the second name could not be identified | A link, video, poster or the person's own confirmation. Until then they are listed as musicians only |
 
-Two academic papers on salegy and on moringue percussion (HAL, Université de La Réunion) could not be opened. They are worth reading before any claim is made about music at moraingy bouts; the site makes none.
+Two academic papers on salegy and on moringue percussion (HAL, Université de La Réunion) could not be opened. A thesis on Fandrama and salegy (Léonsène Nardio Tsarabory, on Scribd) showed only its first page. All three are worth reading: search results suggest the thesis ties Fandrama's songs to morengy.
 
 ## Image register
 

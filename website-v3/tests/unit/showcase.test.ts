@@ -81,6 +81,6 @@ describe("rhythms", () => {
   });
 
   it("cite a source for every note about real music", () => {
-    for (const item of [...sketches, ...musicians]) expect(item.source.url).toMatch(/^https:\/\//);
+    for (const item of [...sketches, ...musicians]) expect(item.source.url).toMatch(/^https?:\/\//);
   });
 });

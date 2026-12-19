@@ -102,15 +102,35 @@ export const sketches: Sketch[] = [
 
 export const salegySource = { by: "Wikipedia, Salegy", url: "https://en.wikipedia.org/wiki/Salegy" };
 
-/** People to listen to instead of our sketches. Links lead to listings, never to copied audio. */
+/** The sourced meeting point of the music and the bouts. */
+export const ringsideSource = {
+  by: "Nosy Komba, 2022",
+  url: "https://www.nosykomba.com/cultures-traditions/morengy-bal-poussiere/",
+};
+
+/**
+ * People to listen to instead of our sketches. Links lead to listings, never to copied audio.
+ * Nobody is called a fighter here, or added to the register, without a published source.
+ */
 export const musicians = [
   {
     name: "Fandrama",
     text: {
-      en: "Salegy group from Madagascar. A sixteen-track collection came out in 2019.",
-      fr: "Groupe de salegy de Madagascar. Un recueil de seize titres est sorti en 2019.",
+      en: "Led by Beriziky Bemamy, whom L’Express de Madagascar calls the famous prince of salegy goma. The group was billed to close the Donia festival in Nosy Be in 2017.",
+      fr: "Groupe mené par Beriziky Bemamy, que L’Express de Madagascar appelle le célèbre prince du salegy goma. Il était annoncé en clôture du festival Donia, à Nosy Be, en 2017.",
     },
-    source: { by: "Afrisson", url: "https://www.afrisson.com/best-of-fandrama/" },
+    source: {
+      by: "L’Express de Madagascar, 2017",
+      url: "https://lexpress.mg/20/03/2017/nosy-be-le-festival-donia-maintenu-aux-dates-prevues",
+    },
+  },
+  {
+    name: "Wawa",
+    text: {
+      en: "Salegy singer from Nosy Be, once a drummer, solo since the end of 2003.",
+      fr: "Voix du salegy de Nosy Be, passée par la batterie, en solo depuis fin 2003.",
+    },
+    source: { by: "Alefamusic", url: "http://alefamusic.net/artistes/wawa-7" },
   },
   {
     name: "Jaojoby",

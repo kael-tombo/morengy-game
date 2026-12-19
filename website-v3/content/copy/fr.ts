@@ -235,6 +235,11 @@ export const fr: Copy = {
     regionsTitle: "Trois régions du nord",
     regionsLead:
       "Le salegy moderne s’est formé au nord-ouest, autour de Mahajanga et d’Antsiranana, comme une version électrique de l’antsa, plus ancien. Voici ce que nous avons pu sourcer.",
+    ringsideTitle: "L’orchestre est au bord du cercle",
+    ringside:
+      "À Nosy Komba, le salegy accompagne les combats. Les musiciens encouragent les combattants, des femmes du public dansent et, la nuit venue, le même orchestre joue pour le bal poussière.",
+    ringsideCall:
+      "Certaines personnes connaissent peut-être les deux côtés du cercle, comme chanteurs et comme combattants. Nous voulons aussi raconter ces histoires, avec une source et l’accord de la personne.",
     listenTitle: "Écoutez les musiciens",
     listenLead:
       "Nos esquisses ne font que montrer la direction. La musique appartient à ceux qui la jouent, et nous n’utilisons aucun enregistrement sans licence.",
