@@ -106,6 +106,6 @@ Priorities: P0 Essential · P1 Important · P2 Expansion · P3 Future
 | N-01 | Provide a project mailbox | P0 | BLOCKED (founder) | `NEXT_PUBLIC_CONTACT_EMAIL` set, so people can ask privately for corrections or removal |
 | N-02 | Open the ten unread sources by hand | P0 | TODO | Every register source read or replaced |
 | N-03 | Linguistic review of Malagasy text | P0 | BLOCKED (reviewer) | `LOCALE_REVIEW.mg` set to REVIEWED |
-| N-04 | Audit the Unity scripts in a real project | P0 | TODO | Scripts compile in Unity; two fighters move in one scene |
+| N-04 | Audit the Unity scripts in a real project | P0 | IN PROGRESS: audited by reading, project and arena written, not yet opened in Unity | Scripts compile in Unity; two fighters move in one scene |
 | N-05 | Translate evidence labels and source claims | P1 | TODO | No English passages on French fighter pages |
 | N-06 | Final name and logo | P1 | BLOCKED (founder) | Spelling decided; wordmark drawn |

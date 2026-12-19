@@ -1,0 +1,6 @@
+{
+    "name": "Morengy.Editor",
+    "references": ["Morengy"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

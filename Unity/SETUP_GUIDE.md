@@ -4,171 +4,37 @@
 
 ---
 
-## 📋 Prerequisites
+> **Status, 19 December 2026:** the project has not been opened in Unity yet. The scripts were corrected by reading them. Expect the first open to show something to fix.
 
-- ✅ Unity 2022.3 LTS or newer
-- ✅ Basic Unity knowledge
-- ✅ All C# scripts from this repository
+## First fight
 
----
+1. Install Unity Hub, then Unity **2022.3.62f3** (any later 2022.3 version also works).
+2. In the Hub, choose **Add project from disk** and select this `Unity` folder.
+3. The first time it opens, the project creates `Assets/Scenes/PrototypeArena.unity` and loads it. If it does not, use the menu **Moraingy > Open Prototype Arena**.
+4. Press **Play**.
 
-## 🚀 Quick Start (5 Minutes)
+The arena, fighters, camera and display are built by `Assets/Scripts/Prototype/PrototypeArena.cs`. There are no layers, tags or references to set up. Select the "Prototype Arena" object to change the difficulty, the round length or the size of the circle, or to let the computer play both sides.
 
-### Step 1: Create New Scene
+| Key | Action |
+|-----|--------|
+| W A S D | Move, relative to the screen |
+| Shift / C | Sprint / crouch |
+| J / K / L | Light / heavy / special attack |
+| I | Block (hold) |
+| Space | Dodge |
+| R | Catch your breath (stand still) |
+| Esc | Pause |
+| Enter | Fight again, after the match |
 
-1. Open Unity
-2. Create new scene: `File > New Scene > Basic (Built-in)`
-3. Save as: `Scenes/TestFight.unity`
+After the first open, commit the `.meta` files and the scene that Unity creates.
 
----
+## Tests
 
-### Step 2: Create Ground
+**Window > General > Test Runner > PlayMode > Run All.** They check that fighters stand, stay in the circle, hit once per punch, pay for blocking and recover after a knockout, that the computer attacks a passive player, and that a full match finishes.
 
-1. Create plane: `GameObject > 3D Object > Plane`
-2. Name it: "Ground"
-3. Scale: `(5, 1, 5)`
-4. Position: `(0, 0, 0)`
-5. Set Layer to "Ground" (create layer if needed)
+## Not there yet
 
----
-
-### Step 3: Create Player Fighter
-
-1. Create cube: `GameObject > 3D Object > Cube`
-2. Name it: "Player"
-3. Position: `(-3, 1, 0)`
-4. Add required components (in this order):
-
-```
-Inspector > Add Component:
-
-1. Character Controller
-   - Height: 1.8
-   - Radius: 0.4
-   - Center: (0, 0, 0)
-
-2. Fighter Controller (Custom Script)
-   - Walk Speed: 3
-   - Sprint Speed: 5
-   - Dodge Distance: 3
-   - Ground Layer: Ground
-
-3. Fighter Stats (Custom Script)
-   - Fighter Name: "Diego Warrior"
-   - Fighting Style: "Northern Morengy"
-   - Region: "Diego Suarez"
-   - Power: 60
-   - Speed: 75
-   - Defense: 55
-   - Stamina: 70
-   - Technique: 65
-   - Charisma: 80
-
-4. Combat System (Custom Script)
-   - Strike Range: 1.5
-   - Hit Layer: Fighter (create layer)
-   - Light Attack Damage: 10
-   - Heavy Attack Damage: 25
-
-5. Input Manager (Custom Script)
-   - (References will auto-fill)
-```
-
----
-
-### Step 4: Create AI Opponent
-
-1. Duplicate Player cube: `Right-click Player > Duplicate`
-2. Rename to: "AI_Opponent"
-3. Position: `(3, 1, 0)`
-4. **Remove** InputManager component
-5. **Add** AI Behavior component:
-
-```
-Inspector > Add Component:
-
-AI Behavior (Custom Script)
-- Difficulty: Medium
-- Personality: Balanced
-- Opponent: (Drag "Player" here)
-- Optimal Range: 2.5
-```
-
-6. Update Fighter Stats:
-   - Fighter Name: "Nosy Be Champion"
-   - Region: "Nosy Be"
-
----
-
-### Step 5: Link Fighters
-
-**On Player:**
-- Fighter Controller > Opponent: Drag "AI_Opponent" here
-
-**On AI_Opponent:**
-- Fighter Controller > Opponent: Already set to "Player"
-
----
-
-### Step 6: Set Up Camera
-
-1. Select Main Camera
-2. Add component: `Fighting Camera Controller`
-3. Settings:
-   - Fighter 1: Drag "Player"
-   - Fighter 2: Drag "AI_Opponent"
-   - Default Distance: 12
-   - Height: 3
-
----
-
-### Step 7: Configure Physics
-
-1. Go to: `Edit > Project Settings > Physics`
-2. Create Collision Layers:
-   - Layer 6: "Ground"
-   - Layer 7: "Fighter"
-
-3. Set Layer Collision Matrix:
-   - ✅ Fighter vs Fighter (enabled)
-   - ✅ Fighter vs Ground (enabled)
-   - ❌ Ground vs Ground (disabled)
-
----
-
-### Step 8: Assign Layers
-
-- Set "Player" layer to: **Fighter**
-- Set "AI_Opponent" layer to: **Fighter**
-- Set "Ground" layer to: **Ground**
-
----
-
-### Step 9: PRESS PLAY! 🎮
-
-**Controls:**
-```
-Movement:
-W/A/S/D - Move
-Shift - Sprint
-Space - Dodge Roll
-
-Combat:
-J - Light Attack
-K - Heavy Attack
-L - Special Attack
-I - Block (hold)
-R - Rest (fast stamina regen)
-T - Taunt
-```
-
-**What Should Happen:**
-- You can move the player cube with WASD
-- Press J to attack (you'll see debug messages in Console)
-- The AI cube will move toward you and attack
-- AI will dodge, block, and counter
-- Health drains when attacks land
-- Stamina drains when you sprint or attack
+Touch controls, an Android build, real models, animation and sound. The prototype uses Unity's built-in renderer; URP, which the blueprint asks for, should come in with the first real art.
 
 ---
 
@@ -263,8 +129,6 @@ This shows: "FIGHT!", "ROUND 1", "KNOCKOUT!", etc.
 
 ### "Attacks Not Hitting"
 **Solutions:**
-- ✅ Check Fighter layer is set on both fighters
-- ✅ Verify Combat System "Hit Layer" includes Fighter
 - ✅ Ensure fighters are within Strike Range (1.5m default)
 - ✅ Check Console for debug messages
 
@@ -272,7 +136,6 @@ This shows: "FIGHT!", "ROUND 1", "KNOCKOUT!", etc.
 **Solutions:**
 - ✅ Ensure AI Behavior has Opponent reference
 - ✅ Check Fighter Controller has Opponent reference
-- ✅ Verify Ground layer is set correctly
 - ✅ AI Behavior component is enabled
 
 ### "No Damage Being Dealt"
@@ -288,22 +151,6 @@ This shows: "FIGHT!", "ROUND 1", "KNOCKOUT!", etc.
 - ✅ Input Manager has references to Fighter Controller and Combat System
 - ✅ Check Input Manager is enabled
 - ✅ Try alternative controls (mouse buttons)
-
----
-
-## 📊 Verification Checklist
-
-Before testing, verify:
-
-- [ ] Ground plane created with "Ground" layer
-- [ ] Player cube with all 5 components
-- [ ] AI cube with all 4 components (no InputManager)
-- [ ] Opponent references set on both fighters
-- [ ] Camera has both fighter references
-- [ ] Layers configured correctly
-- [ ] Physics layer matrix set up
-
-**If all checked, press Play and fight!**
 
 ---
 

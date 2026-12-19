@@ -1,0 +1,5 @@
+{
+    "name": "Morengy",
+    "references": ["UnityEngine.UI", "Unity.TextMeshPro"],
+    "autoReferenced": true
+}
