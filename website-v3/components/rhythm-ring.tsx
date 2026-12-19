@@ -26,7 +26,10 @@ const point = (step: number, radius: number) => {
 
 /** The rhythm drawn as the ring: one turn is twelve quick beats, one circle is one instrument. */
 export function RhythmRing({ ring, titles, labels }: Props) {
-  const { playing, failed, sketch, active, volume, tick } = usePlayer();
+  const { playing: sounding, own, failed, sketch, active, volume, tick: heard } = usePlayer();
+  // While a visitor's own rhythm is playing, this ring rests and offers its sketch instead.
+  const playing = sounding && !own;
+  const tick = playing ? heard : -1;
   const beats = beatsOf(sketches[sketch]!, tick < 0 ? 0 : Math.floor(tick / STEPS));
   const now = tick < 0 ? -1 : tick % STEPS;
   return (
@@ -57,7 +60,11 @@ export function RhythmRing({ ring, titles, labels }: Props) {
             );
           })}
         </svg>
-        <button type="button" className="rhythm-play" onClick={() => (playing ? player.stop() : void player.play())}>
+        <button type="button" className="rhythm-play" onClick={() => {
+            if (playing) return player.stop();
+            player.choose(sketch);
+            void player.play();
+          }}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d={playing ? "M6 5h12v14H6Z" : "M7 3.5 20 12 7 20.5Z"} />
           </svg>

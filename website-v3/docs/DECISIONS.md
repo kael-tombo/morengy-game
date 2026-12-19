@@ -26,6 +26,9 @@ All are reversible and were made under the v3 brief. "Founder" marks the ones th
 | 20 | "MG" is left out of the wide header until Malagasy can be opened. The footer and the small-screen menu still announce it | A crossed-out item in the header looked like an error | |
 | 21 | Story contributions accept Facebook and YouTube links or a description, never files | The founder's Facebook-first plan asks for leads, with rights settled separately | Yes: choose the form provider so it can open |
 | 22 | The email is optional for a contribution | Someone may want to help without being contacted | |
+| 23 | The practice ring is called a browser sketch and "not gameplay" wherever it appears | It uses the numbers of the Unity code, but its distances, pushes and opponent were made for the site | |
+| 24 | Fighters and rhythms made by visitors live only in the part of the link after the # | Nothing is stored or sent to the server, and a link carries numbers only, never text typed by someone else | |
+| 25 | The text of the three "make and try" pages was written after the English copy was approved | `englishCopy` still says approved, but nobody has approved these words yet | Yes: read `ring`, `maker`, `rhythmMaker` and `share` in `content/copy/en.ts` |
 
 ## Approval record
 

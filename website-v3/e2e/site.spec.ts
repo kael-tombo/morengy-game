@@ -270,11 +270,11 @@ for (const width of [360, 390, 768, 1024, 1440, 1920]) {
 }
 
 for (const [name, width] of [["desktop", 1440], ["mobile", 390]] as const) {
-  for (const half of [0, 1]) {
-    test(`no accessibility violations, ${name}, part ${half + 1}`, async ({ page }) => {
+  for (const part of [0, 1, 2]) {
+    test(`no accessibility violations, ${name}, part ${part + 1}`, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.setViewportSize({ width, height: 900 });
-      for (const path of [...templates, "/fr"].filter((_, index) => index % 2 === half)) {
+      for (const path of [...templates, "/fr"].filter((_, index) => index % 3 === part)) {
         await page.goto(path);
         const { violations } = await new AxeBuilder({ page })
           .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])

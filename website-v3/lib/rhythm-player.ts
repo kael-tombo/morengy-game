@@ -1,25 +1,29 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { layers, sketches, STEPS, TURNS, type Layer } from "@/content/music";
+import { layers, sketches, STEPS, TURNS, type Layer, type Sketch } from "@/content/music";
 import { createKit, playStep, stepSeconds, type Kit } from "./rhythm";
 
 export type PlayerState = {
   playing: boolean;
   failed: boolean;
   sketch: number;
+  /** A visitor's own rhythm. It takes the place of the sketch until another one is chosen. */
+  own: Sketch | null;
   active: Record<Layer, boolean>;
   volume: number;
   /** The quick beat being heard, or -1. */
   tick: number;
 };
 
+const everything = Object.fromEntries(layers.map((layer) => [layer, true])) as Record<Layer, boolean>;
 const LENGTH = STEPS * TURNS;
 const initial: PlayerState = {
   playing: false,
   failed: false,
   sketch: 0,
-  active: Object.fromEntries(layers.map((layer) => [layer, true])) as Record<Layer, boolean>,
+  own: null,
+  active: everything,
   volume: 70,
   tick: -1,
 };
@@ -46,8 +50,9 @@ let queue: { tick: number; at: number }[] = [];
 function schedule() {
   if (!live) return;
   while (next.at < live.context.currentTime + 0.15) {
-    const sketch = sketches[state.sketch]!;
-    playStep(live.kit, sketch, next.tick, next.at, state.active);
+    const sketch = state.own ?? sketches[state.sketch]!;
+    // Instruments silenced on the music page stay out of it: that choice is not shown where a rhythm is made.
+    playStep(live.kit, sketch, next.tick, next.at, state.own ? everything : state.active);
     queue.push({ ...next });
     next = { tick: (next.tick + 1) % LENGTH, at: next.at + stepSeconds(sketch) };
   }
@@ -105,7 +110,10 @@ export const player = {
     set({ playing: false, tick: -1 });
   },
   choose(sketch: number) {
-    set({ sketch });
+    set({ sketch, own: null });
+  },
+  own(own: Sketch) {
+    set({ own });
   },
   toggle(layer: Layer) {
     set({ active: { ...state.active, [layer]: !state.active[layer] } });
@@ -119,3 +127,9 @@ export const player = {
 export const usePlayer = () => useSyncExternalStore(subscribe, () => state, () => initial);
 /** For parts of the page that should not redraw on every beat. */
 export const usePlaying = () => useSyncExternalStore(subscribe, () => state.playing, () => false);
+export const useFailed = () => useSyncExternalStore(subscribe, () => state.failed, () => false);
+const ownPlaying = () => state.playing && state.own !== null;
+export const useOwnPlaying = () => useSyncExternalStore(subscribe, ownPlaying, () => false);
+/** The beat of the visitor's own rhythm being heard, 0 to 11, or -1. */
+export const useOwnStep = () =>
+  useSyncExternalStore(subscribe, () => (ownPlaying() && state.tick >= 0 ? state.tick % STEPS : -1), () => -1);

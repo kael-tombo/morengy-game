@@ -16,8 +16,7 @@ export async function generateMetadata({ params }: LocaleParams) {
 export default async function CreatePage({ params }: LocaleParams) {
   const locale = await readLocale(params);
   const { maker, lab, share, fighters } = getCopy(locale);
-  // Functions cannot travel to the browser, so the drawing's sentence stays here.
-  const { alt: _, ...words } = lab;
+  const { pose, poses, height, weight, reach, stance, orthodox, southpaw, stats } = lab;
   return (
     <>
       <p className="wrap crumb">
@@ -31,7 +30,7 @@ export default async function CreatePage({ params }: LocaleParams) {
           path={href(locale, "/fighters/create")}
           ringPath={href(locale, "/ring")}
           text={maker}
-          lab={words}
+          lab={{ pose, poses, height, weight, reach, stance, orthodox, southpaw, stats }}
           share={share}
         />
         <p className="section-foot">{maker.note}</p>

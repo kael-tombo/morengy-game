@@ -6,9 +6,9 @@ Run on 19 December 2026, Windows 11, Node 22.23.2, Next 16.4.6, Chromium 158 (Pl
 |---|---|---|
 | Lint | `npm run lint` | Pass |
 | Types | `npm run typecheck` | Pass |
-| Unit tests | `npm test` | 132 passed |
+| Unit tests | `npm test` | 165 passed |
 | Build | `npm run build` | Pass |
-| Browser tests | `npm run e2e` | 39 passed |
+| Browser tests | `npm run e2e` | 47 passed |
 | Rhythm levels | `node scripts/sound-check.mjs` | Pass: no clipping, every instrument audible |
 | Dependency audit | `npm audit` | 0 known vulnerabilities |
 | Production build without approvals | `SITE_STAGE=production npm run build` | Refused, as intended |
@@ -26,6 +26,7 @@ Run on 19 December 2026, Windows 11, Node 22.23.2, Next 16.4.6, Chromium 158 (Pl
 - Rhythm: silent until asked, instruments and tunes switch, plays on across pages, stops anywhere
 - Combat loop: one turn, then rest
 - Header stays visible without covering headings; main pages lead to the next; logo files and icons are served
+- Practice ring: keyboard, held buttons, pause, result and rematch. Fighter and rhythm makers: limits, shared links, refused links, sound handed back to the sketches
 - Forms: closed state, consent, invalid fields, kept text after a failure, stored submission with a reference
 - Story contributions: closed state, wrong and look-alike links, reference, no outside request, nothing shown on public pages
 - No sideways scroll or console errors at 360, 390, 768, 1024, 1440 and 1920 px

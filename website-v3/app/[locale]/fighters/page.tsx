@@ -41,6 +41,14 @@ export default async function FightersPage({ params, searchParams }: Props) {
       <section className="wrap page-end">
         <h2 className="sr-only">{copy.lab.title}</h2>
         <Lab locale={locale} />
+        <p className="actions section-foot">
+          <Link className="button" href={href(locale, "/fighters/create")}>
+            {copy.maker.headline}
+          </Link>
+          <Link className="text-link" href={href(locale, "/ring")}>
+            {copy.ring.link}
+          </Link>
+        </p>
       </section>
       <section className="wrap page-end">
         <h2 className="find">{text.findTitle}</h2>

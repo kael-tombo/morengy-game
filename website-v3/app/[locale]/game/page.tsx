@@ -1,7 +1,9 @@
+import Link from "next/link";
 import { CombatLoop } from "@/components/sections";
 import { ConceptImage, PageIntro, PlatformList, Status } from "@/components/ui";
 import { getCopy } from "@/content/copy";
 import { controls, controlsSource, modes, type Mode } from "@/content/game";
+import { href } from "@/lib/i18n";
 import { readLocale, type LocaleParams } from "@/lib/params";
 import { pageMeta } from "@/lib/site";
 
@@ -60,7 +62,12 @@ export default async function GamePage({ params }: LocaleParams) {
             <p className="lead">{game.combatLead}</p>
           </div>
           <CombatLoop locale={locale} />
-          <p className="section-foot">{copy.home.combatNote}</p>
+          <p className="section-foot">
+            {copy.home.combatNote}{" "}
+            <Link className="text-link" href={href(locale, "/ring")}>
+              {copy.ring.link}
+            </Link>
+          </p>
         </div>
       </section>
       <section id="modes" className="wrap section">

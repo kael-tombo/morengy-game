@@ -5,7 +5,7 @@ import type { Copy } from "@/content/copy";
 import { bodyState, drawBody, type Stance } from "@/lib/body";
 import { decodeFighter, specOf } from "@/lib/fighter-code";
 import {
-  levels, maxStamina, newBout, newMind, RING, rules, step, still, think,
+  levels, maxStamina, newBout, newMind, rules, step, think,
   type Bout, type Fighter, type Input, type Level, type Mind, type Moment, type Spec,
 } from "@/lib/spar";
 import { FighterFigure } from "./fighter-figure";
@@ -263,7 +263,14 @@ export function SparRing({ fighters, ring, text }: Props) {
         )}
       </div>
 
-      <div className="spar-pad" role="group" aria-label={text.pad}>
+      {/* Pressing a button must not take focus from the ring: losing focus lets go of everything held. */}
+      <div
+        className="spar-pad"
+        role="group"
+        aria-label={text.pad}
+        onMouseDown={(event) => event.preventDefault()}
+        onContextMenu={(event) => event.preventDefault()}
+      >
         <button type="button" aria-label={text.left} {...hold("left")}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M15 4 7 12 15 20" />
@@ -302,7 +309,3 @@ export function SparRing({ fighters, ring, text }: Props) {
     </div>
   );
 }
-
-/** Nothing is held or pressed: used by tests to keep the idle input in one place. */
-export const idle = still;
-export const ringHalf = RING;

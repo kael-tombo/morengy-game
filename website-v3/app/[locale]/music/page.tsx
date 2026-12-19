@@ -1,7 +1,9 @@
+import Link from "next/link";
 import { Rhythm } from "@/components/sections";
 import { PageIntro } from "@/components/ui";
 import { getCopy } from "@/content/copy";
 import { musicians, ringsideSource, salegySource, sketches } from "@/content/music";
+import { href } from "@/lib/i18n";
 import { readLocale, type LocaleParams } from "@/lib/params";
 import { pageMeta } from "@/lib/site";
 
@@ -13,7 +15,7 @@ export async function generateMetadata({ params }: LocaleParams) {
 
 export default async function MusicPage({ params }: LocaleParams) {
   const locale = await readLocale(params);
-  const { music: text } = getCopy(locale);
+  const { music: text, rhythmMaker } = getCopy(locale);
   return (
     <>
       <div className="on-gold">
@@ -22,6 +24,11 @@ export default async function MusicPage({ params }: LocaleParams) {
           <h2 className="sr-only">{text.playerTitle}</h2>
           <Rhythm locale={locale} />
           <p className="section-foot">{text.honest}</p>
+          <p className="section-foot">
+            <Link className="button" href={href(locale, "/music/create")}>
+              {rhythmMaker.headline}
+            </Link>
+          </p>
         </section>
       </div>
       <section className="wrap section">

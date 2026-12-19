@@ -72,7 +72,7 @@ export function FighterRow({ characters: shown, locale }: { characters: GameChar
   );
 }
 
-const labRing = chalkRing({ cx: 0, cy: 0, rx: 100, ry: 16, from: -70, to: 280, wobble: 2, seed: 41 });
+export const labRing = chalkRing({ cx: 0, cy: 0, rx: 100, ry: 16, from: -70, to: 280, wobble: 2, seed: 41 });
 
 export function Lab({ locale }: { locale: Locale }) {
   const { lab } = getCopy(locale);

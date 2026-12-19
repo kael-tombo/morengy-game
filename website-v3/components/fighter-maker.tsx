@@ -10,7 +10,8 @@ import {
 import { FighterFigure } from "./fighter-figure";
 import { ShareLink, useHashValue } from "./share";
 
-type Props = { ring: string; path: string; ringPath: string; text: Copy["maker"]; lab: Omit<Copy["lab"], "alt">; share: Copy["share"] };
+type MakerLab = Pick<Copy["lab"], "pose" | "poses" | "height" | "weight" | "reach" | "stance" | "orthodox" | "southpaw" | "stats">;
+type Props = { ring: string; path: string; ringPath: string; text: Copy["maker"]; lab: MakerLab; share: Copy["share"] };
 
 export function FighterMaker(props: Props) {
   const code = useHashValue("me");
@@ -27,15 +28,16 @@ function Maker({ start, ring, path, ringPath, text, lab, share }: Props & { star
     const next = { ...own, ...part };
     setOwn({ ...next, weight: clamp(next.weight, weightRange(next.height)) });
   };
+  // The value is a plain <b>: an <output> would take the label, and leave the slider without a name.
   const slider = (
     label: string, value: number, unit: string, [min, max]: readonly [number, number], set: (value: number) => void,
   ) => (
     <label key={label} className="slider">
       <span>{label}</span>
-      <output>
+      <b>
         {value}
         {unit}
-      </output>
+      </b>
       <input type="range" min={min} max={max} value={value} onChange={(event) => set(Number(event.target.value))} />
     </label>
   );

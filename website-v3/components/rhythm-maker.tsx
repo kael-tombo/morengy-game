@@ -4,20 +4,21 @@ import { useState } from "react";
 import type { Copy } from "@/content/copy";
 import { STEPS } from "@/content/music";
 import { decodeRhythm, encodeRhythm, fromSketch, hands, tempos, toSketch, type Hand, type OwnRhythm } from "@/lib/rhythm-code";
-import { player, useOwnPlaying, useOwnStep } from "@/lib/rhythm-player";
+import { player, useFailed, useOwnPlaying, useOwnStep } from "@/lib/rhythm-player";
 import { ShareLink, useHashValue } from "./share";
 
-type Props = { path: string; titles: string[]; text: Copy["rhythmMaker"]; share: Copy["share"] };
+type Props = { path: string; titles: string[]; failed: string; text: Copy["rhythmMaker"]; share: Copy["share"] };
 
 export function RhythmMaker(props: Props) {
   const code = useHashValue("r");
   return <Maker key={code} start={decodeRhythm(code) ?? fromSketch(0)} {...props} />;
 }
 
-function Maker({ start, path, titles, text, share }: Props & { start: OwnRhythm }) {
+function Maker({ start, path, titles, failed, text, share }: Props & { start: OwnRhythm }) {
   const [own, setOwn] = useState(start);
   const playing = useOwnPlaying();
   const now = useOwnStep();
+  const broken = useFailed();
   const change = (next: OwnRhythm) => {
     setOwn(next);
     if (playing) player.own(toSketch(next));
@@ -45,7 +46,7 @@ function Maker({ start, path, titles, text, share }: Props & { start: OwnRhythm 
         </button>
         <label className="slider">
           <span>{text.tempo}</span>
-          <output>{own.tempo}</output>
+          <b>{own.tempo}</b>
           <input
             type="range"
             min={tempos[0]}
@@ -82,7 +83,8 @@ function Maker({ start, path, titles, text, share }: Props & { start: OwnRhythm 
           </div>
         ))}
       </div>
-      <p className="quiet">{text.help(STEPS)}</p>
+      <p className="quiet">{text.help}</p>
+      <p role="status">{broken && failed}</p>
       <div className="grooves-foot">
         <button
           type="button"

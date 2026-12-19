@@ -1,6 +1,6 @@
 # Architecture
 
-Next.js App Router, React and strict TypeScript with plain CSS tokens. Pages are server-rendered. Client code is limited to the header menu, combat ring, image dialog, forms and the not-found and error pages.
+Next.js App Router, React and strict TypeScript with plain CSS tokens. Pages are server-rendered. Client code is limited to the header menu, combat ring, fighter explorer, rhythm player, practice ring, fighter and rhythm makers, image dialog, forms and the not-found and error pages.
 
 ```mermaid
 flowchart LR

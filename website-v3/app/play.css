@@ -1,0 +1,355 @@
+/* The three pages where visitors make or try something: ring, fighter and rhythm. */
+
+/* ---------- Shared ---------- */
+.slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 1rem;
+  font-weight: 700;
+}
+.slider b {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.slider input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 2rem;
+  accent-color: var(--accent);
+}
+.share {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+.share label {
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+  font-weight: 700;
+}
+.share input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.5rem 0.9rem;
+  border: 2px solid var(--muted);
+  border-radius: 0;
+  background: none;
+  font-weight: 400;
+  text-overflow: ellipsis;
+}
+.share p {
+  min-height: 1.55em;
+}
+
+/* ---------- Make a fighter ---------- */
+.maker {
+  display: grid;
+  gap: 2rem 5rem;
+}
+.maker-stage > svg {
+  width: 100%;
+  max-height: 70vh;
+  overflow: visible;
+}
+.maker-stage .chips {
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+.maker-controls {
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+  min-width: 0;
+}
+.maker fieldset {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+.maker legend {
+  margin-bottom: 0.9rem;
+  padding: 0;
+  font: 800 var(--h3) / 1 var(--font-display);
+}
+.maker-controls > .text-link {
+  justify-self: start;
+}
+
+/* ---------- Make a rhythm ---------- */
+.grooves {
+  display: grid;
+  gap: 2rem;
+}
+.grooves-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  align-items: end;
+}
+.grooves-top .slider {
+  flex: 1 1 14rem;
+  max-width: 24rem;
+}
+.grooves-grid {
+  display: grid;
+  gap: 1rem;
+}
+.grooves-grid > div {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2px;
+  align-items: center;
+}
+.grooves-grid span {
+  grid-column: 1 / -1;
+  font-weight: 700;
+}
+.grooves-grid button {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  border-bottom: 3px solid var(--line);
+  background: none;
+  cursor: pointer;
+}
+/* The four main beats of the turn, so a beginner sees the six without counting. */
+.grooves-grid button[data-main="true"] {
+  border-color: var(--fg);
+}
+.grooves-grid button:hover {
+  background: color-mix(in oklab, var(--fg) 12%, transparent);
+}
+.grooves-grid i {
+  width: 1.35rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fg);
+  scale: 0.25;
+  transition: scale 0.15s var(--ease);
+}
+.grooves-grid [data-beat="1"] i {
+  scale: 0.6;
+}
+.grooves-grid [data-beat="2"] i {
+  scale: 1;
+}
+.grooves-grid [data-now="true"] {
+  background: color-mix(in oklab, var(--fg) 22%, transparent);
+}
+.grooves > p:empty {
+  display: none;
+}
+.grooves-foot {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+  max-width: 40rem;
+}
+.grooves-foot .share {
+  width: 100%;
+}
+
+/* ---------- Practice ring ---------- */
+.spar {
+  display: grid;
+  gap: 1.5rem;
+}
+.spar-label {
+  margin-bottom: 1.25rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+.spar-setup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: end;
+}
+.spar-setup label {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  font-weight: 700;
+}
+.spar-setup select {
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--muted);
+  border-radius: 0;
+  background: var(--deep);
+  font-weight: 400;
+}
+.spar-stage {
+  position: relative;
+  padding: 1rem clamp(0.75rem, 3vw, 2rem) 1.25rem;
+  background: var(--deep);
+}
+.spar-stage > svg {
+  width: 100%;
+  max-height: 62vh;
+  margin-top: clamp(2.75rem, 5.5vw, 4.5rem);
+  overflow: visible;
+}
+.spar-hud {
+  display: grid;
+  grid-template-columns: 1fr 3rem 1fr;
+  gap: 0 0.75rem;
+}
+.spar-hud > div {
+  min-width: 0;
+}
+.spar-hud > div:nth-child(2) {
+  grid-column: 3;
+  text-align: right;
+}
+.spar-hud time {
+  grid-area: 1 / 2;
+  font: 800 2rem / 1 var(--font-display);
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: center;
+}
+.spar-hud strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font: 800 1.4rem / 1 var(--font-display);
+}
+.spar-bar {
+  margin-top: 0.25rem;
+}
+.spar-bar span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+.spar-bar b {
+  display: block;
+  height: 0.4rem;
+  background: var(--line);
+}
+.spar-health b {
+  height: 0.8rem;
+}
+.spar-bar i {
+  display: block;
+  height: 100%;
+  background: var(--muted);
+  transform-origin: left;
+}
+.spar-hud > div:nth-child(2) i {
+  transform-origin: right;
+}
+.spar-health i {
+  background: #d4634a;
+}
+.spar-breath i {
+  background: #6fa88a;
+}
+.spar-special i {
+  background: var(--gold);
+}
+.spar-full i {
+  background: #fff3da;
+}
+.spar-ring {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.spar-warning {
+  fill: none;
+  stroke: #ffd27a;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.spar-moment {
+  fill: var(--fg);
+  font: 800 30px var(--font-display);
+}
+.spar-moment[data-kind="critical"],
+.spar-moment[data-kind="perfect"] {
+  fill: #ffd27a;
+}
+.spar-cover {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: 0.75rem;
+  place-content: center;
+  justify-items: center;
+  padding: 1rem;
+  text-align: center;
+}
+/* The result covers the bars, so nothing shows through the words. */
+.spar-cover:has(h3) {
+  background: color-mix(in srgb, var(--deep) 88%, transparent);
+}
+.spar-pad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+.spar-pad button {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 3.5rem;
+  padding: 0.25rem;
+  border: 2px solid var(--muted);
+  background: none;
+  font-weight: 700;
+  cursor: pointer;
+  /* A held button must neither scroll the page nor select text. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.spar-pad button:active {
+  background: var(--fg);
+  color: var(--bg);
+}
+.spar-pad button[data-ready="true"] {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--obsidian);
+}
+.spar-pad button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.spar-pad svg {
+  width: 1.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+
+@media (min-width: 48rem) {
+  .grooves-grid > div {
+    grid-template-columns: 9rem repeat(12, 1fr);
+  }
+  .grooves-grid span {
+    grid-column: auto;
+  }
+  .spar-pad {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+@media (min-width: 60rem) {
+  .maker {
+    grid-template-columns: 7fr 5fr;
+  }
+  .maker-stage {
+    position: sticky;
+    top: calc(var(--header) + 1.5rem);
+    align-self: start;
+  }
+}

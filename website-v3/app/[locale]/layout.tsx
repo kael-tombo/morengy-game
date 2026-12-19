@@ -12,6 +12,7 @@ import "../tokens.css";
 import "../base.css";
 import "../site.css";
 import "../motion.css";
+import "../play.css";
 
 const display = localFont({
   src: "../fonts/sofia-sans-extra-condensed-latin-800-normal.woff2",

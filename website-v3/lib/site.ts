@@ -9,9 +9,12 @@ export const issuesUrl = `${repoUrl}/issues/new`;
 export const routes = [
   "/",
   "/game",
+  "/ring",
   "/fighters",
+  "/fighters/create",
   "/arenas",
   "/music",
+  "/music/create",
   "/legacy",
   "/legacy/register",
   "/legacy/contribute",
