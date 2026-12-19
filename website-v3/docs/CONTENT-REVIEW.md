@@ -11,7 +11,7 @@ The founder approved the English copy and the spelling on 16 December 2026. Ever
 | Paragraph on the practice, based on two cited sources | `legacy.practice` in both copy files | Practitioner or historian | `culturalReview` |
 | Clothing, places and objects in the four images | `public/art` | Practitioner | `culturalReview` |
 | Rights to publish the AI-generated art | `lib/assets.ts` | Founder | `conceptArtRights` |
-| Spelling and wordmark | `components/ui.tsx` | Founder | `brandSpelling` |
+| Spelling and logo | `lib/logo.ts`, `docs/BRAND.md` | Founder | `brandSpelling` |
 | Privacy notice, provider and retention period | `privacy` in both copy files | Founder, ideally with legal advice | `privacyNotice` |
 
 ## Fighter register

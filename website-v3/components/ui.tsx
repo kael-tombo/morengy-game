@@ -6,23 +6,6 @@ import { getAsset, type AssetId } from "@/lib/assets";
 import { chalkRing } from "@/lib/chalk";
 import { formatDate, type Locale } from "@/lib/i18n";
 
-/** Proposed wordmark: the O is the chalk ring with two fighters in it. */
-export function Wordmark() {
-  return (
-    <span className="wordmark" aria-hidden="true">
-      M
-      <span className="wordmark-o">
-        O
-        <svg viewBox="0 0 40 60">
-          <path d={chalkRing({ cx: 20, cy: 30, rx: 15, ry: 24, from: -70, to: 275, wobble: 1.6, seed: 11 })} />
-          <path className="wordmark-mark" d="M16 22v16M24 22v16" />
-        </svg>
-      </span>
-      RAINGY
-    </span>
-  );
-}
-
 /** A small ring that fills up as work becomes real. The text always carries the meaning. */
 export function Status({ status, locale }: { status: StatusValue; locale: Locale }) {
   return (

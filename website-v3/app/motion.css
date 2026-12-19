@@ -54,13 +54,28 @@
   stroke-width: 1.8;
   stroke-linecap: round;
 }
-.fighter-row .portrait {
-  max-width: 18rem;
+/* Each corner keeps its own colour, so a fighter is recognised before the name is read. */
+.fighter-stage {
+  --corner: var(--gold);
+  display: grid;
+  padding: 2rem 1.25rem 1rem;
+  background: color-mix(in oklab, var(--corner) 32%, var(--deep));
+  overflow: clip;
+}
+.fighter-stage[data-cloth="forest"] {
+  --corner: #3f9a6f;
+}
+.fighter-stage[data-cloth="earth"] {
+  --corner: #c9503a;
+}
+.fighter-stage[data-cloth="sea"] {
+  --corner: #3f86a8;
 }
 @media (max-width: 47.99rem) {
-  .fighter-row .portrait {
+  .fighter-stage {
     grid-row: 1 / span 4;
-    align-self: center;
+    align-content: end;
+    padding: 1rem 0.5rem 0.5rem;
   }
 }
 
@@ -287,7 +302,7 @@
 }
 .profile-mark .footwork {
   max-width: 14rem;
-  margin-top: 2rem;
+  margin-top: calc(var(--header) + 1.5rem);
 }
 .profile-mark .portrait {
   max-width: 34rem;
@@ -570,6 +585,16 @@
   .intro h1,
   .profile-body h1 {
     animation: stand-up 0.7s var(--ease) both;
+  }
+  .emblem-ring {
+    stroke-dasharray: 1;
+    animation: draw 1.6s var(--ease) both;
+  }
+  .next-up svg {
+    transition: translate 0.3s var(--ease);
+  }
+  .next-up a:hover svg {
+    translate: 0.75rem;
   }
   .hero-dust circle {
     animation: settle 3.4s var(--ease) both;

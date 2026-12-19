@@ -22,6 +22,8 @@ All are reversible and were made under the v3 brief. "Founder" marks the ones th
 | 16 | Real fighters show a weight only if a cited source prints one: 6 of 37 today | The brief forbids invented facts about athletes | |
 | 17 | The site plays three original rhythms, made live by the browser, and uses no recording of Fandrama or any other artist | Recordings need a licence. Our search found no song called "Fandarama", only the salegy act Fandrama, so we took that as the reference | Yes: confirm the reference, and commission or license real music |
 | 18 | Sound never starts by itself and can be stopped from any page | Accessibility, and respect for visitors | |
+| 19 | New logo: two fighters meet fist to fist and make the M | The old ring around two bars looked like a pause button and blurred when small | Yes: approve the logo, and check trademarks before public use |
+| 20 | "MG" is left out of the wide header until Malagasy can be opened. The footer and the small-screen menu still announce it | A crossed-out item in the header looked like an error | |
 
 ## Approval record
 

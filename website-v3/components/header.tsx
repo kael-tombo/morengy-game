@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import type { Copy } from "@/content/copy";
 import { href, languages, splitPath, type Locale } from "@/lib/i18n";
+import { Logo } from "./logo";
 
-type Props = { locale: Locale; nav: Copy["nav"]; footer: Copy["footer"]; wordmark: React.ReactNode };
+type Props = { locale: Locale; nav: Copy["nav"]; footer: Copy["footer"] };
 
 const primary = ["game", "fighters", "arenas", "music", "legacy"] as const;
 
@@ -37,7 +38,7 @@ function Languages({ locale, nav }: Pick<Props, "locale" | "nav">) {
   );
 }
 
-export function Header({ locale, nav, footer, wordmark }: Props) {
+export function Header({ locale, nav, footer }: Props) {
   const menu = useRef<HTMLDialogElement>(null);
   const pathname = usePathname();
   const { path } = splitPath(pathname);
@@ -73,9 +74,10 @@ export function Header({ locale, nav, footer, wordmark }: Props) {
   }, []);
 
   return (
-    <header className="site-header wrap">
+    <header className="site-header">
+      <div className="wrap">
       <Link href={href(locale, "/")} className="brand" aria-label={nav.home}>
-        {wordmark}
+        <Logo />
       </Link>
       <nav className="site-nav" aria-label={nav.label}>
         <ul>{links.map(item)}</ul>
@@ -94,7 +96,7 @@ export function Header({ locale, nav, footer, wordmark }: Props) {
       </button>
       <dialog ref={menu} className="menu" aria-label={nav.menu}>
         <div className="menu-top">
-          {wordmark}
+          <Logo />
           <button type="button" className="menu-button" onClick={() => menu.current?.close()}>
             {nav.close}
           </button>
@@ -105,6 +107,7 @@ export function Header({ locale, nav, footer, wordmark }: Props) {
           <Languages locale={locale} nav={nav} />
         </nav>
       </dialog>
+      </div>
     </header>
   );
 }

@@ -1,4 +1,5 @@
 import { SubmissionForm } from "@/components/forms";
+import { Emblem } from "@/components/logo";
 import { PageIntro } from "@/components/ui";
 import { getCopy } from "@/content/copy";
 import { configuredStore } from "@/lib/forms/store";
@@ -42,6 +43,7 @@ export default async function ContactPage({ params }: LocaleParams) {
             </a>
           </div>
         )}
+        <Emblem />
       </section>
     </>
   );

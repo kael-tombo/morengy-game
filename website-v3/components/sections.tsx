@@ -9,7 +9,7 @@ import { formatDate, href, languages, type Locale } from "@/lib/i18n";
 import { repoUrl } from "@/lib/site";
 import { CombatRing } from "./combat-ring";
 import { RhythmRing } from "./rhythm-ring";
-import { Wordmark } from "./ui";
+import { Logo } from "./logo";
 
 const ring = chalkRing({ cx: 200, cy: 200, rx: 188, from: -84, to: 270, wobble: 4, seed: 23 });
 
@@ -112,8 +112,7 @@ export function Footer({ locale }: { locale: Locale }) {
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div>
-          <Wordmark />
-          <p>{copy.footer.line}</p>
+          <p className="lead">{copy.footer.line}</p>
           <p>
             {malagasy.label}: {copy.nav.awaitingReview}.
           </p>
@@ -135,6 +134,9 @@ export function Footer({ locale }: { locale: Locale }) {
             <a href={repoUrl}>{copy.footer.source}</a>
           </li>
         </ul>
+        <Link className="footer-logo" href={href(locale, "/")} aria-label={copy.nav.home}>
+          <Logo />
+        </Link>
       </div>
     </footer>
   );

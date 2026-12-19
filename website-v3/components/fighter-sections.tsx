@@ -58,7 +58,9 @@ export function FighterRow({ characters: shown, locale }: { characters: GameChar
     <ul className="fighter-row">
       {shown.map((character) => (
         <li key={character.slug}>
-          <FighterPortrait character={character} locale={locale} />
+          <div className="fighter-stage" data-cloth={character.cloth}>
+            <FighterPortrait character={character} locale={locale} />
+          </div>
           <h3>
             <Link href={href(locale, `/fighters/${character.slug}`)}>{character.name[locale]}</Link>
           </h3>

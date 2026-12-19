@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/header";
+import { NextUp } from "@/components/next-up";
 import { RhythmDock } from "@/components/rhythm-ring";
 import { Footer } from "@/components/sections";
-import { Wordmark } from "@/components/ui";
 import { getCopy } from "@/content/copy";
 import { isLocale, locales } from "@/lib/i18n";
 import { isProduction, siteUrl } from "@/lib/site";
@@ -62,10 +62,11 @@ export default async function RootLayout({
             {copy.preview} {copy.draftNotice}
           </aside>
         )}
-        <Header locale={locale} nav={copy.nav} footer={copy.footer} wordmark={<Wordmark />} />
+        <Header locale={locale} nav={copy.nav} footer={copy.footer} />
         <main id="content" tabIndex={-1}>
           {children}
         </main>
+        <NextUp locale={locale} nav={copy.nav} />
         <Footer locale={locale} />
         <RhythmDock label={copy.music.dock} />
       </body>

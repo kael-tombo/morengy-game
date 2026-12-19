@@ -13,6 +13,7 @@ export const fr: Copy = {
     waitlist: "Liste d’attente",
     menu: "Menu",
     close: "Fermer",
+    next: "À suivre",
     skip: "Aller au contenu",
     home: "MORAINGY, accueil",
     language: "Langue",

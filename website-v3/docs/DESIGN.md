@@ -8,7 +8,7 @@ All the concept art shares one thing: a white ring drawn on the ground. The site
 - Combat is a ring with two fighters whose distance changes with each phase.
 - Each fighter is a set of footprints in a ring. Character art does not exist, so nothing pretends to be a portrait.
 - The status marker is a ring that fills as work becomes real.
-- The O of the proposed wordmark is the ring with two fighters in it.
+- The M of the proposed logo is two fighters meeting fist to fist. See [BRAND.md](BRAND.md).
 
 This is a graphic idea taken from our own art. It is not presented as a cultural fact.
 
@@ -41,6 +41,12 @@ The list is placed by real latitude. There is no map, because no reviewed map da
 ## Bodies
 
 `lib/body.ts` draws a fighter from height, weight, reach and stance. One unit is one centimetre, so any two bodies are to scale. The explorer on `/fighters` moves the same numbers between fighters and poses. The portraits on the home page use the same drawing.
+
+## Frame
+
+The header stays at the top while reading. Each main page ends with a band that leads to the next: Game, Fighters, Arenas, Music, Legacy, Devlog. The footer closes every page with the logo at full width. Contact, Waitlist and the missing-page message show the large emblem; on the last one a fighter has left the ring.
+
+Fighter cards stand on a dark tint of the fighter's own colour.
 
 ## Rhythm
 

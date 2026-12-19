@@ -288,3 +288,37 @@ test("reduced motion stops animation", async ({ page }) => {
   await page.goto("/");
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
+
+test("the header stays in reach and never covers a heading", async ({ page }) => {
+  await page.goto("/game");
+  await page.locator(".anchors a").last().click();
+  const header = page.locator(".site-header");
+  await expect(header).toBeInViewport();
+  await expect.poll(async () => {
+    const bar = (await header.boundingBox())!;
+    const title = (await page.locator(new URL(page.url()).hash).locator("h2").first().boundingBox())!;
+    return title.y >= bar.y + bar.height && title.y < 900;
+  }).toBe(true);
+});
+
+test("main pages lead to the next one, in both languages", async ({ page }) => {
+  for (const [start, name, end] of [
+    ["/game", "Next", "/fighters"],
+    ["/fr/legacy", "À suivre", "/fr/news"],
+  ] as const) {
+    await page.goto(start);
+    await page.getByRole("navigation", { name, exact: true }).getByRole("link").click();
+    await expect(page).toHaveURL(new RegExp(`${end}$`));
+  }
+  await page.goto("/contact");
+  await expect(page.locator(".next-up")).toHaveCount(0);
+});
+
+test("the logo files and icons are served", async ({ page, request }) => {
+  await page.goto("/");
+  const icons = await page.locator('link[rel*="icon"]').evaluateAll((links) => links.map((link) => (link as HTMLLinkElement).href));
+  expect(icons.length).toBeGreaterThanOrEqual(2);
+  for (const url of [...icons, "/brand/moraingy-on-dark.svg", "/brand/moraingy-one-colour.svg", "/og.jpg"]) {
+    expect((await request.get(url)).status(), url).toBe(200);
+  }
+});
