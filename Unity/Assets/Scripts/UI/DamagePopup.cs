@@ -72,7 +72,7 @@ namespace Morengy.UI
 
             // Set animation
             startPosition = rectTransform.anchoredPosition;
-            targetPosition = startPosition + Vector3.up * 100f + Random.insideUnitCircle * 30f;
+            targetPosition = startPosition + Vector3.up * 100f + (Vector3)(Random.insideUnitCircle * 30f);
 
             // Start animation
             StartCoroutine(AnimatePopup());

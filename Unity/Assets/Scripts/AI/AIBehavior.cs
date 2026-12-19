@@ -50,6 +50,9 @@ namespace Morengy.AI
         private float nextDecisionTime;
         private float reactionTime;
         private bool isProcessingAction = false;
+        private bool opponentWasAttacking = false;
+        private Coroutine blockRoutine;
+        private CombatSystem opponentCombat;
 
         // Decision tracking
         private Queue<string> recentActions = new Queue<string>();
@@ -71,11 +74,23 @@ namespace Morengy.AI
         {
             if (opponent != null)
             {
-                controller.Opponent = opponent;
-                opponentStats = opponent.GetComponent<FighterStats>();
+                SetOpponent(opponent);
             }
 
             nextDecisionTime = Time.time + decisionInterval;
+        }
+
+        private void OnDisable()
+        {
+            // Disabling a component does not stop its coroutines
+            StopAllCoroutines();
+            isProcessingAction = false;
+            opponentWasAttacking = false;
+            blockRoutine = null;
+
+            if (controller != null) controller.ClearInput();
+            if (combatSystem != null) combatSystem.StopBlocking();
+            if (stats != null) stats.SetResting(false);
         }
 
         private void Update()
@@ -103,6 +118,8 @@ namespace Morengy.AI
         /// </summary>
         private void MakeDecision()
         {
+            stats.SetResting(false);
+
             // Assess situation
             float distanceToOpponent = Vector3.Distance(transform.position, opponent.position);
             float healthPercentage = stats.HealthPercentage;
@@ -141,8 +158,9 @@ namespace Morengy.AI
         /// </summary>
         private AIState DetermineState(float distance, float health, float stamina)
         {
-            // Critical health - retreat and recover
-            if (health < 20f || stamina < 15f)
+            // Out of breath, or badly hurt: back off. A hurt fighter still
+            // fights back some of the time instead of running for good.
+            if (stamina < 15f || (health < 20f && Random.value < 0.4f))
             {
                 return AIState.Retreating;
             }
@@ -159,8 +177,9 @@ namespace Morengy.AI
                 return AIState.Aggressive;
             }
 
-            // Within attack range and feeling aggressive
-            if (distance < optimalRange && Random.value < aggression / 100f)
+            // Feeling aggressive. From a distance this means closing in, so the
+            // AI does not wait forever for a passive opponent.
+            if (Random.value < aggression / 100f)
             {
                 return AIState.Aggressive;
             }
@@ -236,9 +255,7 @@ namespace Morengy.AI
             if (distance < retreatRange)
             {
                 // Too close, dodge back
-                Vector2 dodgeDir = -(opponent.position - transform.position).normalized;
-                controller.PerformDodge(new Vector2(dodgeDir.x, dodgeDir.z));
-                lastDodgeTime = Time.time;
+                DodgeAway();
                 RecordAction("Dodge");
             }
             else if (distance < optimalRange)
@@ -246,9 +263,7 @@ namespace Morengy.AI
                 // Block incoming attacks
                 if (!combatSystem.IsBlocking)
                 {
-                    combatSystem.StartBlocking();
-                    lastBlockTime = Time.time;
-                    StartCoroutine(HoldBlockCoroutine());
+                    HoldBlock();
                     RecordAction("Block");
                 }
             }
@@ -305,9 +320,7 @@ namespace Morengy.AI
             {
                 if (Time.time - lastDodgeTime > 2f)
                 {
-                    Vector2 dodgeDir = -(opponent.position - transform.position).normalized;
-                    controller.PerformDodge(new Vector2(dodgeDir.x, dodgeDir.z));
-                    lastDodgeTime = Time.time;
+                    DodgeAway();
                 }
             }
 
@@ -328,16 +341,15 @@ namespace Morengy.AI
                 MoveAway(opponent.position);
             }
 
-            // Fast regen stamina
-            stats.FastRegenerateStamina();
+            // Catch breath until the next decision
+            stats.SetResting(true);
 
             // Block if opponent attacks
             if (distance < optimalRange && Random.value < 0.6f)
             {
                 if (!combatSystem.IsBlocking)
                 {
-                    combatSystem.StartBlocking();
-                    StartCoroutine(HoldBlockCoroutine());
+                    HoldBlock();
                 }
             }
 
@@ -401,27 +413,20 @@ namespace Morengy.AI
         /// </summary>
         private void HandleEmergencyReactions()
         {
-            // If opponent is attacking and we're in range, react based on difficulty
-            if (opponentStats != null)
+            if (opponentCombat == null) return;
+
+            // One chance per attack. Rolling every frame would make even the
+            // easiest opponent block almost everything.
+            bool attackStarted = opponentCombat.IsAttacking && !opponentWasAttacking;
+            opponentWasAttacking = opponentCombat.IsAttacking;
+
+            if (!attackStarted || combatSystem.IsBlocking) return;
+
+            float distance = Vector3.Distance(transform.position, opponent.position);
+            if (distance < optimalRange && Random.value < GetReactionChance())
             {
-                CombatSystem opponentCombat = opponent.GetComponent<CombatSystem>();
-                if (opponentCombat != null && opponentCombat.IsAttacking)
-                {
-                    float distance = Vector3.Distance(transform.position, opponent.position);
-
-                    if (distance < optimalRange && !combatSystem.IsBlocking)
-                    {
-                        // React based on difficulty
-                        float reactionChance = GetReactionChance();
-
-                        if (Random.value < reactionChance)
-                        {
-                            // Start blocking
-                            combatSystem.StartBlocking();
-                            StartCoroutine(HoldBlockCoroutine());
-                        }
-                    }
-                }
+                // It sees the punch start, which would make every block perfect
+                HoldBlock(difficulty >= AIDifficulty.Hard);
             }
         }
 
@@ -465,13 +470,32 @@ namespace Morengy.AI
         /// </summary>
         private IEnumerator HoldBlockCoroutine()
         {
-            float blockDuration = Random.Range(0.5f, 2f);
+            float blockDuration = Random.Range(0.4f, 1.2f);
             yield return new WaitForSeconds(blockDuration);
 
             if (combatSystem.IsBlocking)
             {
                 combatSystem.StopBlocking();
             }
+
+            blockRoutine = null;
+        }
+
+        private void HoldBlock(bool canBePerfect = true)
+        {
+            combatSystem.StartBlocking(canBePerfect);
+            if (!combatSystem.IsBlocking) return;
+
+            lastBlockTime = Time.time;
+            if (blockRoutine != null) StopCoroutine(blockRoutine);
+            blockRoutine = StartCoroutine(HoldBlockCoroutine());
+        }
+
+        private void DodgeAway()
+        {
+            Vector3 away = (transform.position - opponent.position).normalized;
+            controller.PerformDodge(new Vector2(away.x, away.z));
+            lastDodgeTime = Time.time;
         }
 
         #endregion
@@ -611,6 +635,7 @@ namespace Morengy.AI
             opponent = newOpponent;
             controller.Opponent = newOpponent;
             opponentStats = newOpponent.GetComponent<FighterStats>();
+            opponentCombat = newOpponent.GetComponent<CombatSystem>();
         }
 
         #endregion

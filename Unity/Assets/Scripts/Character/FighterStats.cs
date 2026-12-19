@@ -33,6 +33,7 @@ namespace Morengy.Character
         [SerializeField] private float currentStamina = 100f;
         [SerializeField] private float staminaRegenRate = 2f; // % per second
         [SerializeField] private float staminaFastRegenRate = 5f; // % per second when resting
+        [SerializeField] private float staminaRegenDelay = 0.75f; // pause after any effort
         [SerializeField] private float exhaustedThreshold = 10f;
 
         [Header("Stamina Costs")]
@@ -58,6 +59,9 @@ namespace Morengy.Character
         [SerializeField] private float damageMultiplier = 1.0f;
         [SerializeField] private float defenseMultiplier = 1.0f;
         [SerializeField] private float speedMultiplier = 1.0f;
+
+        private float lastDrainTime = float.NegativeInfinity;
+        private bool isResting;
 
         // Events
         public event Action<float, float> OnHealthChanged; // current, max
@@ -197,6 +201,7 @@ namespace Morengy.Character
             }
 
             currentStamina = Mathf.Max(0, currentStamina - amount);
+            lastDrainTime = Time.time;
             OnStaminaChanged?.Invoke(currentStamina, MaxStamina);
 
             if (IsExhausted)
@@ -212,25 +217,33 @@ namespace Morengy.Character
         /// </summary>
         private void RegenerateStamina()
         {
+            // Without this pause, regeneration cancels out the cost of blocking.
+            if (Time.time - lastDrainTime < staminaRegenDelay) return;
+
             if (currentStamina < MaxStamina)
             {
-                float regenAmount = staminaRegenRate * Time.deltaTime;
+                float rate = isResting ? staminaFastRegenRate : staminaRegenRate;
+                float regenAmount = MaxStamina * (rate / 100f) * Time.deltaTime;
                 currentStamina = Mathf.Min(MaxStamina, currentStamina + regenAmount);
                 OnStaminaChanged?.Invoke(currentStamina, MaxStamina);
             }
         }
 
         /// <summary>
-        /// Fast stamina regen when actively resting (holding rest button)
+        /// Recover faster while resting. Any effort still interrupts recovery.
         /// </summary>
-        public void FastRegenerateStamina()
+        public void SetResting(bool resting)
         {
-            if (currentStamina < MaxStamina)
-            {
-                float regenAmount = staminaFastRegenRate * Time.deltaTime;
-                currentStamina = Mathf.Min(MaxStamina, currentStamina + regenAmount);
-                OnStaminaChanged?.Invoke(currentStamina, MaxStamina);
-            }
+            isResting = resting;
+        }
+
+        /// <summary>
+        /// Give stamina back (perfect block reward)
+        /// </summary>
+        public void RestoreStamina(float amount)
+        {
+            currentStamina = Mathf.Min(MaxStamina, currentStamina + amount);
+            OnStaminaChanged?.Invoke(currentStamina, MaxStamina);
         }
 
         /// <summary>
@@ -239,6 +252,7 @@ namespace Morengy.Character
         public void ResetStamina(float percentage = 1.0f)
         {
             currentStamina = MaxStamina * percentage;
+            lastDrainTime = float.NegativeInfinity;
             OnStaminaChanged?.Invoke(currentStamina, MaxStamina);
         }
 
@@ -360,14 +374,34 @@ namespace Morengy.Character
         /// <summary>
         /// Manually set stat values (for custom fighters)
         /// </summary>
-        public void SetStats(float pow, float spd, float def, float stam, float tech, float char)
+        public void SetStats(float pow, float spd, float def, float stam, float tech, float cha)
         {
             power = Mathf.Clamp(pow, 1, 100);
             speed = Mathf.Clamp(spd, 1, 100);
             defense = Mathf.Clamp(def, 1, 100);
             stamina = Mathf.Clamp(stam, 1, 100);
             technique = Mathf.Clamp(tech, 1, 100);
-            charisma = Mathf.Clamp(char, 1, 100);
+            charisma = Mathf.Clamp(cha, 1, 100);
+        }
+
+        #endregion
+
+        #region Configuration
+
+        public void SetPower(float value) => power = Mathf.Clamp(value, 1, 100);
+        public void SetSpeed(float value) => speed = Mathf.Clamp(value, 1, 100);
+        public void SetDefense(float value) => defense = Mathf.Clamp(value, 1, 100);
+        public void SetStamina(float value) => stamina = Mathf.Clamp(value, 1, 100);
+        public void SetTechnique(float value) => technique = Mathf.Clamp(value, 1, 100);
+
+        /// <summary>
+        /// Set the labels shown on screen.
+        /// </summary>
+        public void SetIdentity(string newName, string newStyle, string newRegion)
+        {
+            fighterName = newName;
+            fightingStyle = newStyle;
+            region = newRegion;
         }
 
         #endregion
@@ -379,7 +413,9 @@ namespace Morengy.Character
         /// </summary>
         public void PrepareForNewRound()
         {
-            // Health carries over (no healing between rounds)
+            // Health is restored: a knocked-out fighter would otherwise start
+            // the next round at zero and could never be hit again.
+            ResetHealth();
             // Stamina partially restores
             ResetStamina(0.6f);
             // Special meter carries over

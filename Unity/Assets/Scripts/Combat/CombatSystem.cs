@@ -31,7 +31,7 @@ namespace Morengy.Combat
         [Header("Hit Detection")]
         [SerializeField] private Transform strikePoint;
         [SerializeField] private float strikeRange = 1.5f;
-        [SerializeField] private LayerMask hitLayer;
+        [SerializeField] private LayerMask hitLayer = ~0; // everything; only fighters count as hits
 
         [Header("Blocking")]
         [SerializeField] private float blockDamageReduction = 0.5f;
@@ -57,18 +57,34 @@ namespace Morengy.Combat
         private Queue<AttackType> attackBuffer = new Queue<AttackType>();
 
         // Hit Detection
-        private HashSet<Collider> hitThisAttack = new HashSet<Collider>();
+        private readonly HashSet<CombatSystem> hitThisAttack = new HashSet<CombatSystem>();
+        private Coroutine attackRoutine;
+        private float attackStartTime;
+        private ComboTracker comboTracker;
+
+        /// <summary>Raised on the attacker: target, damage before defence, was it blocked.</summary>
+        public event System.Action<CombatSystem, float, bool> OnHitDealt;
+
+        /// <summary>Raised on the defender: was it blocked.</summary>
+        public event System.Action<bool> OnHitTaken;
 
         // Properties
         public bool IsAttacking => isAttacking;
         public bool IsBlocking => isBlocking;
         public int ComboCount => comboCount;
+        public AttackType CurrentAttack => currentAttackType;
+
+        /// <summary>0 when the attack starts, 1 when the striking part is over.</summary>
+        public float AttackProgress => isAttacking
+            ? Mathf.Clamp01((Time.time - attackStartTime) / GetAttackDuration(currentAttackType))
+            : 0f;
 
         private void Awake()
         {
             controller = GetComponent<FighterController>();
             stats = GetComponent<FighterStats>();
             animator = GetComponentInChildren<Animator>();
+            comboTracker = GetComponent<ComboTracker>();
 
             // Create strike point if not assigned
             if (strikePoint == null)
@@ -83,7 +99,7 @@ namespace Morengy.Combat
         private void Update()
         {
             // Handle combo timeout
-            if (Time.time - lastAttackTime > comboWindow && comboCount > 0)
+            if (!isAttacking && comboCount > 0 && Time.time - lastAttackTime > comboWindow)
             {
                 ResetCombo();
             }
@@ -120,7 +136,7 @@ namespace Morengy.Combat
                 return;
             }
 
-            StartCoroutine(ExecuteAttack(AttackType.Light));
+            attackRoutine = StartCoroutine(ExecuteAttack(AttackType.Light));
         }
 
         /// <summary>
@@ -136,7 +152,7 @@ namespace Morengy.Combat
                 return;
             }
 
-            StartCoroutine(ExecuteAttack(AttackType.Heavy));
+            attackRoutine = StartCoroutine(ExecuteAttack(AttackType.Heavy));
         }
 
         /// <summary>
@@ -144,9 +160,9 @@ namespace Morengy.Combat
         /// </summary>
         public void PerformSpecialAttack()
         {
-            if (!CanAttack(AttackType.Special) || !stats.CanUseSpecial) return;
+            if (isAttacking || !CanAttack(AttackType.Special) || !stats.CanUseSpecial) return;
 
-            StartCoroutine(ExecuteAttack(AttackType.Special));
+            attackRoutine = StartCoroutine(ExecuteAttack(AttackType.Special));
         }
 
         /// <summary>
@@ -156,6 +172,7 @@ namespace Morengy.Combat
         {
             isAttacking = true;
             currentAttackType = attackType;
+            attackStartTime = Time.time;
             hitThisAttack.Clear();
 
             // Drain stamina
@@ -195,6 +212,7 @@ namespace Morengy.Combat
             yield return new WaitForSeconds(recoveryTime);
 
             // End attack
+            attackRoutine = null;
             isAttacking = false;
             controller.SetState(FighterState.Idle);
             lastAttackTime = Time.time;
@@ -213,19 +231,17 @@ namespace Morengy.Combat
 
             foreach (Collider hit in hits)
             {
-                // Skip if already hit this attack
-                if (hitThisAttack.Contains(hit)) continue;
-
                 // Skip self
                 if (hit.transform == transform || hit.transform.IsChildOf(transform)) continue;
 
                 // Check if hit is an opponent
                 CombatSystem opponentCombat = hit.GetComponentInParent<CombatSystem>();
-                if (opponentCombat != null)
-                {
-                    ProcessHit(opponentCombat);
-                    hitThisAttack.Add(hit);
-                }
+                if (opponentCombat == null || hitThisAttack.Contains(opponentCombat)) continue;
+                if (!opponentCombat.stats.IsAlive || opponentCombat.controller.IsInvulnerable) continue;
+
+                // Recorded per fighter, so several colliders never mean several hits
+                hitThisAttack.Add(opponentCombat);
+                ProcessHit(opponentCombat);
             }
         }
 
@@ -252,7 +268,8 @@ namespace Morengy.Combat
 
             // Check if opponent is blocking
             float finalDamage = baseDamage;
-            if (opponent.IsBlocking)
+            bool wasBlocked = opponent.IsBlocking;
+            if (wasBlocked)
             {
                 finalDamage = opponent.ProcessBlockedAttack(baseDamage, isCritical);
             }
@@ -270,7 +287,20 @@ namespace Morengy.Combat
                 knockbackForce *= criticalKnockbackMultiplier;
             }
 
-            opponent.controller.ApplyKnockback(knockbackDir, knockbackForce);
+            if (!opponent.stats.IsAlive)
+            {
+                opponent.Interrupt();
+                opponent.controller.KnockDown();
+            }
+            else if (wasBlocked)
+            {
+                opponent.controller.ApplyKnockback(knockbackDir, knockbackForce * 0.5f, false);
+            }
+            else
+            {
+                opponent.Interrupt();
+                opponent.controller.ApplyKnockback(knockbackDir, knockbackForce);
+            }
 
             // Increment combo
             IncrementCombo();
@@ -280,6 +310,37 @@ namespace Morengy.Combat
 
             // Visual/Audio feedback (to be implemented)
             OnHitLanded(opponent, finalDamage, isCritical);
+            OnHitDealt?.Invoke(opponent, finalDamage, wasBlocked);
+            opponent.OnHitTaken?.Invoke(wasBlocked);
+
+            if (comboTracker != null) comboTracker.RegisterHit(finalDamage);
+            if (!wasBlocked && opponent.comboTracker != null) opponent.comboTracker.BreakCombo();
+        }
+
+        /// <summary>
+        /// Cancel the current attack and block
+        /// </summary>
+        public void Interrupt()
+        {
+            if (attackRoutine != null)
+            {
+                StopCoroutine(attackRoutine);
+                attackRoutine = null;
+            }
+
+            isAttacking = false;
+            attackBuffer.Clear();
+            StopBlocking();
+            if (controller.CurrentState == FighterState.Attacking) controller.SetState(FighterState.Idle);
+        }
+
+        /// <summary>
+        /// Drop everything before a new round
+        /// </summary>
+        public void ResetForRound()
+        {
+            Interrupt();
+            ResetCombo();
         }
 
         /// <summary>
@@ -296,7 +357,7 @@ namespace Morengy.Combat
             // Perfect block restores stamina
             if (isPerfectBlock)
             {
-                stats.GainSpecialMeter(perfectBlockBonus * stats.MaxStamina);
+                stats.RestoreStamina(perfectBlockBonus * stats.MaxStamina);
                 OnPerfectBlock();
             }
 
@@ -318,12 +379,12 @@ namespace Morengy.Combat
         /// <summary>
         /// Start blocking
         /// </summary>
-        public void StartBlocking()
+        public void StartBlocking(bool canBePerfect = true)
         {
-            if (isAttacking || stats.IsExhausted) return;
+            if (isBlocking || isAttacking || stats.IsExhausted || !controller.CanAct) return;
 
             isBlocking = true;
-            blockStartTime = Time.time;
+            blockStartTime = canBePerfect ? Time.time : float.NegativeInfinity;
             controller.SetState(FighterState.Blocking);
 
             if (animator != null)
@@ -337,8 +398,10 @@ namespace Morengy.Combat
         /// </summary>
         public void StopBlocking()
         {
+            if (!isBlocking) return;
+
             isBlocking = false;
-            controller.SetState(FighterState.Idle);
+            if (controller.CurrentState == FighterState.Blocking) controller.SetState(FighterState.Idle);
 
             if (animator != null)
             {
@@ -411,9 +474,8 @@ namespace Morengy.Combat
         /// </summary>
         private bool CanAttack(AttackType type)
         {
-            // Can't attack while knocked down or being grabbed
-            if (controller.CurrentState == FighterState.KnockedDown ||
-                controller.CurrentState == FighterState.BeingGrabbed)
+            // Only from a free stance, or while attacking (to queue the next strike)
+            if (!controller.CanAct && controller.CurrentState != FighterState.Attacking)
             {
                 return false;
             }

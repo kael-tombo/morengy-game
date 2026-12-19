@@ -15,7 +15,7 @@ namespace Morengy.Core
         [Header("Camera Settings")]
         [SerializeField] private float defaultDistance = 12f;
         [SerializeField] private float minDistance = 8f;
-        [Sertml:parameter name="maxDistance">18f;
+        [SerializeField] private float maxDistance = 18f;
         [SerializeField] private float height = 3f;
         [SerializeField] private float heightDamping = 2f;
         [SerializeField] private float rotationDamping = 3f;
@@ -130,6 +130,17 @@ namespace Morengy.Core
         {
             fighter1 = f1;
             fighter2 = f2;
+        }
+
+        /// <summary>
+        /// Set how far back the camera may go
+        /// </summary>
+        public void SetDistance(float closest, float normal, float farthest)
+        {
+            minDistance = closest;
+            defaultDistance = normal;
+            maxDistance = farthest;
+            currentDistance = normal;
         }
 
 #if UNITY_EDITOR

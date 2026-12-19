@@ -25,8 +25,6 @@ namespace Morengy.Character
 
         [Header("Physics")]
         [SerializeField] private float gravity = -20f;
-        [SerializeField] private float groundCheckDistance = 0.2f;
-        [SerializeField] private LayerMask groundLayer;
 
         // Components
         private CharacterController characterController;
@@ -38,6 +36,13 @@ namespace Morengy.Character
         private bool isGrounded;
         private FighterState currentState = FighterState.Idle;
         private Transform opponent;
+        private bool movementLocked;
+        private float invulnerableUntil;
+        private Coroutine reactionRoutine; // dodge or knockback, never both
+
+        // Arena (radius 0 means unbounded)
+        private Vector3 arenaCentre;
+        private float arenaRadius;
 
         // Input (will be replaced with Unity Input System)
         private Vector2 moveInput;
@@ -49,6 +54,8 @@ namespace Morengy.Character
         public bool IsGrounded => isGrounded;
         public Transform Opponent { get => opponent; set => opponent = value; }
         public Vector3 Velocity => velocity;
+        public bool IsInvulnerable => currentState == FighterState.Dodging && Time.time < invulnerableUntil;
+        public bool CanAct => CanMove();
 
         private void Awake()
         {
@@ -59,23 +66,10 @@ namespace Morengy.Character
 
         private void Update()
         {
-            CheckGroundStatus();
             HandleGravity();
             HandleMovement();
             HandleRotation();
             UpdateAnimator();
-        }
-
-        /// <summary>
-        /// Check if fighter is on the ground
-        /// </summary>
-        private void CheckGroundStatus()
-        {
-            isGrounded = Physics.CheckSphere(
-                transform.position + Vector3.down * groundCheckDistance,
-                0.1f,
-                groundLayer
-            );
         }
 
         /// <summary>
@@ -98,33 +92,24 @@ namespace Morengy.Character
         /// </summary>
         private void HandleMovement()
         {
-            // Don't move if in attacking, stunned, or knocked down state
-            if (!CanMove())
+            Vector3 movement = Vector3.zero;
+
+            // Attacking, stunned and knocked-down fighters cannot walk, but
+            // gravity still applies to them.
+            if (CanMove())
             {
-                return;
-            }
+                float currentSpeed = CalculateMovementSpeed();
+                movement = CalculateMoveDirection() * currentSpeed;
 
-            // Calculate movement speed based on state
-            float currentSpeed = CalculateMovementSpeed();
-
-            // Calculate movement direction (relative to camera or facing)
-            Vector3 moveDirection = CalculateMoveDirection();
-
-            // Apply movement with stamina cost
-            if (moveDirection.magnitude > 0.1f)
-            {
-                Vector3 movement = moveDirection * currentSpeed;
-                characterController.Move(movement * Time.deltaTime);
-
-                // Drain stamina while sprinting
-                if (sprintInput && currentState == FighterState.Moving)
+                if (IsSprinting() && movement != Vector3.zero)
                 {
                     stats.DrainStamina(stats.SprintStaminaDrain * Time.deltaTime);
                 }
             }
 
-            // Apply gravity
-            characterController.Move(velocity * Time.deltaTime);
+            characterController.Move((movement + velocity) * Time.deltaTime);
+            isGrounded = characterController.isGrounded;
+            StayInArena();
         }
 
         /// <summary>
@@ -141,7 +126,7 @@ namespace Morengy.Character
                 return crouchSpeed * speedMultiplier;
             }
 
-            if (sprintInput && stats.CurrentStamina > stats.MaxStamina * 0.2f)
+            if (IsSprinting())
             {
                 currentState = FighterState.Moving;
                 return sprintSpeed * speedMultiplier;
@@ -156,6 +141,29 @@ namespace Morengy.Character
 
             currentState = moveInput.magnitude > 0.1f ? FighterState.Moving : FighterState.Idle;
             return walkSpeed * speedMultiplier;
+        }
+
+        private bool IsSprinting()
+        {
+            return sprintInput && !crouchInput && moveInput.magnitude > 0.1f &&
+                   stats.CurrentStamina > stats.MaxStamina * 0.2f;
+        }
+
+        /// <summary>
+        /// Keep the fighter inside the circle
+        /// </summary>
+        private void StayInArena()
+        {
+            if (arenaRadius <= 0f) return;
+
+            Vector3 offset = transform.position - arenaCentre;
+            offset.y = 0f;
+            float overshoot = offset.magnitude - arenaRadius;
+
+            if (overshoot > 0f)
+            {
+                characterController.Move(-offset.normalized * overshoot);
+            }
         }
 
         /// <summary>
@@ -188,10 +196,12 @@ namespace Morengy.Character
         /// </summary>
         private void HandleRotation()
         {
+            if (currentState == FighterState.KnockedDown) return;
+
             if (opponent != null)
             {
                 // Always face opponent in combat
-                Vector3 directionToOpponent = (opponent.position - transform.position).normalized;
+                Vector3 directionToOpponent = opponent.position - transform.position;
                 directionToOpponent.y = 0;
 
                 if (directionToOpponent != Vector3.zero)
@@ -231,7 +241,7 @@ namespace Morengy.Character
             stats.DrainStamina(stats.DodgeStaminaCost);
 
             // Start dodge coroutine
-            StartCoroutine(DodgeCoroutine(direction));
+            StartReaction(DodgeCoroutine(direction));
         }
 
         /// <summary>
@@ -252,8 +262,8 @@ namespace Morengy.Character
             Vector3 startPosition = transform.position;
             Vector3 targetPosition = startPosition + dodgeDirection * dodgeDistance;
 
-            // Invincibility frames (first 60% of dodge)
-            float invincibilityDuration = dodgeDuration * 0.6f;
+            // Invincibility frames (first 60% of dodge), read by CombatSystem
+            invulnerableUntil = Time.time + dodgeDuration * 0.6f;
 
             while (elapsed < dodgeDuration)
             {
@@ -263,19 +273,16 @@ namespace Morengy.Character
 
                 // Move character
                 Vector3 newPosition = Vector3.Lerp(startPosition, targetPosition, curveValue);
-                characterController.Move((newPosition - transform.position));
-
-                // Set invincibility
-                if (elapsed <= invincibilityDuration)
-                {
-                    // Trigger invincibility (will be handled by combat system)
-                    // This can be checked by other systems via CurrentState == Dodging
-                }
+                Vector3 step = newPosition - transform.position;
+                step.y = 0f; // gravity is handled in Update
+                characterController.Move(step);
+                StayInArena();
 
                 yield return null;
             }
 
-            currentState = FighterState.Idle;
+            reactionRoutine = null;
+            if (currentState == FighterState.Dodging) currentState = FighterState.Idle;
         }
 
         /// <summary>
@@ -283,9 +290,10 @@ namespace Morengy.Character
         /// </summary>
         private bool CanMove()
         {
-            return currentState == FighterState.Idle ||
-                   currentState == FighterState.Moving ||
-                   currentState == FighterState.Crouching;
+            return !movementLocked &&
+                   (currentState == FighterState.Idle ||
+                    currentState == FighterState.Moving ||
+                    currentState == FighterState.Crouching);
         }
 
         /// <summary>
@@ -340,20 +348,82 @@ namespace Morengy.Character
         /// </summary>
         public void SetState(FighterState newState)
         {
+            // Only ResetForRound gets a fighter back up.
+            if (currentState == FighterState.KnockedDown) return;
+
             currentState = newState;
         }
 
         /// <summary>
-        /// Knockback effect when hit
+        /// Lock or unlock walking (used by the clinch)
         /// </summary>
-        public void ApplyKnockback(Vector3 direction, float force)
+        public void SetCanMove(bool canMove)
         {
-            StartCoroutine(KnockbackCoroutine(direction, force));
+            movementLocked = !canMove;
         }
 
-        private IEnumerator KnockbackCoroutine(Vector3 direction, float force)
+        /// <summary>
+        /// Keep this fighter within a circle
+        /// </summary>
+        public void SetArena(Vector3 centre, float radius)
         {
-            currentState = FighterState.Stunned;
+            arenaCentre = centre;
+            arenaRadius = radius;
+        }
+
+        /// <summary>
+        /// Let go of every held direction and button
+        /// </summary>
+        public void ClearInput()
+        {
+            moveInput = Vector2.zero;
+            sprintInput = false;
+            crouchInput = false;
+        }
+
+        /// <summary>
+        /// Put the fighter down until the next round
+        /// </summary>
+        public void KnockDown()
+        {
+            StopReaction();
+            ClearInput();
+            currentState = FighterState.KnockedDown;
+        }
+
+        /// <summary>
+        /// Stand the fighter on a spot, ready for a new round
+        /// </summary>
+        public void ResetForRound(Vector3 position, Quaternion rotation)
+        {
+            StopReaction();
+            ClearInput();
+            velocity = Vector3.zero;
+            movementLocked = false;
+            currentState = FighterState.Idle;
+
+            // An enabled CharacterController overwrites direct position changes.
+            characterController.enabled = false;
+            transform.SetPositionAndRotation(position, rotation);
+            characterController.enabled = true;
+        }
+
+        /// <summary>
+        /// Push the fighter back. A blocked hit pushes without stunning.
+        /// </summary>
+        public void ApplyKnockback(Vector3 direction, float force, bool stun = true)
+        {
+            if (currentState == FighterState.KnockedDown) return;
+
+            StartReaction(KnockbackCoroutine(direction, force, stun));
+        }
+
+        private IEnumerator KnockbackCoroutine(Vector3 direction, float force, bool stun)
+        {
+            if (stun) currentState = FighterState.Stunned;
+
+            direction.y = 0f;
+            direction.Normalize();
 
             float duration = 0.3f;
             float elapsed = 0f;
@@ -361,22 +431,40 @@ namespace Morengy.Character
             while (elapsed < duration)
             {
                 float knockbackThisFrame = force * (1 - elapsed / duration) * Time.deltaTime;
-                characterController.Move(direction.normalized * knockbackThisFrame);
+                characterController.Move(direction * knockbackThisFrame);
+                StayInArena();
 
                 elapsed += Time.deltaTime;
                 yield return null;
             }
 
-            currentState = FighterState.Idle;
+            reactionRoutine = null;
+            if (currentState == FighterState.Stunned) currentState = FighterState.Idle;
+        }
+
+        private void StartReaction(IEnumerator routine)
+        {
+            StopReaction();
+            reactionRoutine = StartCoroutine(routine);
+        }
+
+        private void StopReaction()
+        {
+            if (reactionRoutine != null)
+            {
+                StopCoroutine(reactionRoutine);
+                reactionRoutine = null;
+            }
+
+            if (currentState == FighterState.Dodging || currentState == FighterState.Stunned)
+            {
+                currentState = FighterState.Idle;
+            }
         }
 
 #if UNITY_EDITOR
         private void OnDrawGizmosSelected()
         {
-            // Draw ground check sphere
-            Gizmos.color = Color.yellow;
-            Gizmos.DrawWireSphere(transform.position + Vector3.down * groundCheckDistance, 0.1f);
-
             // Draw facing direction
             Gizmos.color = Color.blue;
             Gizmos.DrawRay(transform.position + Vector3.up, transform.forward * 2f);

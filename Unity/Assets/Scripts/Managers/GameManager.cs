@@ -31,7 +31,7 @@ namespace Morengy.Managers
 
         // State
         private MatchState currentState = MatchState.PreMatch;
-        private bool matchInProgress = false;
+        private MatchState stateBeforePause;
 
         // Events
         public event System.Action<int> OnRoundStart;
@@ -42,6 +42,27 @@ namespace Morengy.Managers
 
         // Singleton
         public static GameManager Instance { get; private set; }
+
+        public FighterStats Player1 => player1;
+        public FighterStats Player2 => player2;
+        public int Player1RoundsWon => player1RoundsWon;
+        public int Player2RoundsWon => player2RoundsWon;
+
+        /// <summary>
+        /// Set up a match from code. Call while this GameObject is inactive,
+        /// because Awake checks that both fighters are present.
+        /// </summary>
+        public void Configure(FighterStats first, FighterStats second, Transform firstSpawn, Transform secondSpawn,
+            float roundSeconds, float restSeconds, float countdownSeconds)
+        {
+            player1 = first;
+            player2 = second;
+            player1SpawnPoint = firstSpawn;
+            player2SpawnPoint = secondSpawn;
+            roundDuration = roundSeconds;
+            restPeriod = restSeconds;
+            countdownTime = countdownSeconds;
+        }
 
         private void Awake()
         {
@@ -63,6 +84,8 @@ namespace Morengy.Managers
 
         private void Start()
         {
+            if (player1 == null || player2 == null) return;
+
             // Subscribe to fighter knockout events
             player1.OnFighterKnockedOut += () => OnFighterKnockedOut(player2);
             player2.OnFighterKnockedOut += () => OnFighterKnockedOut(player1);
@@ -115,7 +138,6 @@ namespace Morengy.Managers
 
             // Start round
             currentState = MatchState.RoundActive;
-            matchInProgress = true;
             roundTimer = roundDuration;
 
             // Enable fighter controls
@@ -145,7 +167,6 @@ namespace Morengy.Managers
         private IEnumerator EndRoundSequence(FighterStats winner)
         {
             currentState = MatchState.PostRound;
-            matchInProgress = false;
 
             // Disable fighters
             DisableFighters();
@@ -158,7 +179,7 @@ namespace Morengy.Managers
 
             OnRoundEnd?.Invoke(winner);
 
-            Debug.Log($"Round {currentRound} winner: {winner.FighterName}");
+            Debug.Log($"Round {currentRound}: {(winner != null ? winner.FighterName : "draw")}");
 
             // Check if match is over
             if (IsMatchOver())
@@ -190,7 +211,7 @@ namespace Morengy.Managers
 
             OnMatchEnd?.Invoke(winner);
 
-            Debug.Log($"MATCH WINNER: {winner.FighterName}!");
+            Debug.Log(winner != null ? $"MATCH WINNER: {winner.FighterName}!" : "MATCH DRAWN");
             Debug.Log($"Final Score - {player1.FighterName}: {player1RoundsWon} | {player2.FighterName}: {player2RoundsWon}");
         }
 
@@ -226,7 +247,7 @@ namespace Morengy.Managers
             player1.PrepareForNewRound();
             player2.PrepareForNewRound();
 
-            // Health and special meter carry over
+            // The special meter carries over
         }
 
         /// <summary>
@@ -234,17 +255,17 @@ namespace Morengy.Managers
         /// </summary>
         private void PositionFighters()
         {
-            if (player1SpawnPoint != null)
-            {
-                player1.transform.position = player1SpawnPoint.position;
-                player1.transform.rotation = player1SpawnPoint.rotation;
-            }
+            PositionFighter(player1, player1SpawnPoint);
+            PositionFighter(player2, player2SpawnPoint);
+        }
 
-            if (player2SpawnPoint != null)
-            {
-                player2.transform.position = player2SpawnPoint.position;
-                player2.transform.rotation = player2SpawnPoint.rotation;
-            }
+        private static void PositionFighter(FighterStats fighter, Transform spawn)
+        {
+            var combat = fighter.GetComponent<CombatSystem>();
+            if (combat != null) combat.ResetForRound();
+
+            Transform target = spawn != null ? spawn : fighter.transform;
+            fighter.GetComponent<FighterController>().ResetForRound(target.position, target.rotation);
         }
 
         #endregion
@@ -262,12 +283,12 @@ namespace Morengy.Managers
         }
 
         /// <summary>
-        /// Check if match is over (best of 3)
+        /// Check if match is over: a majority of rounds won, or no rounds left
         /// </summary>
         private bool IsMatchOver()
         {
-            // Best of 3: first to win 2 rounds
-            return player1RoundsWon >= 2 || player2RoundsWon >= 2;
+            int needed = maxRounds / 2 + 1;
+            return player1RoundsWon >= needed || player2RoundsWon >= needed || currentRound >= maxRounds;
         }
 
         /// <summary>
@@ -275,6 +296,7 @@ namespace Morengy.Managers
         /// </summary>
         private FighterStats DetermineRoundWinnerByHealth()
         {
+            if (Mathf.Approximately(player1.HealthPercentage, player2.HealthPercentage)) return null; // draw
             return player1.HealthPercentage > player2.HealthPercentage ? player1 : player2;
         }
 
@@ -283,6 +305,7 @@ namespace Morengy.Managers
         /// </summary>
         private FighterStats DetermineMatchWinner()
         {
+            if (player1RoundsWon == player2RoundsWon) return null; // draw
             return player1RoundsWon > player2RoundsWon ? player1 : player2;
         }
 
@@ -295,15 +318,20 @@ namespace Morengy.Managers
         /// </summary>
         private void EnableFighters(bool enable)
         {
-            // Enable/disable InputManager for player
-            var player1Input = player1.GetComponent<Morengy.Core.InputManager>();
-            if (player1Input != null)
-                player1Input.enabled = enable;
+            EnableFighter(player1, enable);
+            EnableFighter(player2, enable);
+        }
 
-            // Enable/disable AI for opponent
-            var player2AI = player2.GetComponent<Morengy.AI.AIBehavior>();
-            if (player2AI != null)
-                player2AI.enabled = enable;
+        // Either side can be a person or the computer
+        private static void EnableFighter(FighterStats fighter, bool enable)
+        {
+            var input = fighter.GetComponent<Morengy.Core.InputManager>();
+            if (input != null) input.enabled = enable;
+
+            var ai = fighter.GetComponent<Morengy.AI.AIBehavior>();
+            if (ai != null) ai.enabled = enable;
+
+            if (!enable) fighter.GetComponent<FighterController>().ClearInput();
         }
 
         /// <summary>
@@ -323,7 +351,10 @@ namespace Morengy.Managers
         /// </summary>
         public void RestartMatch()
         {
-            // Reset state
+            // Drop any countdown or rest period still running
+            StopAllCoroutines();
+            Time.timeScale = 1f;
+
             currentRound = 1;
             player1RoundsWon = 0;
             player2RoundsWon = 0;
@@ -337,8 +368,12 @@ namespace Morengy.Managers
         /// </summary>
         public void PauseMatch()
         {
-            Time.timeScale = 0f;
+            if (currentState == MatchState.Paused) return;
+
+            stateBeforePause = currentState;
             currentState = MatchState.Paused;
+            Time.timeScale = 0f;
+            DisableFighters();
         }
 
         /// <summary>
@@ -346,8 +381,11 @@ namespace Morengy.Managers
         /// </summary>
         public void ResumeMatch()
         {
+            if (currentState != MatchState.Paused) return;
+
             Time.timeScale = 1f;
-            currentState = MatchState.RoundActive;
+            currentState = stateBeforePause;
+            if (currentState == MatchState.RoundActive) EnableFighters(true);
         }
 
         /// <summary>

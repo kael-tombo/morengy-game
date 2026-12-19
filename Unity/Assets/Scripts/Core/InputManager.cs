@@ -52,6 +52,20 @@ namespace Morengy.Core
             }
         }
 
+        private void OnDisable()
+        {
+            blockPressed = false;
+            moveInput = Vector2.zero;
+
+            if (fighter != null)
+            {
+                fighter.ClearInput();
+                fighter.GetComponent<FighterStats>().SetResting(false);
+            }
+
+            if (combatSystem != null) combatSystem.StopBlocking();
+        }
+
         private void Update()
         {
             if (fighter == null || combatSystem == null) return;
@@ -73,7 +87,7 @@ namespace Morengy.Core
             float horizontal = Input.GetAxisRaw("Horizontal");
             float vertical = Input.GetAxisRaw("Vertical");
 
-            moveInput = new Vector2(horizontal, vertical);
+            moveInput = RelativeToCamera(new Vector2(horizontal, vertical));
 
             // Send to fighter controller
             fighter.SetMoveInput(moveInput);
@@ -85,6 +99,23 @@ namespace Morengy.Core
             // Crouch input (can be toggle or hold)
             bool isCrouching = Input.GetKey(KeyCode.C) || Input.GetKey(KeyCode.LeftControl);
             fighter.SetCrouchInput(isCrouching);
+        }
+
+        /// <summary>
+        /// The camera circles the fight, so "right" must mean right on screen
+        /// </summary>
+        private static Vector2 RelativeToCamera(Vector2 input)
+        {
+            Camera view = Camera.main;
+            if (view == null) return input;
+
+            Vector3 forward = view.transform.forward;
+            forward.y = 0f;
+            forward.Normalize();
+            Vector3 right = new Vector3(forward.z, 0f, -forward.x);
+
+            Vector3 world = right * input.x + forward * input.y;
+            return new Vector2(world.x, world.z);
         }
 
         #endregion
@@ -166,8 +197,8 @@ namespace Morengy.Core
             // Dodge/Roll
             if (Input.GetKeyDown(dodgeKey))
             {
-                Vector2 dodgeDirection = moveInput.magnitude > 0.1f ? moveInput : Vector2.down;
-                fighter.PerformDodge(dodgeDirection);
+                // With no direction held, the fighter dodges backward
+                fighter.PerformDodge(moveInput);
                 RegisterInput();
             }
         }
@@ -182,11 +213,8 @@ namespace Morengy.Core
         private void HandleUtilityInput()
         {
             // Rest stance (fast stamina regen, but vulnerable)
-            if (Input.GetKey(restKey))
-            {
-                // Fast stamina regeneration (handled in FighterStats)
-                fighter.GetComponent<FighterStats>().FastRegenerateStamina();
-            }
+            bool standingStill = fighter.CurrentState == FighterState.Idle;
+            fighter.GetComponent<FighterStats>().SetResting(standingStill && Input.GetKey(restKey));
 
             // Taunt (gain crowd meter)
             if (Input.GetKeyDown(KeyCode.T))
@@ -268,26 +296,5 @@ namespace Morengy.Core
 
         #endregion
 
-#if UNITY_EDITOR
-        private void OnGUI()
-        {
-            // Display control hints in editor
-            if (!Application.isPlaying) return;
-
-            GUIStyle style = new GUIStyle();
-            style.normal.textColor = Color.white;
-            style.fontSize = 12;
-
-            string controls = useAlternativeControls ?
-                "ALT CONTROLS: LMB-Light | RMB-Heavy | LCtrl-Block | Space-Dodge" :
-                "CONTROLS: J-Light | K-Heavy | L-Special | I-Block | Space-Dodge | Shift-Sprint";
-
-            GUI.Label(new Rect(10, 10, 500, 25), controls, style);
-
-            FighterStats stats = fighter.GetComponent<FighterStats>();
-            GUI.Label(new Rect(10, 30, 300, 25),
-                $"Health: {stats.HealthPercentage:F0}% | Stamina: {stats.StaminaPercentage:F0}%", style);
-        }
-#endif
     }
 }

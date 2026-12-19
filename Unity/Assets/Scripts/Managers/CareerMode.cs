@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 using Morengy.Character;
+using Morengy.Combat;
 using Morengy.AI;
 
 namespace Morengy.Managers
@@ -565,17 +566,6 @@ namespace Morengy.Managers
         Regional = 1,
         Professional = 2,
         Champion = 3
-    }
-
-    /// <summary>
-    /// AI difficulty levels (reference from AIBehavior)
-    /// </summary>
-    public enum AIDifficulty
-    {
-        Easy,
-        Medium,
-        Hard,
-        Expert
     }
 
     #endregion

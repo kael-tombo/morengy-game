@@ -227,6 +227,14 @@ namespace Morengy.UI
             AnnounceMessage("PERFECT!", "Block", Color.cyan, 1f, 0.9f);
         }
 
+        /// <summary>
+        /// Announce something about the rival
+        /// </summary>
+        public void AnnounceRival(string message)
+        {
+            AnnounceMessage(message, "", Color.yellow, 2f);
+        }
+
         #endregion
 
         #region Animation Coroutines
