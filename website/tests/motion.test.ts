@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { judgeCounter, WINDUP_MS } from "@/domain/counter";
 import { drawFrame, mix, toFrame } from "@/components/motion/poses";
 import { Landscape } from "@/components/world/Landscape";
+import { placeFighters } from "@/components/fighters/RegisterMap";
+import { fighters } from "@/data/fighters";
+import { nextFighter, recordParts } from "@/domain/fighters";
 import { arenas } from "@/data/arenas";
 import { archetypes, attributes, road } from "@/data/game";
 
@@ -49,5 +52,28 @@ describe("landscapes", () => {
     for (const { slug } of arenas) {
       expect(Landscape({ slug, light: "dusk" }), slug).not.toBeNull();
     }
+  });
+});
+
+describe("fighter pages", () => {
+  it("gives every fighter a dot of their own", () => {
+    const dots = placeFighters(fighters);
+    for (const [i, a] of dots.entries()) {
+      for (const b of dots.slice(i + 1)) {
+        expect(Math.hypot(a.x - b.x, a.y - b.y), a.fighter.slug + " / " + b.fighter.slug).toBeGreaterThan(30);
+      }
+    }
+  });
+
+  it("never shows permission that was not granted", () => {
+    for (const fighter of fighters) {
+      const permission = recordParts(fighter, () => true).find((p) => p.part === "permission");
+      expect(permission?.known).toBe(fighter.rights.publication === "GRANTED");
+    }
+  });
+
+  it("links every record to the next and back to the first", () => {
+    expect(nextFighter(fighters, fighters[0].slug)).toBe(fighters[1]);
+    expect(nextFighter(fighters, fighters[fighters.length - 1].slug)).toBe(fighters[0]);
   });
 });

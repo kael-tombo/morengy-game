@@ -131,3 +131,28 @@ export function latestActivity(fighter: FighterRecord): LatestActivity {
       : "OTHER";
   return { kind, date };
 }
+
+/* ---- How much of a record is documented ---- */
+
+export type RecordPart = "name" | "place" | "club" | "date" | "source" | "permission";
+
+/** Measures our research, never the fighter. */
+export function recordParts(
+  fighter: FighterRecord,
+  hasBeenRead: (sourceId: string) => boolean
+): { part: RecordPart; known: boolean }[] {
+  const { regionId, regionLabel, club } = fighter.origin;
+  return [
+    { part: "name", known: Boolean(fighter.displayName) },
+    { part: "place", known: Boolean(regionId || regionLabel) },
+    { part: "club", known: Boolean(club) },
+    { part: "date", known: fighter.activityEvidence.some((e) => e.date) },
+    { part: "source", known: fighter.sourceReferences.some((s) => hasBeenRead(s.id)) },
+    { part: "permission", known: fighter.rights.publication === "GRANTED" },
+  ];
+}
+
+/** The record after this one, going back to the start at the end. */
+export function nextFighter(fighters: FighterRecord[], slug: string): FighterRecord {
+  return fighters[(fighters.findIndex((f) => f.slug === slug) + 1) % fighters.length];
+}

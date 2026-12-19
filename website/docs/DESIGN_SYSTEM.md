@@ -47,8 +47,9 @@ Rules: gold is rare (identity + selected states). Red is meaningful (combat, war
 - `layout/`: `Navbar`, `Footer`, `LanguageSwitcher`, `SkipLink`, `Wordmark`
 - `ui/`: `LinkButton`, `Button`, `TextLink`, `BackLink`, `PageHeader`, `SectionHeading`, `StatusPill`, `Notice`, `SourceList`
 - `fighters/FighterLedger`: fighters as a ruled list, name first
+- `fighters/RegisterMap`, `fighters/RecordRing`: what is known, and what is not
 - `world/IslandMap`: illustrative map; always paired with a text list
-- `motion/`: `MotionRoot` (heading reveals), `Duel` (two drawn figures), `Exchange`, `CounterTrial`, `StylePicker`, `Road`, `Drum`, `Torch`; `Figures` draws and moves every figure
+- `motion/`: `MotionRoot` (heading reveals), `Duel` (two drawn figures), `Exchange`, `CounterTrial`, `StylePicker`, `Road`, `Drum`, `Torch`; `useNameMorph`, `useSlidingRows`; `Figures` draws and moves every figure
 - `world/`: `Landscape` (one drawing per proposed arena, four lights), `Journey`, `RegionLocator`, `DiasporaRoutes`
 - `forms/HandoffForm`: prepares a message and never claims to send it
 - `pages/`: one client view per route; `app/**/page.tsx` holds metadata only
@@ -89,6 +90,9 @@ The ideas come from the game: the drum, the circle, the road.
 - **The torch (Legends):** passed across four generations once, then held where the visitor puts it.
 - **Landscapes (Home, Arenas, regions):** layers rise into place; changing the light recolours every layer over 700 ms.
 - **Routes (Diaspora):** lines leave the island one by one. Only places named by a source.
+- **The register (Fighters):** one dot per fighter, on the island when the area is documented and offshore when it is not. Filters shrink the dots left out and the remaining rows slide to their place.
+- **A fighter's page:** the name travels from the list to the title (View Transitions; an ordinary link elsewhere). A circle closes as the record fills.
+- Never draw a figure to stand for a real person. Their name, place and dates carry the page.
 - **Hover:** a gold rule is drawn under list rows; the region list and the map point at each other.
 - **Reduced motion:** nothing moves by itself; every step and control still works.
 - The figures are generic boxing shapes, not a record of Moraingy technique. Say so wherever they teach something.

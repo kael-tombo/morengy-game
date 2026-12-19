@@ -1,20 +1,38 @@
 import { MAP_HEIGHT, MAP_WIDTH, islandPath, regionMarkers } from "@/data/island";
 
-/** The island with one place marked. Decorative: the page names the area. */
-export function RegionLocator({ slug, className = "" }: { slug: string; className?: string }) {
+/**
+ * The island with one place marked. Decorative: the page names the area.
+ * Without a slug, only the coast is drawn: the place is not known.
+ */
+export function RegionLocator({
+  slug,
+  label,
+  className = "",
+}: {
+  slug?: string;
+  /** Replaces the town name, when the town may not be the right one. */
+  label?: string;
+  className?: string;
+}) {
   const marker = regionMarkers.find((m) => m.slug === slug);
-  if (!marker) return null;
-  const { at, side, place } = marker;
   return (
     <svg viewBox={`-90 -10 ${MAP_WIDTH + 120} ${MAP_HEIGHT}`} aria-hidden className={className}>
-      <path d={islandPath} className="map-land fill-brand-red-earth" />
+      {marker && <path d={islandPath} className="map-land fill-brand-red-earth" />}
       <path
         d={islandPath}
         pathLength={1}
-        className="map-coast fill-none stroke-brand-red-earth"
-        strokeWidth={10}
+        className={`map-coast fill-none ${marker ? "stroke-brand-red-earth" : "stroke-brand-stone"}`}
+        strokeWidth={marker ? 10 : 5}
         strokeLinejoin="round"
       />
+      {marker && <Marker {...marker} place={label ?? marker.place} />}
+    </svg>
+  );
+}
+
+function Marker({ at, side, place }: Pick<(typeof regionMarkers)[number], "at" | "side" | "place">) {
+  return (
+    <>
       <circle
         cx={at.x}
         cy={at.y}
@@ -35,6 +53,6 @@ export function RegionLocator({ slug, className = "" }: { slug: string; classNam
       >
         {place}
       </text>
-    </svg>
+    </>
   );
 }

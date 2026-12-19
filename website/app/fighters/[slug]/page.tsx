@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { FighterView } from "@/components/pages/FighterView";
 import { fighters } from "@/data/fighters";
+import { nextFighter } from "@/domain/fighters";
 import { publicFighters } from "@/domain/validation";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -29,7 +30,9 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function Page({ params }: Props) {
   const { slug } = await params;
-  const fighter = publicFighters(fighters).find((f) => f.slug === slug);
+  const register = publicFighters(fighters);
+  const fighter = register.find((f) => f.slug === slug);
   if (!fighter) notFound();
-  return <FighterView fighter={fighter} />;
+  const { slug: nextSlug, displayName } = nextFighter(register, slug);
+  return <FighterView fighter={fighter} next={{ slug: nextSlug, displayName }} />;
 }

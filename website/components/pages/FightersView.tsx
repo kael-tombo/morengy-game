@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useLocale } from "@/lib/i18n";
 import { FighterLedger } from "@/components/fighters/FighterLedger";
+import { RegisterMap } from "@/components/fighters/RegisterMap";
 import { Button } from "@/components/ui/Button";
 import { fighters } from "@/data/fighters";
 import { regions } from "@/data/regions";
@@ -37,13 +38,15 @@ export function FighterExplorer() {
   const query = useMemo(() => parseFighterQuery(new URLSearchParams(params)), [params]);
   const results = useMemo(() => filterFighters(register, query), [query]);
 
+  const [active, setActive] = useState<string | null>(null);
+
   // replaceState keeps Next's search params in sync without a navigation.
   const apply = (next: FighterQuery) => {
     const qs = serializeFighterQuery(next);
     window.history.replaceState(null, "", qs ? `${pathname}?${qs}` : pathname);
   };
   const update = (patch: Partial<FighterQuery>) => apply({ ...query, ...patch });
-  const active = serializeFighterQuery(query) !== "";
+  const filtered = serializeFighterQuery(query) !== "";
 
   const collections: { value: FighterCollection | undefined; label: string }[] = [
     { value: undefined, label: t.common.all },
@@ -64,7 +67,7 @@ export function FighterExplorer() {
             type="button"
             aria-pressed={query.collection === value}
             onClick={() => update({ collection: value })}
-            className={`min-h-[44px] border-b-2 font-display text-xl uppercase ${
+            className={`min-h-[44px] border-b-2 font-display text-xl uppercase transition-colors duration-150 ${
               query.collection === value
                 ? "border-brand-gold text-brand-ivory"
                 : "border-transparent text-brand-stone hover:text-brand-ivory"
@@ -114,7 +117,7 @@ export function FighterExplorer() {
         <p role="status" className="text-brand-stone">
           {results.length} / {register.length} {t.common.results}
         </p>
-        {active && (
+        {filtered && (
           <button
             type="button"
             onClick={() => apply({})}
@@ -125,8 +128,12 @@ export function FighterExplorer() {
         )}
       </div>
 
+      <div className="grid gap-10 xl:grid-cols-[1fr_17rem] xl:gap-14">
+      <div className="xl:sticky xl:top-24 xl:order-last xl:self-start">
+        <RegisterMap register={register} shown={results} active={active} onActive={setActive} />
+      </div>
       {results.length > 0 ? (
-        <FighterLedger fighters={results} />
+        <FighterLedger fighters={results} active={active} onActive={setActive} />
       ) : (
         <div className="border-y border-brand-ivory/20 py-12">
           <p className="text-xl">{t.common.noResults}</p>
@@ -141,6 +148,7 @@ export function FighterExplorer() {
           </Button>
         </div>
       )}
+      </div>
     </>
   );
 }

@@ -6,18 +6,19 @@ Environment: Windows 11, Node 22, Next.js 15.5.31, production build served local
 |-------|--------|
 | `npm run typecheck` | Pass |
 | `npm run lint` | Pass, no warnings |
-| `npm test` | 37 of 37 pass |
+| `npm test` | 40 of 40 pass |
 | `npm run build` | Pass, all routes static |
 | 24 pages at 375 and 1280 px (72 renders, French everywhere, English on half) | No horizontal overflow, console error or hydration error; one `h1` each; correct `lang` |
 | Fighter search, filters, shared links, empty state | Pass |
 | Forms: errors, focus, prepared message, record prefill | Pass |
 | Motion: headings reveal and none stay hidden, steps advance, pause and hold, nothing drawn off screen, reduced motion | Pass |
+| Fighters: dots follow filters, rows slide, name transition, next and back, ctrl-click, reduced motion | Pass |
 | Torch, drum (mouse, keyboard, sound off), arena light, home journey | Pass |
 | Counter exercise: early, on time, late; mouse and keyboard | Pass |
 | Language switch and persistence; mobile menu with Escape | Pass |
 | `/gallery` redirect, 404, sitemap, robots, social image | Pass |
 
-First-load JavaScript: 103 kB shared, 152 kB on the home page, 133 kB on the Game page. LCP and INP have not been measured; they need a deployment.
+First-load JavaScript: 103 kB shared, 153 kB on the home page, 133 kB on the Game page. LCP and INP have not been measured; they need a deployment.
 
 ## Security
 

@@ -47,6 +47,14 @@
 
 **Next:** unchanged, N-01 to N-06. Someone who knows each region should review its drawing (plants, houses, boats).
 
+## 2026-12-19 — Session 5
+
+**Completed:** fighters pages animated. Register map with one dot per fighter, sliding rows, the name travelling into the page title, the record circle, evidence drawn as a road, and a link to the next fighter.
+
+**Decision:** DL-25.
+
+**Next:** 22 of 31 fighters have no mapped area. Ralava's town, Ambatondrazaka, belongs to none of the nine areas yet.
+
 ## Session restart protocol (repeat every session)
 
 1. Read PROJECT_CONTEXT.md, FOUNDER_DECISIONS.md, IMPLEMENTATION_BACKLOG.md, this WORKLOG.
