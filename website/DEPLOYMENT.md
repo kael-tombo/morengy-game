@@ -88,13 +88,12 @@
 
 ## 🔧 Environment Variables
 
-Currently, no environment variables are required. If you add features requiring environment variables (e.g., contact form backend, CMS integration), create a `.env.local` file:
+Set these in the hosting dashboard (see `.env.example`):
 
-```env
-# Example environment variables
-NEXT_PUBLIC_SITE_URL=https://morengy.com
-CONTACT_FORM_API_KEY=your_api_key_here
-```
+- `NEXT_PUBLIC_SITE_URL`: the domain the project actually owns.
+- `NEXT_PUBLIC_CONTACT_EMAIL`: a project mailbox. While empty, forms hand off to the public GitHub tracker.
+
+Both are read at build time, so redeploy after changing them. Work through `docs/RELEASE_CHECKLIST.md` before going live.
 
 ## 📊 Performance Optimization
 
@@ -108,29 +107,7 @@ The website is already optimized with:
 
 ### Adding Images
 
-1. Place images in `public/` directory:
-   ```
-   public/
-   ├── gallery/
-   │   ├── arena-antsiranana.jpg
-   │   ├── fighter-randriana.jpg
-   │   └── ...
-   └── og-image.jpg (for social media)
-   ```
-
-2. Update image references in components to use actual paths
-
-3. Use Next.js Image component for automatic optimization:
-   ```tsx
-   import Image from 'next/image';
-
-   <Image
-     src="/gallery/arena-antsiranana.jpg"
-     alt="Antsiranana Arena"
-     width={800}
-     height={600}
-   />
-   ```
+Publish only images the project has permission to use. Put the file in `public/` and add an entry to `data/media.ts`.
 
 ## 🔍 SEO Configuration
 
@@ -214,10 +191,8 @@ Before deploying to production:
 - [ ] Test all pages load correctly
 - [ ] Check mobile responsiveness on multiple devices
 - [ ] Verify all links work
-- [ ] Test forms (contact, newsletter)
-- [ ] Validate filters on Fighters and News pages
-- [ ] Test gallery lightbox functionality
-- [ ] Check animations perform smoothly
+- [ ] Test forms (contact, nomination)
+- [ ] Validate filters on the Fighters page
 - [ ] Verify SEO meta tags
 - [ ] Test social media sharing (Open Graph)
 - [ ] Check accessibility with screen reader
@@ -327,7 +302,7 @@ Create `vercel.json` in project root:
 For deployment issues:
 - Vercel Documentation: https://vercel.com/docs
 - Next.js Documentation: https://nextjs.org/docs
-- Project Issues: contact@morengy.com
+- Project Issues: https://github.com/kael-tombo/morengy-game/issues
 
 ## ✅ Post-Deployment
 

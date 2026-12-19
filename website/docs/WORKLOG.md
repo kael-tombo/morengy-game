@@ -19,6 +19,18 @@
 
 **Next:** Phase C foundations (brand config, tokens, fonts, layout, nav/footer, locales, UI primitives), then Phase D core pages.
 
+## 2026-12-19 — Session 2
+
+**Completed:** every page in the information architecture (phases C–G), in English and French, with the Malagasy interface still marked unreviewed. Old fabricated pages, components and datasets removed.
+
+**Research:** requested all 15 sources, read five, corrected eight fighter records and two regions. See SOURCE_REGISTER.md.
+
+**Bugs fixed on the way:** language choice caused a server/client mismatch on load; shared components used hooks without being client components; body fonts silently fell back because of an invalid CSS name.
+
+**Decisions:** DL-14 to DL-19.
+
+**Next:** N-01 to N-06 in the backlog. The next step towards the game itself is N-04.
+
 ## Session restart protocol (repeat every session)
 
 1. Read PROJECT_CONTEXT.md, FOUNDER_DECISIONS.md, IMPLEMENTATION_BACKLOG.md, this WORKLOG.

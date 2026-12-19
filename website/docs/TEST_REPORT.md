@@ -1,0 +1,25 @@
+# TEST REPORT — 2026-12-19
+
+Environment: Windows 11, Node 22, Next.js 15.5.31, production build served locally, headless Chrome.
+
+| Check | Result |
+|-------|--------|
+| `npm run typecheck` | Pass |
+| `npm run lint` | Pass, no warnings |
+| `npm test` | 31 of 31 pass |
+| `npm run build` | Pass, all routes static |
+| 24 pages at 375 and 1280 px (72 renders, French everywhere, English on half) | No horizontal overflow, console error or hydration error; one `h1` each; correct `lang` |
+| Fighter search, filters, shared links, empty state | Pass |
+| Forms: errors, focus, prepared message, record prefill | Pass |
+| Language switch and persistence; mobile menu with Escape | Pass |
+| `/gallery` redirect, 404, sitemap, robots, social image | Pass |
+
+First-load JavaScript: 103 kB shared, 141 kB on the home page. LCP and INP have not been measured; they need a deployment.
+
+## Security
+
+`npm audit` first reported 16 advisories, two of them critical, including remote code execution in Next.js 15.5.6. Next.js is now 15.5.31 and its nested PostCSS is overridden to a patched release. Moderate advisories remain in development tools (glob, minimatch and typescript-eslint) and do not ship with the site.
+
+## Not tested
+
+Malagasy layouts, screen readers, real phones, Safari and Firefox, and the Unity code.

@@ -40,27 +40,25 @@ Rules: gold is rare (identity + selected states). Red is meaningful (combat, war
 - Spacing: Tailwind default 4px scale; sections `py-16 md:py-24`.
 - Radius: `rounded-none` for structure, `rounded-sm` for cards (hard-edged, print-like), pills only for badges.
 - Motion tokens: `--dur-fast: 150ms`, `--dur-base: 300ms`, `--dur-slow: 600ms`; easing `cubic-bezier(0.22, 1, 0.36, 1)`.
-- All animation gated by `prefers-reduced-motion` (Framer Motion `MotionConfig reducedMotion="user"` + CSS fallback).
+- Transitions are CSS only and disabled by `prefers-reduced-motion`.
 
 ## 2. Component inventory (`components/`)
 
-- `layout/`: `Navbar`, `Footer`, `LanguageSwitcher`, `MobileMenu`
-- `ui/`: `Button`, `SectionHeading`, `Badge`, `StatusPill`, `Card`, `Divider`, `EmptyState`, `Notice` (cultural/verification notices)
-- `home/`: `HeroHome`, `MissionSection`, `FeaturedFighters`, `Generations`, `DiasporaSection`, `FinalCTA`
-- `fighters/`: `FighterCard`, `FighterSearch`, `FighterFilters`, `EvidencePanel`, `SourceList`, `VerificationBadge`
-- `world/`: `RegionCard`, `RegionList` (accessible map alternative)
-- `game/`: `FeatureStatusTable`, `ModeCard`, `ArenaCard`
-- `media/`: `MediaGallery`, `MediaCard`
-- `news/`: `NewsCard`, `ArticleBody`
-- `roadmap/`: `RoadmapTimeline`, `PhaseCard`
+- `layout/`: `Navbar`, `Footer`, `LanguageSwitcher`, `SkipLink`, `Wordmark`
+- `ui/`: `LinkButton`, `Button`, `TextLink`, `BackLink`, `PageHeader`, `SectionHeading`, `StatusPill`, `Notice`, `SourceList`
+- `fighters/FighterLedger`: fighters as a ruled list, name first
+- `world/IslandMap`: illustrative map; always paired with a text list
+- `forms/HandoffForm`: prepares a message and never claims to send it
+- `pages/`: one client view per route; `app/**/page.tsx` holds metadata only
+
+Layout rules: one `.shell` measure, hairline-ruled lists instead of card grids, numbers only for real sequences.
 
 ## 3. Status / evidence system (visual language)
 
 | Concept | Presentation |
 |---------|--------------|
-| Verification (IDENTITY_VERIFIED / UNDER_REVIEW / RESEARCH_CANDIDATE) | gold / bronze / stone pill |
+| Status and evidence level | `StatusPill`: text with a square marker. Green exists, gold in progress, red disputed, hollow planned or unverified |
 | Activity evidence (e.g. "Documented competition in 2026", "Activity unknown") | red-earth tinted panel with source links |
-| Game availability (AVAILABLE / IN_DEVELOPMENT / PROTOTYPE / PLANNED / VISION) | green / gold / bronze / stone / outline pills |
 | Editorial status (RESEARCH_CANDIDATE etc.) | text + pill, never styled as playable roster |
 | Fictional content | always labeled "Fictional" / "Proposed" / "Artistic reconstruction" |
 
@@ -69,7 +67,7 @@ Rules: gold is rare (identity + selected states). Red is meaningful (combat, war
 - Only assets present in `public/` are referenced (no broken links).
 - Concept art generated for this project is labeled "Concept art — illustrative, not gameplay".
 - No fabricated archival photos, no unapproved real-person likenesses, no hotlinked images.
-- Portrait fallback: initial monogram on obsidian with gold ring (non-identifying treatment).
+- No portraits: the fighter's name set large takes their place.
 
 ## 5. Accessibility commitments
 
@@ -79,7 +77,5 @@ Rules: gold is rare (identity + selected states). Red is meaningful (combat, war
 
 ## 6. Motion language
 
-- Hero: single staged reveal (title → sub → CTAs), max ~1.2s total.
-- Scroll reveals: opacity+y ≤ 24px, once, with reduced-motion off-switch.
-- No scroll hijacking, no infinite loops, no autoplay audio/video.
-- Page content fully usable with JS/animation disabled (static HTML falls back gracefully).
+- Colour transitions on interactive elements only (150 ms). No entrance or scroll animation at present.
+- No scroll hijacking, infinite loops or autoplay.

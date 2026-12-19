@@ -12,6 +12,8 @@
 
 All existing assets are project-generated (authored in-repo, no license metadata). Source/author/license fields should be added for each (pending).
 
+Since 2026-12-19 the site uses `app/icon.svg` (favicon) and a generated `/opengraph-image`. The `public/` files above are kept but no longer referenced; `logo-horizontal.svg` still says "The Spirit of the North", which contradicts D-06.
+
 ## Missing assets (production brief — do not block the website)
 
 | # | Asset | Priority | Notes |

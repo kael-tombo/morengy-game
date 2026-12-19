@@ -1,58 +1,56 @@
 import type { Metadata } from "next";
+import { Oswald, Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
+import { SkipLink } from "@/components/layout/SkipLink";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { LanguageProvider } from "@/lib/i18n";
+import { BRAND, BRAND_URLS } from "@/lib/brand";
+
+const displayFont = Oswald({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const bodyFont = Source_Sans_3({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+const serifFont = Source_Serif_4({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const siteUrl = BRAND_URLS.site;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "MORENGY - The Spirit of the North",
-    template: "%s | MORENGY",
+    default: `${BRAND.name} — ${BRAND.tagline}`,
+    template: `%s | ${BRAND.name}`,
   },
-  description:
-    "Discover MORENGY, the traditional Malagasy combat game from northern Madagascar. Experience the fighting spirit, cultural heritage, and legendary warriors of Madagascar.",
+  description: BRAND.description,
   keywords: [
-    "MORENGY",
-    "Malagasy combat",
-    "Madagascar fighting",
-    "traditional martial arts",
-    "northern Madagascar",
-    "Malagasy culture",
-    "fighting game",
-    "cultural heritage",
+    "MORAINGY game",
+    "MORENGY game",
+    "Malagasy fighting game",
+    "Madagascar martial arts",
+    "Moraingy traditions",
+    "Malagasy fighter heritage",
+    "Madagascar video game",
+    "Malagasy diaspora",
   ],
-  authors: [{ name: "MORENGY Team" }],
-  creator: "MORENGY Team",
-  icons: {
-    icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico", sizes: "any" },
-    ],
-    apple: "/apple-touch-icon.png",
-  },
   openGraph: {
     type: "website",
+    siteName: BRAND.name,
+    title: `${BRAND.name} — ${BRAND.tagline}`,
+    description: BRAND.description,
+    url: siteUrl,
     locale: "en_US",
-    url: "https://morengy.com",
-    title: "MORENGY - The Spirit of the North",
-    description:
-      "Discover MORENGY, the traditional Malagasy combat game from northern Madagascar.",
-    siteName: "MORENGY",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "MORENGY - The Spirit of the North",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "MORENGY - The Spirit of the North",
-    description:
-      "Discover MORENGY, the traditional Malagasy combat game from northern Madagascar.",
-    images: ["/og-image.jpg"],
   },
   robots: {
     index: true,
@@ -60,7 +58,6 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
     },
@@ -73,11 +70,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className="flex flex-col min-h-screen">
-        <Navbar />
-        <main className="flex-grow">{children}</main>
-        <Footer />
+    <html
+      lang="en"
+      className={`${displayFont.variable} ${bodyFont.variable} ${serifFont.variable}`}
+    >
+      <body className="flex min-h-screen flex-col">
+        <LanguageProvider>
+          <SkipLink />
+          <Navbar />
+          <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none">
+            {children}
+          </main>
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );

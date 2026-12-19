@@ -2,133 +2,107 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap');
+/* ------------------------------------------------------------------ */
+/* MORAINGY global styles — no external font imports (next/font used)  */
+/* ------------------------------------------------------------------ */
 
 @layer base {
-  * {
-    @apply border-morengy-black;
+  html {
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-morengy-dark-bg text-morengy-white font-poppins antialiased;
+    @apply bg-brand-deep-black text-brand-ivory font-body antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-montserrat font-bold;
-  }
-}
-
-@layer utilities {
-  .text-balance {
+  h4 {
+    @apply font-display font-medium leading-[1.12];
     text-wrap: balance;
   }
 
-  /* Custom gradient backgrounds */
-  .gradient-red {
-    background: linear-gradient(135deg, #C0392B 0%, #922B21 100%);
-  }
-
-  .gradient-green {
-    background: linear-gradient(135deg, #27AE60 0%, #1E8449 100%);
-  }
-
-  .gradient-malagasy {
-    background: linear-gradient(135deg, #C0392B 0%, #922B21 50%, #27AE60 100%);
-  }
-
-  /* Hero video overlay */
-  .hero-overlay {
-    background: linear-gradient(
-      to bottom,
-      rgba(13, 13, 13, 0.7) 0%,
-      rgba(13, 13, 13, 0.5) 50%,
-      rgba(13, 13, 13, 0.9) 100%
-    );
-  }
-
-  /* Card hover effects */
-  .card-hover {
-    @apply transition-all duration-300 hover:scale-105 hover:shadow-2xl;
-  }
-
-  /* Button glow effect */
-  .btn-glow {
-    box-shadow: 0 0 20px rgba(192, 57, 43, 0.4);
-    transition: all 0.3s ease;
-  }
-
-  .btn-glow:hover {
-    box-shadow: 0 0 30px rgba(192, 57, 43, 0.6), 0 0 40px rgba(39, 174, 96, 0.4);
-    transform: translateY(-2px);
-  }
-
-  /* Shine effect for cards */
-  .shine-effect {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .shine-effect::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-    transition: left 0.5s;
-  }
-
-  .shine-effect:hover::before {
-    left: 100%;
-  }
-
-  /* Pulse animation for important elements */
-  @keyframes pulse-glow {
-    0%, 100% {
-      box-shadow: 0 0 10px rgba(192, 57, 43, 0.3);
-    }
-    50% {
-      box-shadow: 0 0 20px rgba(192, 57, 43, 0.6), 0 0 30px rgba(39, 174, 96, 0.3);
-    }
-  }
-
-  .pulse-glow {
-    animation: pulse-glow 2s ease-in-out infinite;
-  }
-
-  /* Smooth scrolling */
-  html {
-    scroll-behavior: smooth;
-  }
-
-  /* Selection color */
   ::selection {
-    background-color: #C0392B;
-    color: #F9F9F9;
+    background-color: #c09b55;
+    color: #090d0b;
   }
 
-  /* Scrollbar styling */
-  ::-webkit-scrollbar {
-    width: 10px;
+  /* Accessible focus states */
+  :focus-visible {
+    outline: 2px solid #c09b55;
+    outline-offset: 3px;
   }
 
-  ::-webkit-scrollbar-track {
-    background: #1A1A1A;
+  /* Skip link */
+  .skip-link {
+    @apply sr-only;
+  }
+  .skip-link:focus {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    width: auto;
+    height: auto;
+    padding: 0.75rem 1rem;
+    clip: auto;
+    clip-path: none;
+    @apply bg-brand-gold text-brand-deep-black font-body font-semibold;
+  }
+}
+
+@layer components {
+  /* Section rhythm */
+  .section {
+    @apply py-16 md:py-24;
+  }
+  .section-alt {
+    @apply bg-brand-obsidian;
   }
 
-  ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #C0392B 0%, #27AE60 100%);
-    border-radius: 5px;
+  /* One measure for every page */
+  .shell {
+    @apply mx-auto w-full max-w-[80rem] px-5 md:px-8;
   }
 
-  ::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, #922B21 0%, #1E8449 100%);
+  /* Typography helpers */
+  .hero-title {
+    @apply font-display font-semibold uppercase;
+    font-size: clamp(2.6rem, 6.4vw, 5.5rem);
+    line-height: 1.12;
+    letter-spacing: 0;
+  }
+  .display-title {
+    @apply font-display font-semibold uppercase;
+    font-size: clamp(2.5rem, 5.5vw + 0.5rem, 5rem);
+    line-height: 1.12;
+    letter-spacing: 0;
+  }
+  .prose-heritage {
+    @apply font-serif text-brand-ivory/90;
+    font-size: clamp(1.125rem, 0.4vw + 1rem, 1.3rem);
+    line-height: 1.65;
+  }
+
+  /* Form controls */
+  .field {
+    @apply mt-1 block min-h-[48px] w-full rounded-none border border-brand-stone bg-brand-deep-black px-3 py-2 text-brand-ivory placeholder:text-brand-stone;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-brand-gold;
+  }
+
+  /* Reduced-motion: kill all animation and transitions */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }

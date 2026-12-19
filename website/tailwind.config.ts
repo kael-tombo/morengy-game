@@ -1,52 +1,44 @@
 import type { Config } from "tailwindcss";
 
+/**
+ * MORAINGY design tokens — mirrors lib/brand.ts PALETTE.
+ * Legacy `morengy-*` tokens removed with the redesign.
+ */
 const config: Config = {
   content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
       colors: {
-        // Malagasy flag-inspired color palette
-        morengy: {
-          red: "#C0392B",
-          green: "#27AE60",
-          white: "#F9F9F9",
-          black: "#1A1A1A",
-          "dark-bg": "#0D0D0D",
-          "red-dark": "#922B21",
-          "green-dark": "#1E8449",
+        brand: {
+          obsidian: "#141A17",
+          "deep-black": "#090D0B",
+          gold: "#C09B55",
+          bronze: "#80663D",
+          "red-earth": "#A74632",
+          forest: "#2F674D",
+          ivory: "#E9DFCA",
+          stone: "#9B9A90",
+          white: "#FFFFFF",
         },
       },
+      // No bare names ending in a digit ("Source Sans 3") here: unquoted they
+      // are invalid CSS and void the whole declaration.
       fontFamily: {
-        montserrat: ["Montserrat", "sans-serif"],
-        poppins: ["Poppins", "sans-serif"],
+        display: ["var(--font-display)", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+        body: ["var(--font-body)", "sans-serif"],
       },
-      animation: {
-        "fade-in": "fadeIn 0.5s ease-in-out",
-        "slide-up": "slideUp 0.6s ease-out",
-        "slide-down": "slideDown 0.6s ease-out",
-        "scale-in": "scaleIn 0.4s ease-out",
+      // Tailwind's default leading of 1 makes accented capitals (É, Ê) collide.
+      fontSize: {
+        "4xl": ["2.25rem", "1.18"],
+        "5xl": ["3rem", "1.18"],
+        "6xl": ["3.75rem", "1.18"],
       },
-      keyframes: {
-        fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
-        },
-        slideUp: {
-          "0%": { transform: "translateY(20px)", opacity: "0" },
-          "100%": { transform: "translateY(0)", opacity: "1" },
-        },
-        slideDown: {
-          "0%": { transform: "translateY(-20px)", opacity: "0" },
-          "100%": { transform: "translateY(0)", opacity: "1" },
-        },
-        scaleIn: {
-          "0%": { transform: "scale(0.95)", opacity: "0" },
-          "100%": { transform: "scale(1)", opacity: "1" },
-        },
+      maxWidth: {
+        content: "68ch",
       },
     },
   },

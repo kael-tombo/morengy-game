@@ -1,6 +1,6 @@
 # FIGHTER_VERIFICATION — Research Register Status
 
-Status as of 2026-12-18, derived from `Docs/Vision/2026-12-17-GAME-DESIGN-BIBLE-v3.0.md`. No independent re-verification performed yet (see SOURCE_REGISTER.md).
+Status as of 2026-12-18, derived from `Docs/Vision/2026-12-17-GAME-DESIGN-BIBLE-v3.0.md`. Updated 2026-12-19 after five sources were re-read (see SOURCE_REGISTER.md).
 
 **General rules applied on the website:**
 
@@ -13,16 +13,16 @@ Status as of 2026-12-18, derived from `Docs/Vision/2026-12-17-GAME-DESIGN-BIBLE-
 
 | Name | Latest documented activity (from register) | Activity category shown on site | Open questions |
 |------|--------------------------------------------|----------------------------------|----------------|
-| Zamany | Won vs Steven Morby, 2025-04-19 (report 2025-04-20) | Documented competition in 2025 | Confirm identity; any 2026 activity; consent |
-| Rakopakopa | Documentary appearance announced 2025-06-05 | Documented media appearance in 2025 | Not evidence of ongoing competition |
-| Black Canon | 2025 report (Scorpion Nosy Be) | Last documented activity 2025 | Verify identity/club |
-| Armand | 2025 report (Boîte Noire Diego) | Last documented activity 2025 | Very common name — identity verification critical |
-| Lalin | Tetateta Mada Sambava, 2025-09 | Documented competition in 2025 | Region/club confirmation |
-| Mare Bala | Tetateta Mada Sambava, 2025-09 | Documented competition in 2025 | Region/club confirmation |
-| Omar Bongo | April 2025 (Boîte Noire Diego) | Last documented activity 2025 | Identity confirmation |
-| Black Lido | April 2025 (Scorpion Noir Nosy Be) | Last documented activity 2025 | Identity confirmation |
-| Mahery | April 2025 | Last documented activity 2025 | Common name — identity confirmation |
-| Ralava | April 2025 | Last documented activity 2025 | Identity confirmation |
+| Zamany | Won vs Steven Morby, 2026-04-19 (report 2026-04-20) | Documented bout, April 2026 | Confirm identity and origin; consent |
+| Rakopakopa | Documentary *Baroudeurs* announced 2026-06-05 (S02 read) | Media appearance, June 2026 | Not evidence of ongoing competition |
+| Black Canon | Morengy Iarivo vs Armand, 2025-04-06 (S05 read) | Documented bout, April 2025 | Verify identity |
+| Armand | Morengy Iarivo vs Black Canon, 2025-04-06 (S05 read) | Documented bout, April 2025 | Very common name; identity verification critical |
+| Lalin | Morengy International, beat Le Bombardier, 2025-09 (S04 read) | Documented bout, September 2025 | Identity; consent |
+| Mare Bala | Morengy International vs Bazouka, 2025-09 (S04 read) | Documented bout, September 2025 | Result not stated; identity; consent |
+| Omar Bongo | Morengy Iarivo vs Black Lido, 2025-04-06 (S05 read) | Documented bout, April 2025 | Result not stated; identity |
+| Black Lido | Morengy Iarivo vs Omar Bongo, 2025-04-06 (S05 read) | Documented bout, April 2025 | Result not stated; identity |
+| Mahery | Morengy Iarivo, beat Ralava, 2025-04-06 (S05 read) | Documented bout, April 2025 | Captions give both Antananarivo and the Boîte Noire club; common name |
+| Ralava | Morengy Iarivo vs Mahery, 2025-04-06 (S05 read) | Documented bout, April 2025 | Ambatondrazaka is not mapped to a narrative region yet |
 | Serpagnol | Historical lead (Sadjoavato) | Historical fighter | Dates, documentation |
 | Doudou | Historical opponent lead | Historical fighter | Dates, documentation |
 
