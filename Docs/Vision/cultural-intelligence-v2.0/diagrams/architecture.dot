@@ -1,0 +1,47 @@
+digraph G {
+graph [rankdir=TB bgcolor="white" pad=0.25 nodesep=0.3 ranksep=0.5 label="MORAINGY Cultural Intelligence Engine | Permission-first architecture" labelloc=t fontsize=22 fontname="Arial"]
+node [shape=box style="rounded,filled" fillcolor="#eaf3ea" color="#31584c" fontname="Arial" fontsize=11 margin="0.16,0.10"]
+edge [color="#47615a" arrowsize=0.7 fontname="Arial" fontsize=9]
+facebook [label="Facebook / YouTube\nReference links only"]
+partner [label="Creator originals +\nvoluntary testimony"]
+platform [label="Approved provider API" fillcolor="#fbe5c5"]
+academic [label="Approved academic program" fillcolor="#fbe5c5"]
+register [label="Source registry"]
+cache [label="Isolated scoped cache" fillcolor="#fbe5c5"]
+clean [label="Research cleanroom" fillcolor="#fbe5c5"]
+gate [shape=diamond label="Active purpose grant?" fillcolor="#fbe5c5"]
+vault [label="Encrypted private vault"]
+reject [label="Reject / quarantine" fillcolor="#ffe8e8"]
+text [label="Text / comments\nAuthorized inputs"]
+media [label="ASR / OCR /\nvideo annotation"]
+candidates [label="Candidate entities and claims\nEvidence spans + uncertainty"]
+review [label="Human review and\nindependent corroboration"]
+knowledge [label="Evidence-linked knowledge store" fillcolor="#c4e4d3"]
+publish [shape=diamond label="Verified +\nrelease rights?" fillcolor="#fbe5c5"]
+release [label="Approved versioned projection" fillcolor="#c4e4d3"]
+website [label="MORAINGY website"]
+unity [label="Unity game / codex"]
+revoke [label="Expiry / withdrawal\nInvalidate derivatives" fillcolor="#ffe8e8"]
+{rank=same; facebook; partner; platform; academic}
+facebook -> register
+partner -> gate
+register -> gate [label="authorized contribution"]
+platform -> cache
+academic -> clean
+cache -> register [style=dashed label="only permitted metadata"]
+clean -> register [style=dashed label="only approved outputs"]
+gate -> reject [label="no"]
+gate -> vault [label="yes"]
+vault -> text
+vault -> media
+text -> candidates
+media -> candidates
+candidates -> review -> knowledge -> publish
+publish -> release [label="yes"]
+publish -> knowledge [label="no" constraint=false]
+release -> website
+release -> unity
+revoke -> vault [style=dashed]
+revoke -> knowledge [style=dashed]
+revoke -> release [style=dashed]
+}
