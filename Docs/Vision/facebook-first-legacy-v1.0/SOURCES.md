@@ -1,0 +1,8 @@
+# Sources checked 19 Dec 2026
+- Midi Madagasikara, Geoffrey Gaspard interview: https://midi-madagasikara.mg/geoffrey-gaspard-realisateur-videaste-focus-sur-le-morengy-art-martial-malgache/ — names Tombok’ondry soman’ny Sambirano as a Facebook group where an event recording was reported; a discovery lead, not a verified group or license.
+- Personal blog, 4 July 2018: https://laberalarmenie.blogspot.com/2018/05/boxe-traditionnelle-malgache-le-morengy.html — credits “Morengy à Maroantsetra” Facebook page. Low-confidence historical lead; do not use as definitive historical authority.
+- Secondary video channel lead: https://www.youtube.com/channel/UCa4oAYG2BJVslRqkw8pinvA — Morengy Boxe Madagascar; no claim of affiliation, coverage or license.
+- Meta policy explanation: https://about.fb.com/news/2021/04/how-we-combat-scraping/ — unauthorized automated Facebook collection violates stated terms. Verify current terms before any implementation.
+- Meta's current oEmbed video reference: https://developers.facebook.com/docs/graph-api/reference/oembed-video/ — documents public video embedding, token requirement change June 2026. Embedding is not unrestricted discovery, access to private content, reuse or copying; confirm current eligibility and platform policy.
+- Meta API versions: https://developers.facebook.com/docs/graph-api/changelog/versions — v19 expiration May 2026. Legacy Groups API deprecation reported in v19 changelog; exact original changelog not directly retrieved in this audit. Do not rely on this historical API as a product dependency.
+No direct Facebook group content or membership verified. Sources are leads, not authorization to download, scrape, rehost, train AI, or reproduce likenesses.
