@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale } from "@/lib/i18n";
+import { DiasporaRoutes } from "@/components/world/DiasporaRoutes";
 import { PageHeader } from "@/components/ui/SectionHeading";
 import { SourceList } from "@/components/ui/SourceList";
 import { LinkButton } from "@/components/ui/Button";
@@ -42,7 +43,7 @@ export function DiasporaView() {
         })}
       />
       <section className="section">
-        <div className="shell grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-20">
+        <div className="shell grid gap-10 lg:grid-cols-2 lg:gap-20">
           <div>
             <h2 className="text-3xl uppercase md:text-5xl">
               {tx({ en: "The tradition already travels", fr: "La tradition voyage déjà" })}
@@ -60,9 +61,12 @@ export function DiasporaView() {
               })}
             </p>
           </div>
-          <div>
+          <div className="space-y-10">
+            <DiasporaRoutes />
+            <div>
             <h3 className="text-xl uppercase">{t.common.sourcesLabel}</h3>
             <SourceList items={[{ id: "S04" }, { id: "S15" }]} />
+            </div>
           </div>
         </div>
       </section>

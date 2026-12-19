@@ -3,5 +3,7 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   resolve: { alias: { "@": fileURLToPath(new URL(".", import.meta.url)).replace(/[\\/]$/, "") } },
+  // Next.js keeps JSX in tsconfig; tests need it compiled.
+  oxc: { jsx: { runtime: "automatic" } },
   test: { include: ["tests/**/*.test.ts"] },
 });

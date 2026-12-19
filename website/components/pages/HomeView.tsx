@@ -7,6 +7,7 @@ import { BRAND } from "@/lib/brand";
 import { formatPartialDate } from "@/lib/localize";
 import { Exchange } from "@/components/motion/Exchange";
 import { IslandMap } from "@/components/world/IslandMap";
+import { Journey } from "@/components/world/Journey";
 import { FighterLedger } from "@/components/fighters/FighterLedger";
 import { LinkButton, TextLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -130,6 +131,24 @@ export function HomeView() {
       )}
 
       <section className="section">
+        <div className="shell">
+          <SectionHeading
+            title={tx({ en: "One island, many grounds", fr: "Une île, mille terrains" })}
+            subtitle={tx({
+              en: "The game is meant to cross the whole country. These are sketches of proposed arenas, not real fight venues.",
+              fr: "Le jeu doit traverser tout le pays. Voici des esquisses d'arènes proposées, pas de vrais lieux de combat.",
+            })}
+          />
+          <Journey />
+          <div className="mt-6">
+            <TextLink href="/game/arenas">
+              {tx({ en: "See every proposed arena", fr: "Voir toutes les arènes proposées" })}
+            </TextLink>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-alt">
         <div className="shell grid gap-16 lg:grid-cols-2 lg:gap-20">
           <div>
             <h2 className="text-3xl uppercase md:text-4xl">{t.home.legendsTitle}</h2>

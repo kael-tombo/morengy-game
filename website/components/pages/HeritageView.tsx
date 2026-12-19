@@ -1,6 +1,8 @@
 "use client";
 
 import { useLocale } from "@/lib/i18n";
+import { Fragment } from "react";
+import { Drum } from "@/components/motion/Drum";
 import { PageHeader } from "@/components/ui/SectionHeading";
 import { StatusPill } from "@/components/ui/StatusPill";
 import { SourceList } from "@/components/ui/SourceList";
@@ -20,8 +22,8 @@ export function HeritageView() {
       />
       <div className="shell py-8 md:py-12">
         {heritage.map((topic) => (
+          <Fragment key={topic.id}>
           <section
-            key={topic.id}
             id={topic.slug}
             className="grid scroll-mt-20 gap-8 border-b border-brand-ivory/20 py-12 last:border-b-0 lg:grid-cols-[5fr_7fr] lg:gap-16"
           >
@@ -49,6 +51,12 @@ export function HeritageView() {
               )}
             </div>
           </section>
+          {topic.id === "drum" && (
+            <div className="border-b border-brand-ivory/20 py-12">
+              <Drum />
+            </div>
+          )}
+          </Fragment>
         ))}
         <div className="pb-8">
           <TextLink href="/contact">

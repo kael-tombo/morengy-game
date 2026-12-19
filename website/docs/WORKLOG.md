@@ -39,6 +39,14 @@
 
 **Next:** unchanged, N-01 to N-06. The movements and the new French text need review by a practitioner and a French speaker.
 
+## 2026-12-19 — Session 4
+
+**Completed:** a drum that moves the fighters (Heritage), a torch passed across four generations (Legends), 14 arena drawings with four lights (Arenas, regions, Home), routes to the diaspora, and a locator map on region pages.
+
+**Decisions:** DL-23 and DL-24.
+
+**Next:** unchanged, N-01 to N-06. Someone who knows each region should review its drawing (plants, houses, boats).
+
 ## Session restart protocol (repeat every session)
 
 1. Read PROJECT_CONTEXT.md, FOUNDER_DECISIONS.md, IMPLEMENTATION_BACKLOG.md, this WORKLOG.

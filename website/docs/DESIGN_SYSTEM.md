@@ -48,7 +48,8 @@ Rules: gold is rare (identity + selected states). Red is meaningful (combat, war
 - `ui/`: `LinkButton`, `Button`, `TextLink`, `BackLink`, `PageHeader`, `SectionHeading`, `StatusPill`, `Notice`, `SourceList`
 - `fighters/FighterLedger`: fighters as a ruled list, name first
 - `world/IslandMap`: illustrative map; always paired with a text list
-- `motion/`: `MotionRoot` (heading reveals), `Duel` (two drawn figures), `Exchange`, `CounterTrial`, `StylePicker`, `Road`
+- `motion/`: `MotionRoot` (heading reveals), `Duel` (two drawn figures), `Exchange`, `CounterTrial`, `StylePicker`, `Road`, `Drum`, `Torch`; `Figures` draws and moves every figure
+- `world/`: `Landscape` (one drawing per proposed arena, four lights), `Journey`, `RegionLocator`, `DiasporaRoutes`
 - `forms/HandoffForm`: prepares a message and never claims to send it
 - `pages/`: one client view per route; `app/**/page.tsx` holds metadata only
 
@@ -84,7 +85,12 @@ The ideas come from the game: the drum, the circle, the road.
 - **Scrolling:** section headings settle in once (16 px, 500 ms). Only `MotionRoot` hides anything, and only below the first screen, so pages are complete without JavaScript.
 - **The fight:** each step sends one drum pulse through the circle; the crowd jumps when a strike lands. `Exchange` on the home page is the only thing that plays by itself: it has a pause button, stops off screen, and stops when a step is chosen.
 - **Roads:** the fictional story fills as far as the reader has scrolled. The roadmap does not: its markers show real status, because a filling line would look like progress.
+- **The drum (Heritage):** the fighters move only when the visitor strikes it. Sound is synthesised, plays only on a strike, and can be switched off.
+- **The torch (Legends):** passed across four generations once, then held where the visitor puts it.
+- **Landscapes (Home, Arenas, regions):** layers rise into place; changing the light recolours every layer over 700 ms.
+- **Routes (Diaspora):** lines leave the island one by one. Only places named by a source.
 - **Hover:** a gold rule is drawn under list rows; the region list and the map point at each other.
 - **Reduced motion:** nothing moves by itself; every step and control still works.
 - The figures are generic boxing shapes, not a record of Moraingy technique. Say so wherever they teach something.
+- Landscapes are sketches of mood. Say they are not real venues or game images.
 - No scroll hijacking, no parallax, no second self-playing element on a page.

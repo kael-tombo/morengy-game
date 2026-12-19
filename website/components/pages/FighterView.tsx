@@ -38,7 +38,7 @@ export function FighterView({ fighter }: { fighter: FighterRecord }) {
       <header className="border-b border-brand-ivory/15">
         <div className="shell pb-12 pt-10 md:pb-16">
           <BackLink href="/fighters">{t.fighters.title}</BackLink>
-          <h1 className="display-title mt-6 break-words">{fighter.displayName}</h1>
+          <h1 className="display-title rise mt-6 break-words">{fighter.displayName}</h1>
           {fighter.aliases.length > 0 && (
             <p className="mt-3 font-serif text-2xl italic text-brand-gold">
               {fighter.aliases.join(", ")}

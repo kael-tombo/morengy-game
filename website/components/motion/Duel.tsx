@@ -1,20 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { PARTS, drawFrame, mix, toFrame, type Actor } from "./poses";
-import { useInView, useReducedMotion } from "./useMotion";
+import { useRef } from "react";
+import { Figure, useFigures } from "./Figures";
+import type { Actor } from "./poses";
 
 const FLOOR = 372;
-const STROKE: Record<(typeof PARTS)[number], number> = {
-  armBack: 17,
-  legBack: 25,
-  legFront: 25,
-  torso: 40,
-  shorts: 37,
-  armEdge: 25,
-  armFront: 17,
-};
-
 /** People around the circle: far side only, so nobody covers the fight. */
 const CROWD = Array.from({ length: 27 }, (_, i) => {
   const angle = Math.PI * (1.04 + (0.92 * i) / 26);
@@ -24,30 +14,6 @@ const CROWD = Array.from({ length: 27 }, (_, i) => {
     size: 13 + (i % 4),
   };
 });
-
-function Figure({ id, actor, colour }: { id: "a" | "b"; actor: Actor; colour: string }) {
-  // Drawn once by React, then moved directly: the strings must not change.
-  const [first] = useState(() => drawFrame(toFrame(actor)));
-  const [x] = useState(actor.x);
-  return (
-    <g data-actor={id} transform={`translate(${x} ${FLOOR}) scale(${id === "a" ? 1 : -1} 1)`}>
-      {PARTS.map((part) => (
-        <path
-          key={part}
-          data-part={part}
-          d={first[part]}
-          fill="none"
-          stroke={part === "shorts" ? "#A74632" : part === "armEdge" ? "#090D0B" : colour}
-          strokeWidth={STROKE[part]}
-          strokeLinecap={part === "shorts" ? "butt" : "round"}
-          strokeLinejoin="round"
-          opacity={part === "armBack" || part === "legBack" ? 0.72 : part === "armEdge" ? 0.4 : 1}
-        />
-      ))}
-      <circle data-part="head" cx={first.head.cx} cy={first.head.cy} r={23} fill={colour} />
-    </g>
-  );
-}
 
 /**
  * Two figures in a circle. Change the actors and they move to the new pose.
@@ -69,57 +35,11 @@ export function Duel({
   impact?: number;
   speed?: number;
   label: string;
-  /** Left figure, then right figure. */
-  breathLabels: [string, string];
+  /** Left figure, then right figure. Leave out to hide the breath bars. */
+  breathLabels?: [string, string];
 }) {
   const svg = useRef<SVGSVGElement>(null);
-  const current = useRef({ a: toFrame(a), b: toFrame(b) });
-  const inView = useInView(svg, 0.1);
-  const reduced = useReducedMotion();
-
-  useEffect(() => {
-    const root = svg.current;
-    if (!root) return;
-    const from = current.current;
-    const to = { a: toFrame(a), b: toFrame(b) };
-
-    const draw = (id: "a" | "b", frame: number[], sway: number) => {
-      const group = root.querySelector(`[data-actor="${id}"]`);
-      const shape = drawFrame(frame, sway);
-      group?.setAttribute(
-        "transform",
-        `translate(${frame[0].toFixed(1)} ${FLOOR}) scale(${id === "a" ? 1 : -1} 1)`,
-      );
-      for (const part of PARTS) {
-        group?.querySelector(`[data-part="${part}"]`)?.setAttribute("d", shape[part]);
-      }
-      const head = group?.querySelector('[data-part="head"]');
-      head?.setAttribute("cx", shape.head.cx);
-      head?.setAttribute("cy", shape.head.cy);
-    };
-
-    if (reduced || !inView) {
-      current.current = to;
-      draw("a", to.a, 0);
-      draw("b", to.b, 0);
-      return;
-    }
-
-    const start = performance.now();
-    let request = 0;
-    const tick = (now: number) => {
-      const t = Math.min(1, Math.max(0, (now - start) / speed));
-      const eased = 1 - Math.pow(1 - t, 3);
-      current.current = { a: mix(from.a, to.a, eased), b: mix(from.b, to.b, eased) };
-      draw("a", current.current.a, Math.sin(now / 420) * 1.8);
-      draw("b", current.current.b, Math.sin(now / 420 + 1.6) * 1.8);
-      request = requestAnimationFrame(tick);
-    };
-    request = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(request);
-    // Poses are compared by value; callers build new objects on every render.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [a.pose, a.x, b.pose, b.x, speed, inView, reduced]);
+  useFigures(svg, [a, { ...b, flip: true }], { floor: FLOOR, speed });
 
   return (
     <svg ref={svg} viewBox="0 40 800 396" role="img" aria-label={label} className="h-auto w-full">
@@ -148,8 +68,8 @@ export function Duel({
         strokeWidth={3}
       />
 
-      <Figure id="b" actor={b} colour="#C09B55" />
-      <Figure id="a" actor={a} colour="#E9DFCA" />
+      <Figure id={1} actor={{ ...b, flip: true }} floor={FLOOR} colour="#C09B55" />
+      <Figure id={0} actor={a} floor={FLOOR} colour="#E9DFCA" />
 
       {impact && (
         <g key={`impact-${beat}`} transform={`translate(${impact} ${FLOOR - 190})`}>
@@ -161,7 +81,7 @@ export function Duel({
         </g>
       )}
 
-      {([["a", a, 24, "#E9DFCA"], ["b", b, 536, "#C09B55"]] as const).map(([id, actor, x, colour]) => (
+      {breathLabels && ([["a", a, 24, "#E9DFCA"], ["b", b, 536, "#C09B55"]] as const).map(([id, actor, x, colour]) => (
         <g key={id}>
           <text
             x={id === "a" ? x : x + 240}

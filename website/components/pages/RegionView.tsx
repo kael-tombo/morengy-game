@@ -4,6 +4,8 @@ import { useLocale } from "@/lib/i18n";
 import { BackLink, TextLink } from "@/components/ui/Button";
 import { SourceList } from "@/components/ui/SourceList";
 import { FighterLedger } from "@/components/fighters/FighterLedger";
+import { Landscape } from "@/components/world/Landscape";
+import { RegionLocator } from "@/components/world/RegionLocator";
 import { arenas } from "@/data/arenas";
 import { fighters } from "@/data/fighters";
 import { publicFighters } from "@/domain/validation";
@@ -17,14 +19,17 @@ export function RegionView({ region }: { region: RegionRecord }) {
   return (
     <>
       <header className="border-b border-brand-ivory/15">
-        <div className="shell pb-12 pt-10 md:pb-16">
+        <div className="shell grid gap-10 pb-12 pt-10 md:grid-cols-[1fr_auto] md:pb-16">
+          <div>
           <BackLink href="/world">{t.world.title}</BackLink>
-          <h1 className="display-title mt-6">{tx(region.name)}</h1>
+          <h1 className="display-title rise mt-6">{tx(region.name)}</h1>
           <p className="mt-4 text-lg text-brand-gold">
             {tx({ en: "Proposed chapter:", fr: "Chapitre proposé :" })} {tx(region.narrativeGroup)}
           </p>
           <p className="prose-heritage mt-6 max-w-content">{tx(region.intro)}</p>
           <p className="mt-4 text-brand-stone">{region.knownLocalities.join(", ")}</p>
+          </div>
+          <RegionLocator slug={region.slug} className="mx-auto h-auto w-56 self-center md:w-64 lg:mr-12 lg:w-72" />
         </div>
       </header>
 
@@ -66,10 +71,13 @@ export function RegionView({ region }: { region: RegionRecord }) {
             <h2 className="text-2xl uppercase">
               {tx({ en: "Proposed game arenas", fr: "Arènes proposées pour le jeu" })}
             </h2>
-            <ul className="space-y-6">
+            <ul className="space-y-12">
               {proposals.map((arena) => (
                 <li key={arena.id}>
-                  <h3 className="text-xl">{arena.name}</h3>
+                  <div data-reveal className="overflow-hidden">
+                    <Landscape slug={arena.slug} light="dusk" />
+                  </div>
+                  <h3 className="mt-4 text-xl">{arena.name}</h3>
                   <p className="mt-1 max-w-content text-brand-ivory/85">{tx(arena.description)}</p>
                 </li>
               ))}

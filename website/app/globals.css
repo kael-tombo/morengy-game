@@ -156,6 +156,51 @@
     transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  .drum-skin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: skin 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .torch {
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Lines leaving the island, one after another */
+  .route {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  [data-motion="waiting"] .route {
+    stroke-dashoffset: 1;
+  }
+  [data-motion="waiting"] .route-end {
+    opacity: 0;
+  }
+  [data-motion="shown"] .route {
+    transition: stroke-dashoffset 800ms calc(200ms + var(--i) * 160ms)
+      cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  [data-motion="shown"] .route-end {
+    transition: opacity 300ms calc(800ms + var(--i) * 160ms);
+  }
+
+  /* Landscapes: one change of light recolours every layer */
+  .scene * {
+    transition: fill 700ms, stroke 700ms;
+  }
+  .scene .scene-sun {
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), fill 700ms;
+  }
+  [data-motion="waiting"] .scene-layer {
+    transform: translateY(calc(16px + var(--i) * 10px));
+  }
+  [data-motion="shown"] .scene-layer {
+    transition: transform calc(600ms + var(--i) * 120ms) cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .scene-enter .scene-layer {
+    animation: rise 600ms calc(var(--i) * 90ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
   /* A list on a road */
   .road {
     @apply relative pl-10 md:pl-14;
@@ -247,6 +292,11 @@
       transform: scale(1.3);
     }
   }
+  @keyframes skin {
+    30% {
+      transform: translateY(4px) scale(0.97);
+    }
+  }
   @keyframes jump {
     40% {
       transform: translateY(-9px);
@@ -269,6 +319,7 @@
       animation-delay: 0s !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
       scroll-behavior: auto !important;
     }
   }

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { judgeCounter, WINDUP_MS } from "@/domain/counter";
 import { drawFrame, mix, toFrame } from "@/components/motion/poses";
+import { Landscape } from "@/components/world/Landscape";
+import { arenas } from "@/data/arenas";
 import { archetypes, attributes, road } from "@/data/game";
 
 describe("counter timing", () => {
@@ -14,7 +16,7 @@ describe("counter timing", () => {
 
 describe("figures", () => {
   it("draws every pose without broken numbers", () => {
-    const poses = ["observe", "guard", "step", "windup", "punch", "block", "hit", "breathe"] as const;
+    const poses = ["observe", "guard", "step", "windup", "punch", "block", "hit", "breathe", "stand", "carry", "reach"] as const;
     for (const pose of poses) {
       const frame = toFrame({ pose, x: 100, breath: 1 });
       expect(frame).toHaveLength(23);
@@ -38,6 +40,14 @@ describe("fictional styles and story", () => {
   it("is written in English and French", () => {
     for (const item of [...road.flatMap((c) => [c.name, c.text]), ...archetypes.flatMap((a) => [a.name, a.text])]) {
       expect(item.en && item.fr).toBeTruthy();
+    }
+  });
+});
+
+describe("landscapes", () => {
+  it("has a drawing for every proposed arena", () => {
+    for (const { slug } of arenas) {
+      expect(Landscape({ slug, light: "dusk" }), slug).not.toBeNull();
     }
   });
 });

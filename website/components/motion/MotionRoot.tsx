@@ -19,25 +19,27 @@ export function MotionRoot() {
       ...document.querySelectorAll<HTMLElement>("main .section h2:not(.sr-only), main [data-reveal]"),
     ].filter((el) => el.getBoundingClientRect().top > window.innerHeight);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
+    const reveal = (minimum: number, rootMargin: string) =>
+      new IntersectionObserver((entries) => {
         for (const entry of entries) {
           // Also release anything jumped past with End or an anchor link
-          if (!entry.isIntersecting && entry.boundingClientRect.top > 0) continue;
+          if (entry.intersectionRatio < minimum && entry.boundingClientRect.top > 0) continue;
           (entry.target as HTMLElement).dataset.motion = "shown";
-          observer.unobserve(entry.target);
+          (entry.target.matches("h2") ? headings : scenes).unobserve(entry.target);
         }
-      },
-      { rootMargin: "0px 0px -8% 0px" },
-    );
+      }, { threshold: [0, minimum], rootMargin });
+    const headings = reveal(0.01, "0px 0px -8% 0px");
+    // Drawings wait until enough of them is visible to be worth watching
+    const scenes = reveal(0.35, "0px");
 
     for (const el of waiting) {
       el.dataset.motion = "waiting";
-      observer.observe(el);
+      (el.matches("h2") ? headings : scenes).observe(el);
     }
 
     return () => {
-      observer.disconnect();
+      headings.disconnect();
+      scenes.disconnect();
       for (const el of waiting) delete el.dataset.motion;
     };
   }, [pathname]);

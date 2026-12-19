@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale } from "@/lib/i18n";
+import { Torch } from "@/components/motion/Torch";
 import { PageHeader } from "@/components/ui/SectionHeading";
 import { FighterLedger } from "@/components/fighters/FighterLedger";
 import { LinkButton } from "@/components/ui/Button";
@@ -52,6 +53,14 @@ export function LegendsView() {
           fr: "Un musée où l'on entre depuis le jeu : régions, générations, mentors, mémoriaux. Il n'est pas encore construit. Voici ce qu'il doit être.",
         })}
       />
+      <section className="section section-alt">
+        <div className="shell">
+          <h2 className="mb-10 max-w-3xl text-3xl uppercase md:text-5xl">
+            {tx({ en: "Each generation hands it to the next", fr: "Chaque génération transmet à la suivante" })}
+          </h2>
+          <Torch />
+        </div>
+      </section>
       <section className="section">
         <div className="shell grid gap-6 lg:grid-cols-[5fr_7fr] lg:gap-20">
           <h2 className="text-4xl uppercase md:text-6xl">{t.legends.freeTitle}</h2>
