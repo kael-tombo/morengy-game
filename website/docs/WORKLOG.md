@@ -31,6 +31,14 @@
 
 **Next:** N-01 to N-06 in the backlog. The next step towards the game itself is N-04.
 
+## 2026-12-19 — Session 3
+
+**Completed:** motion across the site (DESIGN_SYSTEM.md §6). Home: the six steps of a bout acted out by two figures. Game: a playable timing exercise, five fictional styles, and the story arc. World: list and map linked. Roadmap drawn as a road whose markers show each phase's real status.
+
+**Decisions:** DL-20 to DL-22.
+
+**Next:** unchanged, N-01 to N-06. The movements and the new French text need review by a practitioner and a French speaker.
+
 ## Session restart protocol (repeat every session)
 
 1. Read PROJECT_CONTEXT.md, FOUNDER_DECISIONS.md, IMPLEMENTATION_BACKLOG.md, this WORKLOG.

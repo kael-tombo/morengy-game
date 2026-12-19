@@ -37,7 +37,7 @@ export function PageHeader({
   return (
     <div className="border-b border-brand-ivory/15">
       <div className="shell pb-12 pt-16 md:pb-16 md:pt-24">
-        <h1 className="display-title max-w-5xl text-brand-ivory">{title}</h1>
+        <h1 className="display-title rise max-w-5xl text-brand-ivory">{title}</h1>
         {subtitle && (
           <p className="mt-6 max-w-content text-lg leading-relaxed text-brand-ivory/80 md:text-xl">
             {subtitle}

@@ -37,6 +37,9 @@ const config: Config = {
         "5xl": ["3rem", "1.18"],
         "6xl": ["3.75rem", "1.18"],
       },
+      transitionTimingFunction: {
+        emphasized: "cubic-bezier(0.22, 1, 0.36, 1)",
+      },
       maxWidth: {
         content: "68ch",
       },

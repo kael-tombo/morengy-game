@@ -2,6 +2,7 @@
 
 import { useLocale } from "@/lib/i18n";
 import { formatPartialDate } from "@/lib/localize";
+import { Road } from "@/components/motion/Road";
 import { PageHeader } from "@/components/ui/SectionHeading";
 import { StatusPill } from "@/components/ui/StatusPill";
 import { roadmap } from "@/data/roadmap";
@@ -11,11 +12,13 @@ export function RoadmapView() {
   return (
     <>
       <PageHeader title={t.roadmap.title} subtitle={t.roadmap.sub} />
-      <ol className="shell py-8 md:py-12">
+      <div className="shell py-14 md:py-20">
+        <Road>
         {roadmap.map((phase) => (
           <li
             key={phase.id}
-            className="grid gap-6 border-b border-brand-ivory/20 py-10 last:border-b-0 md:grid-cols-[4fr_8fr]"
+            data-ahead={phase.status === "PROPOSED" || phase.status === "DEFERRED"}
+            className="grid gap-6 pb-16 last:pb-0 md:grid-cols-[4fr_8fr]"
           >
             <div>
               <p className="text-brand-stone">
@@ -41,7 +44,8 @@ export function RoadmapView() {
             </div>
           </li>
         ))}
-      </ol>
+        </Road>
+      </div>
     </>
   );
 }

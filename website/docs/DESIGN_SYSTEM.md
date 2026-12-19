@@ -40,7 +40,7 @@ Rules: gold is rare (identity + selected states). Red is meaningful (combat, war
 - Spacing: Tailwind default 4px scale; sections `py-16 md:py-24`.
 - Radius: `rounded-none` for structure, `rounded-sm` for cards (hard-edged, print-like), pills only for badges.
 - Motion tokens: `--dur-fast: 150ms`, `--dur-base: 300ms`, `--dur-slow: 600ms`; easing `cubic-bezier(0.22, 1, 0.36, 1)`.
-- Transitions are CSS only and disabled by `prefers-reduced-motion`.
+- No animation library. What may move, and why, is in §6.
 
 ## 2. Component inventory (`components/`)
 
@@ -48,6 +48,7 @@ Rules: gold is rare (identity + selected states). Red is meaningful (combat, war
 - `ui/`: `LinkButton`, `Button`, `TextLink`, `BackLink`, `PageHeader`, `SectionHeading`, `StatusPill`, `Notice`, `SourceList`
 - `fighters/FighterLedger`: fighters as a ruled list, name first
 - `world/IslandMap`: illustrative map; always paired with a text list
+- `motion/`: `MotionRoot` (heading reveals), `Duel` (two drawn figures), `Exchange`, `CounterTrial`, `StylePicker`, `Road`
 - `forms/HandoffForm`: prepares a message and never claims to send it
 - `pages/`: one client view per route; `app/**/page.tsx` holds metadata only
 
@@ -77,5 +78,13 @@ Layout rules: one `.shell` measure, hairline-ruled lists instead of card grids, 
 
 ## 6. Motion language
 
-- Colour transitions on interactive elements only (150 ms). No entrance or scroll animation at present.
-- No scroll hijacking, infinite loops or autoplay.
+The ideas come from the game: the drum, the circle, the road.
+
+- **Arrival:** the page title rises once (700 ms); on the map, the coast is drawn, then the places appear.
+- **Scrolling:** section headings settle in once (16 px, 500 ms). Only `MotionRoot` hides anything, and only below the first screen, so pages are complete without JavaScript.
+- **The fight:** each step sends one drum pulse through the circle; the crowd jumps when a strike lands. `Exchange` on the home page is the only thing that plays by itself: it has a pause button, stops off screen, and stops when a step is chosen.
+- **Roads:** the fictional story fills as far as the reader has scrolled. The roadmap does not: its markers show real status, because a filling line would look like progress.
+- **Hover:** a gold rule is drawn under list rows; the region list and the map point at each other.
+- **Reduced motion:** nothing moves by itself; every step and control still works.
+- The figures are generic boxing shapes, not a record of Moraingy technique. Say so wherever they teach something.
+- No scroll hijacking, no parallax, no second self-playing element on a page.

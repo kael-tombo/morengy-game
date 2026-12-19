@@ -1,14 +1,15 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { useLocale } from "@/lib/i18n";
 import { BRAND } from "@/lib/brand";
 import { formatPartialDate } from "@/lib/localize";
+import { Exchange } from "@/components/motion/Exchange";
 import { IslandMap } from "@/components/world/IslandMap";
 import { FighterLedger } from "@/components/fighters/FighterLedger";
 import { LinkButton, TextLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { combatLoop } from "@/data/game";
 import { articles } from "@/data/news";
 import { heritage } from "@/data/heritage";
 import { fighters } from "@/data/fighters";
@@ -29,8 +30,8 @@ export function HomeView() {
         <div className="shell grid items-center gap-12 py-12 md:py-16 lg:grid-cols-[7fr_5fr]">
           <div>
             <h1 className="hero-title text-brand-ivory">
-              {t.home.heroTitle.split(/(?<=\.)\s+/).map((line) => (
-                <span key={line} className="block">
+              {t.home.heroTitle.split(/(?<=\.)\s+/).map((line, i) => (
+                <span key={line} className="rise block" style={{ "--i": i } as CSSProperties}>
                   {line}{" "}
                 </span>
               ))}
@@ -105,18 +106,7 @@ export function HomeView() {
               fr: "Chaque combat repose sur les six mêmes décisions. Le rythme, la distance et le souffle comptent plus que les commandes apprises par cœur.",
             })}
           />
-          <ol className="grid sm:grid-cols-2 lg:grid-cols-6">
-            {combatLoop.map(({ step, detail }, i) => (
-              <li
-                key={step.en}
-                className="border-t-2 border-brand-red-earth py-5 pr-4"
-              >
-                <span className="text-brand-stone">{i + 1}</span>
-                <h3 className="mt-1 text-2xl uppercase">{tx(step)}</h3>
-                <p className="mt-2 text-brand-ivory/80">{tx(detail)}</p>
-              </li>
-            ))}
-          </ol>
+          <Exchange />
           <div className="mt-8">
             <TextLink href="/game">
               {tx({ en: "How the game is designed", fr: "Comment le jeu est conçu" })}
@@ -173,7 +163,7 @@ export function HomeView() {
           <ul className="border-t border-brand-ivory/20">
             {articles.slice(0, 3).map((article) => (
               <li key={article.id} className="border-b border-brand-ivory/20">
-                <Link href={`/news/${article.slug}`} className="group block py-5">
+                <Link href={`/news/${article.slug}`} className="row-rule group block py-5">
                   <time dateTime={article.publishDate} className="text-sm text-brand-stone">
                     {formatPartialDate(article.publishDate, locale)}
                   </time>

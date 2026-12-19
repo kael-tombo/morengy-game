@@ -4,7 +4,10 @@ import { useLocale } from "@/lib/i18n";
 import { PageHeader, SectionHeading } from "@/components/ui/SectionHeading";
 import { StatusPill } from "@/components/ui/StatusPill";
 import { LinkButton, TextLink } from "@/components/ui/Button";
-import { combatLoop, features, modes, rulesets } from "@/data/game";
+import { CounterTrial } from "@/components/motion/CounterTrial";
+import { Road } from "@/components/motion/Road";
+import { StylePicker } from "@/components/motion/StylePicker";
+import { combatLoop, features, modes, road, rulesets } from "@/data/game";
 import { arenas } from "@/data/arenas";
 import type { LocalizedContent } from "@/types";
 
@@ -59,6 +62,42 @@ export function GameView() {
         </div>
       </section>
 
+      <section className="section section-alt" id="counter">
+        <div className="shell grid items-center gap-10 lg:grid-cols-[4fr_8fr] lg:gap-16">
+          <div>
+            <h2 className="text-3xl uppercase md:text-5xl">
+              {tx({ en: "Try it: read, then counter", fr: "Essayez : lire, puis contrer" })}
+            </h2>
+            <p className="mt-5 max-w-content text-lg leading-relaxed text-brand-ivory/85">
+              {tx({
+                en: "Five strikes are coming. Pressing early wastes your breath; pressing late means you are hit.",
+                fr: "Cinq frappes arrivent. Trop tôt, vous gaspillez votre souffle ; trop tard, vous êtes touché.",
+              })}
+            </p>
+            <p className="mt-5 max-w-content text-brand-stone">
+              {tx({
+                en: "This is a sketch of one idea, made for this page. It is not the game, and the movements are not a lesson in Moraingy.",
+                fr: "C'est l'esquisse d'une idée, faite pour cette page. Ce n'est pas le jeu, et les gestes ne sont pas une leçon de moraingy.",
+              })}
+            </p>
+          </div>
+          <CounterTrial />
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="shell">
+          <SectionHeading
+            title={tx({ en: "Five ways to fight", fr: "Cinq façons de combattre" })}
+            subtitle={tx({
+              en: "Starting styles for fictional characters. These are draft design values out of 100, not ratings of real fighters.",
+              fr: "Des styles de départ pour des personnages fictifs. Ce sont des valeurs de conception provisoires sur 100, pas des notes de combattants réels.",
+            })}
+          />
+          <StylePicker />
+        </div>
+      </section>
+
       <section className="section section-alt">
         <div className="shell">
           <SectionHeading
@@ -83,6 +122,30 @@ export function GameView() {
       </section>
 
       <section className="section">
+        <div className="shell grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <h2 className="text-3xl uppercase md:text-5xl">
+              {tx({ en: "The road of legends", fr: "La route des légendes" })}
+            </h2>
+            <p className="mt-5 max-w-content text-lg leading-relaxed text-brand-ivory/85">
+              {tx({
+                en: "The story planned for the game. Its hero is fictional; the names they gather along the way must be real, sourced and shared with permission.",
+                fr: "L'histoire prévue pour le jeu. Son héros est fictif ; les noms recueillis en chemin devront être réels, sourcés et partagés avec autorisation.",
+              })}
+            </p>
+          </div>
+          <Road follow>
+            {road.map((chapter) => (
+              <li key={chapter.name.en} className="pb-12 last:pb-0">
+                <h3 className="text-2xl uppercase md:text-3xl">{tx(chapter.name)}</h3>
+                <p className="mt-2 max-w-content text-lg text-brand-ivory/85">{tx(chapter.text)}</p>
+              </li>
+            ))}
+          </Road>
+        </div>
+      </section>
+
+      <section className="section section-alt">
         <div className="shell">
           <SectionHeading
             title={t.game.modesTitle}
@@ -112,7 +175,7 @@ export function GameView() {
         </div>
       </section>
 
-      <section className="section section-alt" id="status">
+      <section className="section" id="status">
         <div className="shell">
           <SectionHeading
             title={t.game.featuresTitle}
@@ -141,7 +204,7 @@ export function GameView() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section-alt">
         <div className="shell grid gap-10 lg:grid-cols-[6fr_6fr] lg:gap-20">
           <div>
             <h2 className="text-3xl uppercase md:text-5xl">{t.game.arenasTitle}</h2>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { useLocale } from "@/lib/i18n";
 import { PageHeader } from "@/components/ui/SectionHeading";
@@ -8,6 +9,7 @@ import { regions } from "@/data/regions";
 
 export function WorldView() {
   const { t, tx } = useLocale();
+  const [active, setActive] = useState<string | null>(null);
   return (
     <>
       <PageHeader
@@ -19,15 +21,24 @@ export function WorldView() {
       />
       <div className="shell section grid gap-14 lg:grid-cols-[5fr_7fr] lg:gap-20">
         <div className="lg:sticky lg:top-24 lg:self-start">
-          <IslandMap className="mx-auto w-full max-w-[23rem]" />
+          <IslandMap className="mx-auto w-full max-w-[23rem]" active={active} onActive={setActive} />
         </div>
         <div>
           <h2 className="sr-only">{t.world.accessibleTitle}</h2>
           <ul className="border-t border-brand-ivory/20">
             {regions.map((region) => (
               <li key={region.id} className="border-b border-brand-ivory/20">
-                <Link href={`/world/${region.slug}`} className="group block py-6">
-                  <h3 className="text-3xl uppercase group-hover:text-brand-gold">
+                <Link href={`/world/${region.slug}`} className="row-rule group block py-6"
+                  onMouseEnter={() => setActive(region.slug)}
+                  onMouseLeave={() => setActive(null)}
+                  onFocus={() => setActive(region.slug)}
+                  onBlur={() => setActive(null)}
+                >
+                  <h3
+                    className={`text-3xl uppercase transition-colors duration-150 ${
+                      active === region.slug ? "text-brand-gold" : ""
+                    }`}
+                  >
                     {tx(region.name)}
                   </h3>
                   <p className="mt-1 text-brand-ivory/85">{region.knownLocalities.join(", ")}</p>

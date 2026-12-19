@@ -4,6 +4,7 @@ import "./globals.css";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { MotionRoot } from "@/components/motion/MotionRoot";
 import { LanguageProvider } from "@/lib/i18n";
 import { BRAND, BRAND_URLS } from "@/lib/brand";
 
@@ -82,6 +83,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <MotionRoot />
         </LanguageProvider>
       </body>
     </html>

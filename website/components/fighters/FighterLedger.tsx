@@ -37,7 +37,7 @@ export function FighterLedger({ fighters }: { fighters: FighterRecord[] }) {
           <li key={fighter.id} className="border-b border-brand-ivory/20">
             <Link
               href={`/fighters/${fighter.slug}`}
-              className="group grid gap-x-6 gap-y-1 py-5 transition-colors duration-150 hover:bg-brand-obsidian md:grid-cols-12 md:items-baseline"
+              className="row-rule group grid gap-x-6 gap-y-1 py-5 md:grid-cols-12 md:items-baseline"
             >
               <span className="font-display text-2xl uppercase leading-tight text-brand-ivory group-hover:text-brand-gold md:col-span-5 md:text-3xl">
                 {fighter.displayName}

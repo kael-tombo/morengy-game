@@ -223,3 +223,84 @@ export const rulesets: { name: LocalizedContent; description: LocalizedContent }
     },
   },
 ];
+
+/** Story arc "The Road of Legends": Master Blueprint v2.0 §5. All fiction. */
+export const road: { name: LocalizedContent; text: LocalizedContent }[] = [
+  {
+    name: { en: "The calling", fr: "L'appel" },
+    text: { en: "A drum, a crowd, a circle. You are the one who steps in.", fr: "Un tambour, une foule, un cercle. C'est vous qui entrez." },
+  },
+  {
+    name: { en: "The first mentor", fr: "Le premier mentor" },
+    text: { en: "Someone older teaches you to wait before they teach you to strike.", fr: "Une personne plus âgée vous apprend à attendre avant de vous apprendre à frapper." },
+  },
+  {
+    name: { en: "The regions", fr: "Les régions" },
+    text: { en: "The island opens up. What worked at home does not work everywhere.", fr: "L'île s'ouvre. Ce qui marchait chez vous ne marche pas partout." },
+  },
+  {
+    name: { en: "The forgotten champions", fr: "Les champions oubliés" },
+    text: { en: "You hear names nobody wrote down, and start keeping them.", fr: "Vous entendez des noms que personne n'a écrits, et vous commencez à les garder." },
+  },
+  {
+    name: { en: "The rival", fr: "Le rival" },
+    text: { en: "You lose. You have to understand why.", fr: "Vous perdez. Il faut comprendre pourquoi." },
+  },
+  {
+    name: { en: "The championship", fr: "Le championnat" },
+    text: { en: "Every region sends someone. You carry more than your own name.", fr: "Chaque région envoie quelqu'un. Vous portez plus que votre nom." },
+  },
+  {
+    name: { en: "The legacy", fr: "L'héritage" },
+    text: { en: "Winning turns out to be the smaller part of it.", fr: "Gagner se révèle être la plus petite part." },
+  },
+  {
+    name: { en: "The torch", fr: "Le flambeau" },
+    text: { en: "A newcomer steps into the circle. Now you are the mentor.", fr: "Un nouveau venu entre dans le cercle. Le mentor, maintenant, c'est vous." },
+  },
+];
+
+/** Fictional archetypes and draft values: Game Design Bible v3.0, "Combat design". */
+export const attributes: LocalizedContent[] = [
+  { en: "Power", fr: "Puissance" },
+  { en: "Speed", fr: "Vitesse" },
+  { en: "Defence", fr: "Défense" },
+  { en: "Technique", fr: "Technique" },
+  { en: "Stamina", fr: "Endurance" },
+  { en: "Timing", fr: "Rythme" },
+  { en: "Impact", fr: "Impact" },
+  { en: "Recovery", fr: "Récupération" },
+];
+
+export const archetypes: { id: string; name: LocalizedContent; text: LocalizedContent; values: number[] }[] = [
+  {
+    id: "balanced",
+    name: { en: "Balanced", fr: "Équilibré" },
+    text: { en: "No weakness to hide, no shortcut either. A good first fighter.", fr: "Aucune faiblesse à cacher, aucun raccourci non plus. Un bon premier combattant." },
+    values: [75, 75, 75, 75, 75, 75, 75, 75],
+  },
+  {
+    id: "technical",
+    name: { en: "Technical", fr: "Technicien" },
+    text: { en: "Wins by reading the other fighter. Every counter matters.", fr: "Gagne en lisant l'adversaire. Chaque contre compte." },
+    values: [68, 83, 85, 94, 79, 90, 76, 72],
+  },
+  {
+    id: "power",
+    name: { en: "Power", fr: "Puissant" },
+    text: { en: "One clean strike changes the round. Missing it costs a lot of breath.", fr: "Une frappe nette change le round. La manquer coûte beaucoup de souffle." },
+    values: [95, 63, 78, 70, 72, 68, 93, 78],
+  },
+  {
+    id: "speed",
+    name: { en: "Speed", fr: "Rapide" },
+    text: { en: "In and out before the answer comes. Cannot afford to be caught.", fr: "Entre et sort avant la réponse. Ne peut pas se permettre d'être touché." },
+    values: [66, 96, 73, 85, 82, 87, 65, 80],
+  },
+  {
+    id: "endurance",
+    name: { en: "Endurance", fr: "Endurant" },
+    text: { en: "Still fresh in the last round, when everyone else is breathing hard.", fr: "Encore frais au dernier round, quand les autres cherchent leur souffle." },
+    values: [77, 73, 84, 78, 98, 80, 78, 92],
+  },
+];

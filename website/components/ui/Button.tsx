@@ -11,7 +11,7 @@ const VARIANT_CLASSES: Record<Variant, string> = {
 };
 
 const BASE =
-  "inline-flex min-h-[48px] items-center justify-center px-6 py-3 text-base font-semibold transition-colors duration-150";
+  "inline-flex min-h-[48px] items-center justify-center px-6 py-3 text-base font-semibold transition-colors duration-150 active:translate-y-px";
 
 export function LinkButton({
   href,
