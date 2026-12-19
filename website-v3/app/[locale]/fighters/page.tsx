@@ -1,6 +1,7 @@
 import Form from "next/form";
 import Link from "next/link";
-import { FighterRow } from "@/components/sections";
+import { FighterPoster } from "@/components/fighter-poster";
+import { FighterRow, Lab } from "@/components/fighter-sections";
 import { PageIntro } from "@/components/ui";
 import { getCopy } from "@/content/copy";
 import { archetypes, characters, characterStatuses } from "@/content/fighters";
@@ -37,7 +38,12 @@ export default async function FightersPage({ params, searchParams }: Props) {
   return (
     <>
       <PageIntro title={text.headline} lead={text.lead} />
-      <section className="wrap">
+      <section className="wrap page-end">
+        <h2 className="sr-only">{copy.lab.title}</h2>
+        <Lab locale={locale} />
+      </section>
+      <section className="wrap page-end">
+        <h2 className="find">{text.findTitle}</h2>
         <Form key={`${q}${style}${status}`} action={path} className="filters" scroll={false}>
           <label>
             {text.search}
@@ -77,14 +83,17 @@ export default async function FightersPage({ params, searchParams }: Props) {
             </Link>
           )}
         </p>
-        <h2 className="sr-only">{text.title}</h2>
         {found.length > 0 && <FighterRow characters={found} locale={locale} />}
       </section>
-      <section className="wrap section split">
-        <h2>{text.realTitle}</h2>
-        <div>
-          <p className="lead">{text.real(register.length)}</p>
-          <p>
+      <section className="on-paper">
+        <div className="wrap section">
+          <div className="section-head">
+            <h2>{text.realTitle}</h2>
+            <p className="lead">{text.real(register.length)}</p>
+          </div>
+          <FighterPoster locale={locale} />
+          <p className="section-foot">
+            {text.realNote}{" "}
             <Link className="text-link" href={href(locale, "/legacy/register")}>
               {text.realLink}
             </Link>

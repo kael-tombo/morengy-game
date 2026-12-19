@@ -38,6 +38,22 @@ The art is 826 px wide, so the hero is a split composition instead of a full-scr
 
 The list is placed by real latitude. There is no map, because no reviewed map data is available and the brief rules out an invented one.
 
+## Bodies
+
+`lib/body.ts` draws a fighter from height, weight, reach and stance. One unit is one centimetre, so any two bodies are to scale. The explorer on `/fighters` moves the same numbers between fighters and poses. The portraits on the home page use the same drawing.
+
+## Rhythm
+
+A turn of the ring is twelve quick beats, and each circle is one instrument. The notes live in `content/music.ts`, the sounds in `lib/rhythm.ts`, and the single site-wide player in `lib/rhythm-player.ts`. No audio file is downloaded.
+
+Ochre `#C09B55` is a sixth ground, used only for music.
+
 ## Motion
 
-The hero ring draws once and the two fighters slide when a phase is chosen. Nothing is hidden before an animation, and reduced motion removes all of it.
+Everything is in `app/motion.css`, with no animation library.
+
+- On load: the headline stands up, the hero ring is drawn, and dust is kicked up once and settles.
+- On scroll: headings and lists arrive, footprints appear one by one, rings close, pictures ease back, and the line down the island fills. These follow the visitor's scrolling. Browsers without view timelines show the finished page.
+- On request: the combat loop plays one turn, fighters change pose, and the rhythm ring lights up.
+
+Nothing decorative loops. Reduced motion removes all of it except the beat lights, which run only while the visitor plays music.

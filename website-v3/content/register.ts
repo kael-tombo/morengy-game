@@ -38,6 +38,8 @@ export type Entry = {
   kind: "bout" | "mention" | "final";
   fact: Localized;
   source: keyof typeof sources;
+  /** Only a weight printed in the cited source: the upper limit of a class, or the person's own figure. */
+  weight?: { kg: number; of: "class" | "body" };
 };
 
 const iarivo = (opponent: string, club?: Localized): Localized => ({
@@ -116,14 +118,14 @@ export const register: Entry[] = [
   }),
 
   {
-    name: "Rosalde Razafinomenjanahary", discipline: "kickboxing", date: "2026-06", kind: "bout", source: "africa2026",
+    name: "Rosalde Razafinomenjanahary", weight: { kg: 54, of: "class" }, discipline: "kickboxing", date: "2026-06", kind: "bout", source: "africa2026",
     fact: {
       en: "African championships, Yaoundé. Gold in senior K1, under 54 kg.",
       fr: "Championnats d’Afrique, Yaoundé. Or en K1 seniors, moins de 54 kg.",
     },
   },
   {
-    name: "Jean Joël Raterarison", discipline: "kickboxing", date: "2026-06", kind: "bout", source: "africa2026",
+    name: "Jean Joël Raterarison", weight: { kg: 54, of: "class" }, discipline: "kickboxing", date: "2026-06", kind: "bout", source: "africa2026",
     fact: {
       en: "African championships, Yaoundé. Finalist in senior K1, under 54 kg.",
       fr: "Championnats d’Afrique, Yaoundé. Finaliste en K1 seniors, moins de 54 kg.",
@@ -146,14 +148,14 @@ export const register: Entry[] = [
   legende("Faray", won("Zo Sitraka", "Scorpion")),
   legende("Zo Sitraka", met("Faray")),
   {
-    name: "Birinod Lahamahavonjy", discipline: "kickboxing", date: "2024-12", kind: "bout", source: "africa2024",
+    name: "Birinod Lahamahavonjy", weight: { kg: 67, of: "class" }, discipline: "kickboxing", date: "2024-12", kind: "bout", source: "africa2024",
     fact: {
       en: "African championships, Johannesburg. Gold in senior low kick, under 67 kg.",
       fr: "Championnats d’Afrique, Johannesburg. Or en low kick seniors, moins de 67 kg.",
     },
   },
   {
-    name: "Julio Flavio Ramilison", discipline: "kickboxing", date: "2024-12", kind: "bout", source: "africa2024",
+    name: "Julio Flavio Ramilison", weight: { kg: 51, of: "class" }, discipline: "kickboxing", date: "2024-12", kind: "bout", source: "africa2024",
     fact: {
       en: "African championships, Johannesburg. Gold in senior full contact.",
       fr: "Championnats d’Afrique, Johannesburg. Or en full contact seniors.",
@@ -161,7 +163,7 @@ export const register: Entry[] = [
   },
 
   {
-    name: "Tsinjo Nomenjanahary Rakotomaria", nickname: "Gou", discipline: "mma", date: "2026-12", kind: "bout", source: "anza4",
+    name: "Tsinjo Nomenjanahary Rakotomaria", weight: { kg: 70.3, of: "class" }, nickname: "Gou", discipline: "mma", date: "2026-12", kind: "bout", source: "anza4",
     fact: {
       en: "Beat Nekla Angtenda by submission at ANZA Pro Night 4, Nairobi.",
       fr: "Victoire par soumission contre Nekla Angtenda à l’ANZA Pro Night 4, Nairobi.",
@@ -186,7 +188,7 @@ export const register: Entry[] = [
     },
   },
   {
-    name: "Lova Randrianasolo", discipline: "mma", date: "2025-07", kind: "mention", source: "kenpo",
+    name: "Lova Randrianasolo", weight: { kg: 76, of: "body" }, discipline: "mma", date: "2025-07", kind: "mention", source: "kenpo",
     fact: {
       en: "Kenpo submission world champion in 2022. Led an MMA and jiu-jitsu course in Madagascar.",
       fr: "Titre mondial de kenpo soumission en 2022. Stage de MMA et de jiu-jitsu donné à Madagascar.",

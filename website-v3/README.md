@@ -22,7 +22,7 @@ npm run e2e                       # starts two local servers itself
 npm run release:check             # lists what still blocks production
 ```
 
-With a build running on port 3200, `node scripts/evidence.mjs` refreshes the screenshots and load figures, and `node scripts/og.mjs` the share image.
+With a build running on port 3200, `node scripts/evidence.mjs` refreshes the screenshots and load figures, and `node scripts/og.mjs` the share image. `node scripts/sound-check.mjs out` measures the rhythms and saves them as .wav files in `out`.
 
 ## Change it
 

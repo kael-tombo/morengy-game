@@ -9,4 +9,10 @@
 - Added the sourced fighter register with search and filters, at the founder's request.
 - Not done: no deployment, no new images.
 
+## 19 December 2026
+
+- Added the fighter explorer, the poster of real fighters, the music page and rhythm player, and site-wide motion, at the founder's request.
+- Checked the weights of real fighters against the cited articles.
+- Not done: no deployment, no recorded music, nobody contacted.
+
 Devlog dates come from Git. Some commits carry 17 and 18 December, later than the clock of the machine used for this work.

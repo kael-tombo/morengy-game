@@ -2,22 +2,23 @@ import Link from "next/link";
 import { arenas } from "@/content/arenas";
 import { getCopy } from "@/content/copy";
 import type { Devlog } from "@/content/devlog";
-import type { GameCharacter } from "@/content/fighters";
 import { loop } from "@/content/game";
+import { sketches } from "@/content/music";
 import { chalkRing } from "@/lib/chalk";
 import { formatDate, href, languages, type Locale } from "@/lib/i18n";
 import { repoUrl } from "@/lib/site";
 import { CombatRing } from "./combat-ring";
-import { FootworkMark, Wordmark } from "./ui";
+import { RhythmRing } from "./rhythm-ring";
+import { Wordmark } from "./ui";
 
 const ring = chalkRing({ cx: 200, cy: 200, rx: 188, from: -84, to: 270, wobble: 4, seed: 23 });
 
 export function CombatLoop({ locale }: { locale: Locale }) {
-  const { you, rival, ringAlt } = getCopy(locale).home;
+  const { you, rival, ringAlt, playLoop, stopLoop } = getCopy(locale).home;
   return (
     <CombatRing
       ring={ring}
-      labels={{ you, rival, ringAlt }}
+      labels={{ you, rival, ringAlt, play: playLoop, stop: stopLoop }}
       phases={loop.map((phase) => ({
         id: phase.id,
         name: phase.name[locale],
@@ -29,25 +30,16 @@ export function CombatLoop({ locale }: { locale: Locale }) {
   );
 }
 
-export function FighterRow({ characters, locale }: { characters: GameCharacter[]; locale: Locale }) {
-  const copy = getCopy(locale);
+const rhythmEdge = chalkRing({ cx: 200, cy: 200, rx: 191, from: -86, to: 272, wobble: 3, seed: 17 });
+
+export function Rhythm({ locale }: { locale: Locale }) {
+  const { play, stop, sketches: choose, layers, layer, volume, ringAlt, failed } = getCopy(locale).music;
   return (
-    <ul className="fighter-row">
-      {characters.map((character, index) => (
-        <li key={character.slug} data-archetype={character.archetype}>
-          <FootworkMark
-            steps={character.steps}
-            seed={31 + index * 8}
-            label={copy.fighters.markAlt(character.name[locale])}
-          />
-          <h3>
-            <Link href={href(locale, `/fighters/${character.slug}`)}>{character.name[locale]}</Link>
-          </h3>
-          <p className="fighter-style">{copy.archetype[character.archetype]}</p>
-          <p>{character.line[locale]}</p>
-        </li>
-      ))}
-    </ul>
+    <RhythmRing
+      ring={rhythmEdge}
+      titles={sketches.map((sketch) => sketch.title[locale])}
+      labels={{ play, stop, sketches: choose, layers, layer, volume, ringAlt, failed }}
+    />
   );
 }
 
@@ -98,6 +90,7 @@ export function Footer({ locale }: { locale: Locale }) {
     ["/game", copy.nav.game],
     ["/fighters", copy.nav.fighters],
     ["/arenas", copy.nav.arenas],
+    ["/music", copy.nav.music],
     ["/legacy", copy.nav.legacy],
     ["/gallery", copy.footer.gallery],
   ] as const;

@@ -8,7 +8,7 @@ import { href, languages, splitPath, type Locale } from "@/lib/i18n";
 
 type Props = { locale: Locale; nav: Copy["nav"]; footer: Copy["footer"]; wordmark: React.ReactNode };
 
-const primary = ["game", "fighters", "arenas", "legacy"] as const;
+const primary = ["game", "fighters", "arenas", "music", "legacy"] as const;
 
 function Languages({ locale, nav }: Pick<Props, "locale" | "nav">) {
   const { path } = splitPath(usePathname());

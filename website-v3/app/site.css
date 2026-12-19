@@ -565,9 +565,6 @@
     gap: 0 1.25rem;
     align-content: center;
   }
-  .fighter-row .footwork {
-    grid-row: 1 / span 4;
-  }
   .fighter-row h3 {
     margin-top: 0;
   }

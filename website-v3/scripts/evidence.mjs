@@ -18,7 +18,7 @@ const shots = [
   ["arena", "/arenas/androy", 1440], ["legacy", "/legacy", 1440], ["legacy", "/legacy", 390],
   ["register", "/legacy/register", 1440], ["register", "/legacy/register", 390],
   ["roadmap", "/roadmap", 1440], ["gallery", "/gallery", 1440], ["contact", "/contact", 390],
-  ["home-fr", "/fr", 1440],
+  ["home-fr", "/fr", 1440], ["music", "/music", 1440], ["music", "/music", 390],
 ];
 if (only !== "speed") await Promise.all(
   [0, 1, 2, 3].map(async (lane) => {
@@ -43,7 +43,7 @@ if (only !== "speed") await Promise.all(
 
 // Lab figures: cold cache, 4x slower processor, 1.6 Mbit/s with 150 ms latency. One run at a time.
 const rows = [];
-for (const path of only === "shots" ? [] : ["/", "/game", "/fighters", "/legacy", "/legacy/register"]) {
+for (const path of only === "shots" ? [] : ["/", "/game", "/fighters", "/music", "/legacy", "/legacy/register"]) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true });
   const page = await context.newPage();
   const client = await context.newCDPSession(page);

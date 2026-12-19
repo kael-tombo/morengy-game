@@ -1,0 +1,753 @@
+/* Fighter explorer, rhythm ring, poster, and the movement of the whole site. */
+
+/* ---------- Bodies ---------- */
+.body {
+  --cloth: #c09b55;
+}
+.body[data-cloth="forest"] {
+  --cloth: #4f8f6f;
+}
+.body[data-cloth="earth"] {
+  --cloth: #c2573f;
+}
+.body[data-cloth="sea"] {
+  --cloth: #4c8ea3;
+}
+.body-edge {
+  fill: none;
+  stroke: var(--ivory);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.body-skin {
+  fill: #95603f;
+}
+.body-wrap {
+  fill: var(--ivory);
+}
+.body-hair {
+  fill: #0b0e0c;
+}
+.body-cloth {
+  fill: var(--cloth);
+}
+.body-detail {
+  fill: none;
+  stroke: #4e2f1d;
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+.body-outline g path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+.portrait {
+  width: 100%;
+  overflow: visible;
+}
+.portrait-ring,
+.lab-ring {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.fighter-row .portrait {
+  max-width: 18rem;
+}
+@media (max-width: 47.99rem) {
+  .fighter-row .portrait {
+    grid-row: 1 / span 4;
+    align-self: center;
+  }
+}
+
+/* ---------- Shared small controls ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.chips button {
+  min-height: 2.75rem;
+  padding: 0.25rem 1rem 0.35rem;
+  border: 2px solid currentColor;
+  background: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chips button[aria-pressed="true"] {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+
+/* ---------- Fighter explorer ---------- */
+.lab {
+  display: grid;
+  gap: 2rem 3.5rem;
+}
+.lab-choose {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1.5rem;
+  align-content: start;
+}
+.lab-choose button {
+  display: grid;
+  gap: 0.2rem;
+  align-content: start;
+  min-height: 5rem;
+  padding: 0.9rem 0 1rem;
+  border: 0;
+  border-top: 3px solid var(--line);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+.lab-choose strong {
+  font: 800 1.6rem / 0.95 var(--font-display);
+}
+.lab-choose span {
+  color: var(--muted);
+}
+.lab-choose button:hover {
+  border-color: var(--fg);
+}
+.lab-choose button[aria-pressed="true"] {
+  border-color: var(--gold);
+}
+.lab-choose button[aria-pressed="true"] span {
+  color: var(--accent);
+  font-weight: 700;
+}
+.lab-stage > svg {
+  width: 100%;
+  overflow: visible;
+}
+.lab-measure path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.4;
+}
+.lab-measure text {
+  fill: var(--fg);
+  font: 800 13px var(--font-display);
+}
+.lab-reach {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.lab-reach[data-on="true"] {
+  opacity: 1;
+}
+.lab-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 1.75rem;
+}
+.lab-tools label {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 700;
+}
+.lab-tools select {
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--muted);
+  border-radius: 0;
+  background: var(--deep);
+  font-weight: 400;
+}
+.lab-data > h3 {
+  font-size: var(--h2);
+  line-height: 0.9;
+}
+.lab-data > h3 + p {
+  margin-block: 0.75rem 1.25rem;
+}
+.lab-key {
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+.lab-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2rem;
+}
+.lab-facts > div {
+  padding-block: 0.5rem 0.6rem;
+  border-top: 1px solid var(--line);
+}
+.lab-facts dt {
+  color: var(--muted);
+  font-size: 1rem;
+}
+.lab-facts dd {
+  font-weight: 700;
+}
+.lab-facts dd > span,
+.bars dd > span:not(.bar) {
+  margin-left: 0.75rem;
+  color: var(--accent);
+  font-weight: 400;
+}
+.bars {
+  margin-block: 0.75rem 1rem;
+}
+.bars > div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  padding-block: 0.4rem;
+}
+.bars dd {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: baseline;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.bar {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 0.5rem;
+  background: var(--line);
+}
+.bar b {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform-origin: left;
+  transition: scale 0.56s var(--ease);
+}
+.bar i {
+  position: absolute;
+  top: -0.3rem;
+  bottom: -0.3rem;
+  width: 3px;
+  margin-left: -1px;
+  background: var(--ivory);
+  transition: left 0.56s var(--ease);
+}
+.sheet {
+  margin-top: 1rem;
+}
+.sheet summary {
+  width: fit-content;
+  padding: 0.6rem 0;
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+.sheet-scroll {
+  overflow-x: auto;
+  padding-top: 0.5rem;
+}
+.sheet table {
+  width: 100%;
+  min-width: 44rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+.sheet th,
+.sheet td {
+  padding: 0.55rem 1.5rem 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.sheet tbody th {
+  color: var(--muted);
+  font-weight: 400;
+}
+.find {
+  margin-bottom: 1.5rem;
+}
+@media (min-width: 48rem) {
+  .lab-choose {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (min-width: 60rem) {
+  .lab {
+    grid-template-columns: 7fr 5fr;
+  }
+  .lab-choose {
+    grid-column: 1 / -1;
+  }
+  .lab-stage {
+    align-self: center;
+  }
+}
+.profile-mark .footwork {
+  max-width: 14rem;
+  margin-top: 2rem;
+}
+.profile-mark .portrait {
+  max-width: 34rem;
+}
+.profile-body .bars {
+  margin-top: 1rem;
+}
+.facts dt {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Poster of real fighters ---------- */
+.poster {
+  display: grid;
+  gap: 2.5rem;
+}
+.poster section > ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.75rem;
+}
+.poster h3 {
+  margin-bottom: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 3px solid var(--fg);
+}
+.poster h3 span {
+  color: var(--accent);
+}
+.poster li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.poster li::before {
+  content: "";
+  flex: none;
+  align-self: center;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+.poster li[data-activity="active"]::before {
+  background: var(--accent);
+}
+.poster li[data-activity="retired"]::before {
+  background: linear-gradient(var(--accent) 0 0) center / 100% 2px no-repeat;
+}
+.poster a {
+  color: inherit;
+  font: 800 clamp(1.9rem, 1.4rem + 1.9vw, 3.4rem) / 1.05 var(--font-display);
+  text-decoration: none;
+  background: linear-gradient(var(--accent) 0 0) left 92% / 0 3px no-repeat;
+  transition: background-size 0.35s var(--ease);
+}
+.poster a:hover,
+.poster a:focus-visible {
+  background-size: 100% 3px;
+}
+.poster small {
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.poster-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+}
+
+/* ---------- Rhythm ring ---------- */
+.rhythm {
+  display: grid;
+  gap: 2.5rem 5rem;
+  align-items: center;
+}
+.rhythm-ring {
+  position: relative;
+  width: min(100%, 34rem);
+  margin-inline: auto;
+}
+.rhythm-ring > svg {
+  width: 100%;
+  overflow: visible;
+}
+.rhythm-edge {
+  fill: none;
+  stroke: #fff9ea;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.rhythm-track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.rhythm-beat {
+  fill: var(--line);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    scale 0.22s var(--ease),
+    fill 0.22s;
+}
+.rhythm-beat[data-on="true"] {
+  fill: var(--fg);
+}
+.rhythm-beat[data-now="true"] {
+  fill: var(--accent);
+  transition: none;
+}
+.rhythm-beat[data-on="true"][data-now="true"] {
+  fill: #fff9ea;
+  scale: 1.4;
+}
+.rhythm g[data-off="true"] {
+  opacity: 0.25;
+}
+.rhythm-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.1rem;
+  width: 23%;
+  aspect-ratio: 1;
+  margin: auto;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fg);
+  color: #fff9ea;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+}
+.rhythm-play:hover {
+  background: var(--accent);
+}
+.rhythm-play svg,
+.rhythm-dock svg {
+  width: 1.6rem;
+  fill: currentColor;
+}
+.rhythm-controls {
+  display: grid;
+  gap: 1.75rem;
+}
+.rhythm fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+.rhythm legend {
+  margin-bottom: 0.6rem;
+  padding: 0;
+  font-weight: 700;
+}
+.rhythm-sketches button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+  width: 100%;
+  padding: 0.6rem 0 0.75rem;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.rhythm-sketches strong {
+  font: 800 var(--h3) / 1 var(--font-display);
+}
+.rhythm-sketches button:hover strong,
+.rhythm-sketches button[aria-pressed="true"] strong {
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 0.12em;
+}
+.rhythm-volume {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 22rem;
+  font-weight: 700;
+}
+.rhythm-volume input {
+  width: 100%;
+  height: 2rem;
+  accent-color: var(--fg);
+}
+.rhythm-controls > p:empty {
+  display: none;
+}
+.rhythm-dock {
+  position: fixed;
+  z-index: 5;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.4rem 1.1rem 0.45rem 0.9rem;
+  border: 2px solid var(--obsidian);
+  background: var(--ivory);
+  color: var(--obsidian);
+  font-weight: 700;
+  cursor: pointer;
+}
+.regions {
+  display: grid;
+  gap: 2.5rem 3rem;
+}
+.regions li,
+.musicians li {
+  padding-top: 1rem;
+  border-top: 3px solid var(--gold);
+}
+.regions h3 {
+  font-size: var(--h2);
+}
+.regions p,
+.musicians p {
+  margin-block: 0.75rem;
+}
+.split h2 + .lead {
+  margin-top: 1.25rem;
+}
+.musicians {
+  display: grid;
+  gap: 2rem;
+}
+@media (min-width: 60rem) {
+  .rhythm {
+    grid-template-columns: 1fr 1fr;
+  }
+  .regions {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- Combat stage ---------- */
+.combat-stage {
+  display: grid;
+  gap: 3rem;
+  justify-items: center;
+  align-content: start;
+}
+@media (min-width: 60rem) {
+  .combat-stage {
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+  }
+  .combat-stage .combat-ring {
+    position: relative;
+    top: auto;
+  }
+}
+
+/* ---------- Movement ----------
+   Text and images are complete without any of this. Scroll-linked parts follow the
+   visitor's own scrolling, and browsers without view timelines show the finished page. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 span {
+    animation: stand-up 0.9s var(--ease) both;
+  }
+  .hero h1 span:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+  .hero h1 span:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+  .intro h1,
+  .profile-body h1 {
+    animation: stand-up 0.7s var(--ease) both;
+  }
+  .hero-dust circle {
+    animation: settle 3.4s var(--ease) both;
+    animation-delay: calc(var(--i) * 45ms);
+  }
+  .portrait-body {
+    transition: transform 0.45s var(--ease);
+  }
+  .fighter-row li:hover .portrait-body {
+    transform: translateY(-5px) scale(1.04);
+  }
+  .lab-ring {
+    stroke-dasharray: 640;
+    animation: chalk 1.6s var(--ease) both;
+  }
+  .button {
+    transition:
+      background-color 0.2s,
+      translate 0.2s var(--ease);
+  }
+  .button:active {
+    translate: 0 3px;
+  }
+  .site-nav ul:first-child a {
+    background: linear-gradient(var(--gold) 0 0) left bottom / 0 3px no-repeat;
+    transition: background-size 0.3s var(--ease);
+  }
+  .site-nav ul:first-child a:hover {
+    box-shadow: none;
+    background-size: 100% 3px;
+  }
+
+  @supports (animation-timeline: view()) {
+    .section-head > *,
+    .split > h2,
+    .remembrance > *,
+    .join > * {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .fighter-row li,
+    .ledger > div,
+    .regions li,
+    .checks li,
+    .register-counts li,
+    .gallery li,
+    .poster section {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .combat-phases li,
+    .devlog li,
+    .road li,
+    .platforms > div,
+    .modes li {
+      animation: slide-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .island-art .concept,
+    .arena > .concept,
+    .state-split .concept {
+      overflow: clip;
+    }
+    .island-art .concept img,
+    .arena > .concept img,
+    .state-split .concept img {
+      animation: look-closer linear both;
+      animation-timeline: view();
+    }
+    .footwork {
+      view-timeline: --walk block;
+    }
+    .footwork-step {
+      animation: step linear both;
+      animation-timeline: --walk;
+      animation-range: entry calc(10% + var(--step, 0) * 9%) entry calc(22% + var(--step, 0) * 9%);
+    }
+    .portrait {
+      view-timeline: --ring block;
+    }
+    .portrait-ring {
+      stroke-dasharray: 420;
+      animation: ring linear both;
+      animation-timeline: --ring;
+      animation-range: entry 20% entry 100%;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 60rem) {
+  @supports (animation-timeline: view()) {
+    .spine::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 -3px;
+      width: 3px;
+      background: var(--gold);
+      transform-origin: top;
+      animation: travel linear both;
+      animation-timeline: view();
+      animation-range: cover 25% cover 75%;
+    }
+  }
+}
+@keyframes stand-up {
+  from {
+    transform: translateY(0.35em) rotate(1.2deg);
+    clip-path: inset(0 0 60% 0);
+  }
+  to {
+    transform: none;
+    clip-path: inset(-20% -5% -20% -5%);
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  25% {
+    opacity: 0.9;
+    transform: translate(10px, -70px);
+  }
+  to {
+    opacity: 0.55;
+    transform: none;
+  }
+}
+@keyframes chalk {
+  from {
+    stroke-dashoffset: 640;
+  }
+}
+@keyframes ring {
+  from {
+    stroke-dashoffset: 420;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0.15;
+    transform: translateY(2.5rem);
+  }
+}
+@keyframes slide-in {
+  from {
+    opacity: 0.2;
+    transform: translateX(1.25rem);
+  }
+}
+@keyframes look-closer {
+  from {
+    transform: scale(1.14);
+  }
+}
+@keyframes step {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes travel {
+  from {
+    transform: scaleY(0);
+  }
+}
+.hero-dust circle {
+  fill: var(--ivory);
+  stroke: none;
+  opacity: 0.55;
+}
+/* Six menu items and three languages need the room; the waitlist is also in the footer. */
+.nav-cta {
+  white-space: nowrap;
+}
+@media (max-width: 71.99rem) {
+  .site-nav .nav-cta {
+    display: none;
+  }
+}

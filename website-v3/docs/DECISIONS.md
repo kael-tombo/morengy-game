@@ -9,7 +9,7 @@ All are reversible and were made under the v3 brief. "Founder" marks the ones th
 | 3 | Malagasy is listed as awaiting review and has no pages | The brief forbids unreviewed Malagasy copy | Yes: name a reviewer |
 | 4 | Headline: "Madagascar. Every fight tells a story." | Proposed in the brief | Yes |
 | 5 | Roster is the four presets in the Unity project, with working titles | They are the only characters that exist | Yes: names and the missing southern and eastern fighters |
-| 6 | Draft fighter numbers are not shown | Nothing has been balanced in play | |
+| 6 | Draft fighter numbers are shown as untested drafts, read from the Unity presets (reversed on 19 December 2026 at the founder's request) | A test fails if the site and a preset disagree. Mahajanga Veteran's preset has no technique value, so the site says "not set" | |
 | 7 | No full legacy story is published | No record has evidence, permission and review | Yes: start with one person |
 | 8 | Devlog entries describe dated commits | Nothing else is verifiable | Yes: read before release |
 | 9 | Forms hidden until a store exists; contact points to public GitHub issues | Never lose or fake a message | Yes: choose a provider |
@@ -18,6 +18,10 @@ All are reversible and were made under the v3 brief. "Founder" marks the ones th
 | 12 | Next 16, React 19, no Tailwind or animation library | A new app should start on current versions; the design is small enough for plain CSS | |
 | 13 | The register lists 37 real fighters as one sourced fact each, at the founder's request on 16 December 2026 | The brief kept research names private; the founder chose to show them. No portrait, biography, ranking or game role | Yes: approve `fighterRegister` before production |
 | 14 | Production is refused while the register is in the site and no private contact form is open | People named there need a way to ask for a correction or removal that is not a public GitHub issue | |
+| 15 | Height, weight, reach and stance of the four invented fighters were proposed for the website | The founder asked for physical attributes and the game code has none | Yes: confirm or correct them in `content/fighters.ts` |
+| 16 | Real fighters show a weight only if a cited source prints one: 6 of 37 today | The brief forbids invented facts about athletes | |
+| 17 | The site plays three original rhythms, made live by the browser, and uses no recording of Fandrama or any other artist | Recordings need a licence. Our search found no song called "Fandarama", only the salegy act Fandrama, so we took that as the reference | Yes: confirm the reference, and commission or license real music |
+| 18 | Sound never starts by itself and can be stopped from any page | Accessibility, and respect for visitors | |
 
 ## Approval record
 

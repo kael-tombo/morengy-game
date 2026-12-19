@@ -151,6 +151,60 @@ test("the combat ring responds to keyboard and pointer", async ({ page }) => {
   await expect(page.locator(".fighter-you")).not.toHaveAttribute("style", before!);
 });
 
+test("the combat loop plays once round and rests", async ({ page }) => {
+  await page.clock.install();
+  await page.goto("/");
+  await page.getByRole("button", { name: "Play the six moments" }).click();
+  await expect(page.locator(".combat-stage").getByRole("button", { name: "Stop" })).toBeVisible();
+  for (let i = 0; i < 6; i++) await page.clock.runFor(1600);
+  await expect(page.getByRole("button", { name: "Recover" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Play the six moments" })).toBeVisible();
+});
+
+test("the explorer changes fighter, pose and comparison", async ({ page }) => {
+  await page.goto("/fighters");
+  const lab = page.locator(".lab");
+  await expect(lab.getByRole("img", { name: /Diego Warrior: 174 cm, 69 kg/ })).toBeVisible();
+  await lab.getByRole("button", { name: /Mahajanga Veteran/ }).click();
+  await expect(lab.getByRole("heading", { level: 3 })).toHaveText("Mahajanga Veteran");
+  await expect(lab.getByText("not set")).toBeVisible();
+  const measure = await lab.locator(".body-skin").first().getAttribute("d");
+  await lab.getByRole("button", { name: "Strike" }).click();
+  await expect(lab.locator(".body-skin").first()).not.toHaveAttribute("d", measure!);
+  await lab.getByLabel("Compare with").selectOption({ label: "Nosy Be Champion" });
+  await expect(lab.getByText("Outline and second number: Nosy Be Champion")).toBeVisible();
+  await expect(lab.locator(".body-outline")).toHaveCount(1);
+  // Choosing the compared fighter ends the comparison instead of comparing someone with themselves.
+  await lab.getByRole("button", { name: /Nosy Be Champion/ }).click();
+  await expect(lab.locator(".body-outline")).toHaveCount(0);
+});
+
+test("the poster names every registered fighter and leads to the source", async ({ page }) => {
+  await page.goto("/fighters");
+  await expect(page.locator(".poster section li")).toHaveCount(37);
+  await page.locator(".poster").getByRole("link", { name: "Zamany" }).click();
+  await expect(page).toHaveURL(/register\?q=Zamany/);
+  await expect(page.locator(".register-group li")).toHaveCount(1);
+});
+
+test("sound starts only on request, follows the visitor and stops anywhere", async ({ page }) => {
+  await page.goto("/music");
+  const dock = page.getByRole("button", { name: "Stop the music" });
+  await expect(dock).toBeHidden();
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  await expect(page.locator(".rhythm-beat[data-now=true]").first()).toBeAttached();
+  const drum = page.getByRole("button", { name: "Drum" });
+  await drum.click();
+  await expect(drum).toHaveAttribute("aria-pressed", "false");
+  await page.getByRole("button", { name: /Sofia River/ }).click();
+  await page.locator(".site-nav").getByRole("link", { name: "Arenas" }).click();
+  await expect(page).toHaveURL(/\/arenas$/);
+  await dock.click();
+  await expect(dock).toBeHidden();
+  await page.goBack();
+  await expect(page.getByRole("button", { name: "Play", exact: true })).toBeVisible();
+});
+
 test("the mobile menu holds focus, closes with Escape and returns focus", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto("/");

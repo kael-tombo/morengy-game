@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { Header } from "@/components/header";
+import { RhythmDock } from "@/components/rhythm-ring";
 import { Footer } from "@/components/sections";
 import { Wordmark } from "@/components/ui";
 import { getCopy } from "@/content/copy";
@@ -10,6 +11,7 @@ import { isProduction, siteUrl } from "@/lib/site";
 import "../tokens.css";
 import "../base.css";
 import "../site.css";
+import "../motion.css";
 
 const display = localFont({
   src: "../fonts/sofia-sans-extra-condensed-latin-800-normal.woff2",
@@ -65,6 +67,7 @@ export default async function RootLayout({
           {children}
         </main>
         <Footer locale={locale} />
+        <RhythmDock label={copy.music.dock} />
       </body>
     </html>
   );

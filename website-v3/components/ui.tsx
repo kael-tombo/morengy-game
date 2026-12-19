@@ -73,6 +73,7 @@ export function FootworkMark({ steps, label, seed }: { steps: Step[]; label: str
         <g
           key={index}
           className="footwork-step"
+          style={{ "--step": index } as React.CSSProperties}
           transform={`translate(${x} ${y}) rotate(${heading}) scale(${index % 2 ? -1 : 1} 1)`}
         >
           <path d="M-5-3C-6-12 4-14 6-6 7 0 4 3 3 5-1 7-4 3-5-3Z" />

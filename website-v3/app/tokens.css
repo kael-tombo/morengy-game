@@ -45,7 +45,15 @@
   --line: #b9ad91;
   --accent: #8c3624;
 }
+.on-gold {
+  --bg: #c09b55;
+  --fg: #17150f;
+  --muted: #3d3017;
+  --line: #8f6f30;
+  --accent: #571d10;
+}
 .on-deep,
+.on-gold,
 .on-earth,
 .on-forest,
 .on-paper {

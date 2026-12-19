@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArenaSpine, CombatLoop, DevlogList, FighterRow } from "@/components/sections";
+import { FighterRow } from "@/components/fighter-sections";
+import { ArenaSpine, CombatLoop, DevlogList, Rhythm } from "@/components/sections";
 import { ConceptImage } from "@/components/ui";
 import { getCopy } from "@/content/copy";
 import { devlog } from "@/content/devlog";
@@ -21,6 +22,16 @@ export async function generateMetadata({ params }: LocaleParams) {
 
 // Continues the ring painted in the concept art beyond the edge of the picture.
 const heroRing = { cx: 430, cy: 470, rx: 523, ry: 123, from: -40.8, to: 214.7, wobble: 4 };
+
+// Specks of ground along the ring. They are kicked up once, then settle.
+const dust = Array.from({ length: 26 }, (_, i) => {
+  const angle = (i / 26) * Math.PI * 1.35 - 0.15;
+  return [
+    Math.round(430 + (505 + ((i * 37) % 40)) * Math.cos(angle)),
+    Math.round(470 + (118 + ((i * 23) % 26)) * Math.sin(angle)),
+    1.5 + ((i * 7) % 5) * 0.6,
+  ] as const;
+});
 
 export default async function Home({ params }: LocaleParams) {
   const locale = await readLocale(params);
@@ -51,6 +62,11 @@ export default async function Home({ params }: LocaleParams) {
           <svg className="hero-ring" viewBox="0 0 826 460" aria-hidden="true">
             <path pathLength={1} d={chalkRing({ ...heroRing, seed: 5 })} />
             <path pathLength={1} d={chalkRing({ ...heroRing, rx: 520, ry: 120, seed: 19 })} />
+            <g className="hero-dust">
+              {dust.map(([cx, cy, r], i) => (
+                <circle key={i} cx={cx} cy={cy} r={r} style={{ "--i": i } as React.CSSProperties} />
+              ))}
+            </g>
           </svg>
           <div className="hero-state">
             <p>{home.state}</p>
@@ -104,6 +120,22 @@ export default async function Home({ params }: LocaleParams) {
             <ConceptImage id="highlands-arena" locale={locale} sizes="(min-width: 60rem) 40vw, 100vw" />
             <ConceptImage id="southern-arena" locale={locale} sizes="(min-width: 60rem) 40vw, 100vw" />
           </div>
+        </div>
+      </section>
+
+      <section className="on-gold">
+        <div className="wrap section">
+          <div className="section-head">
+            <h2>{home.musicTitle}</h2>
+            <p className="lead">{home.musicLead}</p>
+          </div>
+          <Rhythm locale={locale} />
+          <p className="section-foot">
+            {home.musicNote}{" "}
+            <Link className="text-link" href={to("/music")}>
+              {home.musicLink}
+            </Link>
+          </p>
         </div>
       </section>
 

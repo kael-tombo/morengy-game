@@ -39,6 +39,10 @@ export function formatMonth(date: string, locale: Locale): string {
   }).format(new Date(`${date}-01T00:00:00Z`));
 }
 
+export function formatNumber(value: number, locale: Locale): string {
+  return new Intl.NumberFormat(locale === "fr" ? "fr-FR" : "en-GB").format(value);
+}
+
 export function formatDate(iso: string, locale: Locale): string {
   return new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en-GB", {
     dateStyle: "long",

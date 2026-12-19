@@ -1,10 +1,15 @@
 import type { Localized } from "@/lib/i18n";
 import { repoUrl } from "@/lib/site";
+import type { Body } from "@/lib/body";
 import type { Status } from "./game";
 
 export const archetypes = ["balanced", "technical", "power", "speed", "endurance"] as const;
 export type Archetype = (typeof archetypes)[number];
 export const characterStatuses = ["concept", "playable"] as const;
+
+/** Read from the Unity presets and checked against them by a test. */
+export const statNames = ["power", "speed", "defense", "stamina", "technique", "charisma"] as const;
+export type StatName = (typeof statNames)[number];
 
 /** One footprint in the ring: x, y in a 200-unit square, then heading in degrees. */
 export type Step = [x: number, y: number, heading: number];
@@ -20,6 +25,14 @@ export type GameCharacter = {
   build: Status;
   source: string;
   archetype: Archetype;
+  /** Centimetres and kilograms. A design proposal: the game code has no body sizes. */
+  body: Body;
+  cloth: "gold" | "forest" | "earth" | "sea";
+  /** null where the preset leaves the value out. */
+  stats: Record<StatName, number | null>;
+  health: number;
+  /** Light, heavy and special attack. */
+  damage: [number, number, number];
   arena: string;
   region: Localized;
   name: Localized;
@@ -41,6 +54,11 @@ export const characters: GameCharacter[] = [
     build: "prototyping",
     source: preset("DiegoWarrior"),
     archetype: "balanced",
+    body: { height: 174, weight: 69, reach: 178 },
+    cloth: "gold",
+    stats: { power: 60, speed: 75, defense: 55, stamina: 70, technique: 65, charisma: 80 },
+    health: 100,
+    damage: [12, 28, 45],
     arena: "diana",
     region: { en: "Antsiranana, far north", fr: "Antsiranana, extrême nord" },
     name: { en: "Diego Warrior", fr: "Guerrier de Diego" },
@@ -76,6 +94,11 @@ export const characters: GameCharacter[] = [
     build: "prototyping",
     source: preset("AntananarivoTechnician"),
     archetype: "technical",
+    body: { height: 170, weight: 66, reach: 172, southpaw: true },
+    cloth: "forest",
+    stats: { power: 55, speed: 70, defense: 60, stamina: 60, technique: 95, charisma: 60 },
+    health: 100,
+    damage: [11, 24, 42],
     arena: "highlands",
     region: { en: "Antananarivo, central highlands", fr: "Antananarivo, hautes terres centrales" },
     name: { en: "Antananarivo Technician", fr: "Technicien d’Antananarivo" },
@@ -111,6 +134,11 @@ export const characters: GameCharacter[] = [
     build: "prototyping",
     source: preset("MahajangaVeteran"),
     archetype: "power",
+    body: { height: 183, weight: 94, reach: 186 },
+    cloth: "earth",
+    stats: { power: 95, speed: 40, defense: 75, stamina: 85, technique: null, charisma: 55 },
+    health: 120,
+    damage: [15, 35, 60],
     arena: "boeny-sofia",
     region: { en: "Mahajanga, northwest", fr: "Mahajanga, nord-ouest" },
     name: { en: "Mahajanga Veteran", fr: "Vétéran de Mahajanga" },
@@ -143,6 +171,11 @@ export const characters: GameCharacter[] = [
     build: "prototyping",
     source: preset("NosyBeChampion"),
     archetype: "speed",
+    body: { height: 168, weight: 59, reach: 175 },
+    cloth: "sea",
+    stats: { power: 50, speed: 90, defense: 45, stamina: 65, technique: 75, charisma: 70 },
+    health: 95,
+    damage: [10, 22, 40],
     arena: "diana",
     region: { en: "Nosy Be, northwest coast", fr: "Nosy Be, côte nord-ouest" },
     name: { en: "Nosy Be Champion", fr: "Champion de Nosy Be" },

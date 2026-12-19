@@ -1,37 +1,44 @@
 [
   {
     "path": "/",
-    "lcpMs": 1232,
+    "lcpMs": 1592,
     "cls": 0,
-    "scriptKB": 151,
-    "totalKB": 333
+    "scriptKB": 159,
+    "totalKB": 331
   },
   {
     "path": "/game",
-    "lcpMs": 1296,
+    "lcpMs": 1324,
     "cls": 0,
-    "scriptKB": 151,
-    "totalKB": 310
+    "scriptKB": 159,
+    "totalKB": 327
   },
   {
     "path": "/fighters",
-    "lcpMs": 824,
+    "lcpMs": 1200,
     "cls": 0,
-    "scriptKB": 154,
-    "totalKB": 284
+    "scriptKB": 164,
+    "totalKB": 316
+  },
+  {
+    "path": "/music",
+    "lcpMs": 956,
+    "cls": 0,
+    "scriptKB": 159,
+    "totalKB": 287
   },
   {
     "path": "/legacy",
-    "lcpMs": 1152,
+    "lcpMs": 1256,
     "cls": 0,
-    "scriptKB": 151,
-    "totalKB": 299
+    "scriptKB": 159,
+    "totalKB": 312
   },
   {
     "path": "/legacy/register",
-    "lcpMs": 1000,
+    "lcpMs": 1016,
     "cls": 0,
-    "scriptKB": 154,
-    "totalKB": 282
+    "scriptKB": 161,
+    "totalKB": 298
   }
 ]
