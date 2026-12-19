@@ -6,17 +6,21 @@ export type Body = { height: number; weight: number; reach: number; southpaw?: b
 
 export const poses = ["measure", "guard", "strike"] as const;
 export type Pose = (typeof poses)[number];
+/** Two more for the sparring ring. */
+export type Stance = Pose | "block" | "windup";
 
 /** Limb angles in degrees: 0 hangs down, 90 points outward, 180 points up. */
-const angles: Record<Pose, number[]> = {
+const angles: Record<Stance, number[]> = {
   // lean, lead arm (upper, fore), rear arm, lead leg (thigh, shin), rear leg
   measure: [0, 89, 91, 89, 91, 9, 5, 9, 5],
   guard: [4, 74, 221, 60, 213, 25, 4, 24, 12],
   strike: [15, 109, 106, 62, 214, 42, -6, 30, 34],
+  block: [-3, 38, 203, 34, 202, 22, 6, 24, 12],
+  windup: [-9, 46, 236, 74, 222, 18, 8, 32, 12],
 };
 
 /** Plain numbers, so a drawing can be moved from one fighter or pose to another. */
-export const bodyState = (body: Body, pose: Pose): number[] => [
+export const bodyState = (body: Body, pose: Stance): number[] => [
   body.height,
   body.weight,
   body.reach,

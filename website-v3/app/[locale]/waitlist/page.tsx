@@ -3,7 +3,7 @@ import { SubmissionForm } from "@/components/forms";
 import { Emblem } from "@/components/logo";
 import { PageIntro } from "@/components/ui";
 import { getCopy } from "@/content/copy";
-import { configuredStore } from "@/lib/forms/store";
+import { waitlistStore } from "@/lib/forms/store";
 import { href } from "@/lib/i18n";
 import { readLocale, type LocaleParams } from "@/lib/params";
 import { pageMeta } from "@/lib/site";
@@ -24,7 +24,7 @@ export default async function WaitlistPage({ params }: LocaleParams) {
     <>
       <PageIntro title={waitlist.headline} lead={waitlist.lead} />
       <section className="wrap form-area">
-        {configuredStore() ? (
+        {waitlistStore() ? (
           <SubmissionForm
             kind="waitlist"
             locale={locale}

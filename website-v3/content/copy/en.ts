@@ -344,6 +344,7 @@ export const en = {
       sofia: "Sofia",
       boeny: "Boeny",
       analanjirofo: "Analanjirofo",
+      alaotra: "Alaotra-Mangoro",
       atsinanana: "Atsinanana",
       menabe: "Menabe",
       highlands: "Central highlands",

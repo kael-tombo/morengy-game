@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { appendFile, mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { neonStore } from "./neon";
 
 export type Kind = "waitlist" | "contact" | "contribution";
 export type Submission = { id: string; kind: Kind; receivedAt: string; data: Record<string, unknown> };
@@ -53,8 +54,15 @@ export function configuredStore(env: Record<string, string | undefined> = proces
   ) {
     return webhookStore(env.FORM_WEBHOOK_URL, env.FORM_WEBHOOK_SECRET);
   }
+  if (env.FORM_STORE === "neon" && /^postgres(ql)?:\/\/\S+$/.test(env.FORM_DATABASE_URL ?? "")) {
+    return neonStore(env.FORM_DATABASE_URL!);
+  }
   return null;
 }
+
+/** The waitlist also needs confirmation and unsubscribe emails, which a database cannot send. */
+export const waitlistStore = (env: Record<string, string | undefined> = process.env): Store | null =>
+  env.FORM_STORE === "neon" ? null : configuredStore(env);
 
 /** Same person, same form, same message: same id. That makes retries harmless. */
 export function submissionId(kind: Kind, ...parts: string[]): string {

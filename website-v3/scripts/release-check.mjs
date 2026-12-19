@@ -10,8 +10,8 @@ export function releaseBlockers(approvals, env) {
     blockers.push("SITE_URL must be an https origin without a trailing slash");
   }
   if (env.FORM_STORE === "file") blockers.push("FORM_STORE=file is for development only");
-  if ("fighterRegister" in approvals && env.FORM_STORE !== "webhook") {
-    blockers.push("the fighter register names real people, so a private contact form (FORM_STORE=webhook) must be open");
+  if ("fighterRegister" in approvals && !["webhook", "neon"].includes(env.FORM_STORE)) {
+    blockers.push("the fighter register names real people, so a private contact form (FORM_STORE=neon or webhook) must be open");
   }
   return blockers;
 }

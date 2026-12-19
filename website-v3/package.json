@@ -13,10 +13,12 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
+    "balance": "node scripts/balance.mjs",
     "release:check": "node scripts/release-check.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@electric-sql/pglite": "0.6.3",
     "@playwright/test": "1.65.0",
     "@types/node": "^22.19.0",
     "@types/react": "^19.2.0",
@@ -29,6 +31,7 @@
     "vitest": "5.1.2"
   },
   "dependencies": {
+    "@neondatabase/serverless": "1.2.2",
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",

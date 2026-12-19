@@ -144,6 +144,7 @@ describe("releaseBlockers", () => {
     const env = { SITE_URL: "https://example.com" };
     expect(releaseBlockers(named, env)).toHaveLength(1);
     expect(releaseBlockers(named, { ...env, FORM_STORE: "webhook" })).toEqual([]);
+    expect(releaseBlockers(named, { ...env, FORM_STORE: "neon" })).toEqual([]);
   });
   it("passes once everything is approved", () => {
     expect(releaseBlockers(approved, { SITE_URL: "https://example.com" })).toEqual([]);

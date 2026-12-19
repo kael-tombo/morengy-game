@@ -346,6 +346,7 @@ export const fr: Copy = {
       sofia: "Sofia",
       boeny: "Boeny",
       analanjirofo: "Analanjirofo",
+      alaotra: "Alaotra-Mangoro",
       atsinanana: "Atsinanana",
       menabe: "Menabe",
       highlands: "Hautes terres centrales",
